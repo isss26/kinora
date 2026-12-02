@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if review %}{% trans "Изменить отзыв" %}{% else %}{% trans "Новый отзыв" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 680px">
+    <header class="page-head">
+        <nav class="crumbs">
+            {% if movie %}<a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a>{% else %}<a href="{{ cinema.get_absolute_url }}">{{ cinema.name }}</a>{% endif %}
+            {% include 'includes/icon.html' with name='chevron-right' %}<span>{% trans "Отзыв" %}</span>
+        </nav>
+        <h1 class="page-head__title">{% if review %}{% trans "Изменить отзыв" %}{% else %}{% trans "Новый отзыв" %}{% endif %}</h1>
+        <p class="page-head__sub">{% if movie %}{{ movie.title }}{% else %}{{ cinema.name }}{% endif %}</p>
+    </header>
+    <form class="card form" method="post" novalidate>
+        {% csrf_token %}
+        {% include 'includes/form_fields.html' %}
+        <div class="form-actions">
+            <button class="button button--primary" type="submit">{% if review %}{% trans "Сохранить" %}{% else %}{% trans "Опубликовать" %}{% endif %}</button>
+            <a class="button button--ghost" href="{% if movie %}{{ movie.get_absolute_url }}{% else %}{{ cinema.get_absolute_url }}{% endif %}">{% trans "Отмена" %}</a>
+            {% if review %}
+                <a class="link" style="margin-left: auto; color: var(--danger)" href="{% if movie %}{% url 'reviews:movie_delete' review.pk %}{% else %}{% url 'reviews:cinema_delete' review.pk %}{% endif %}">{% trans "Удалить отзыв" %}</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

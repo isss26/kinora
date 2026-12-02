@@ -1,0 +1,7 @@
+
+<div class="empty">
+    <span class="empty__icon">{% include 'includes/icon.html' with name=icon|default:'film' %}</span>
+    <p class="empty__title">{{ title }}</p>
+    {% if text %}<p class="muted">{{ text }}</p>{% endif %}
+    {% if link %}<a class="button button--ghost button--sm" href="{{ link }}">{{ link_text }}</a>{% endif %}
+</div>

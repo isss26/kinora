@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <h1 class="page-head__title">{{ page_title }}</h1>
+        <p class="page-head__sub">{% blocktrans count n=paginator.count %}{{ n }} фильм в афише{% plural %}{{ n }} фильмов в афише{% endblocktrans %}</p>
+    </header>
+
+    {% if genres %}
+    <nav class="chip-row" aria-label="{% trans 'Жанры' %}">
+        <a class="chip chip--link{% if not selected_genre and not genre %} chip--active{% endif %}" href="{% if genre %}{% url 'movies:list' %}{% else %}?{% endif %}">{% trans "Все жанры" %}</a>
+        {% for g in genres %}
+            <a class="chip chip--link{% if g.slug == selected_genre or g == genre %} chip--active{% endif %}" href="{% if genre %}{% url 'movies:genre' g.slug %}{% else %}?genre={{ g.slug }}{% if sort %}&sort={{ sort }}{% endif %}{% endif %}">{% include 'includes/genre_name.html' %}</a>
+        {% endfor %}
+    </nav>
+    {% endif %}
+
+    <form class="filters" method="get">
+        {% if selected_genre %}<input type="hidden" name="genre" value="{{ selected_genre }}">{% endif %}
+        <div class="filters__item">
+            <label for="f-format">{% trans "Формат" %}</label>
+            <select class="field" id="f-format" name="format">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="2D" {% if request.GET.format == '2D' %}selected{% endif %}>2D</option><option value="3D" {% if request.GET.format == '3D' %}selected{% endif %}>3D</option><option value="IMAX" {% if request.GET.format == 'IMAX' %}selected{% endif %}>IMAX</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="f-language">{% trans "Язык" %}</label>
+            <select class="field" id="f-language" name="language">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="ru" {% if request.GET.language == 'ru' %}selected{% endif %}>{% trans "Русский" %}</option>
+                <option value="tg" {% if request.GET.language == 'tg' %}selected{% endif %}>{% trans "Таджикский" %}</option>
+                <option value="en" {% if request.GET.language == 'en' %}selected{% endif %}>{% trans "Английский" %}</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="f-age">{% trans "Возраст" %}</label>
+            <select class="field" id="f-age" name="age">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="0+" {% if request.GET.age == '0+' %}selected{% endif %}>0+</option><option value="6+" {% if request.GET.age == '6+' %}selected{% endif %}>6+</option><option value="12+" {% if request.GET.age == '12+' %}selected{% endif %}>12+</option><option value="16+" {% if request.GET.age == '16+' %}selected{% endif %}>16+</option><option value="18+" {% if request.GET.age == '18+' %}selected{% endif %}>18+</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="f-sort">{% trans "Сортировка" %}</label>
+            <select class="field" id="f-sort" name="sort">
+                <option value="">{% trans "Сначала новые" %}</option>
+                <option value="rating" {% if sort == 'rating' %}selected{% endif %}>{% trans "По рейтингу" %}</option>
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>{% trans "По названию" %}</option>
+            </select>
+        </div>
+        <div class="filters__actions">
+            <button class="button button--primary" type="submit">{% include 'includes/icon.html' with name='filter' %}{% trans "Показать" %}</button>
+            {% if request.GET %}<a class="button button--ghost" href="{{ request.path }}">{% trans "Сбросить" %}</a>{% endif %}
+        </div>
+    </form>
+
+    {% if movies %}
+        <div class="poster-grid">
+            {% for m in movies %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+        {% include 'includes/pagination.html' %}
+    {% else %}
+        {% trans "Фильмов по этим условиям нет" as t %}{% trans "Измените фильтры или загляните позже — афиша обновляется автоматически." as tx %}{% trans "Сбросить фильтры" as lt %}
+        {% include 'includes/empty.html' with icon='film' title=t text=tx link=request.path link_text=lt %}
+    {% endif %}
+</div>
+{% endblock %}

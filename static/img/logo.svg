@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 40" role="img" aria-label="KINORA">
+  <rect x="1" y="1" width="38" height="38" rx="10" fill="#F2B441"/>
+  <g fill="#14162B">
+    <rect x="8" y="4.5" width="3.4" height="2.4" rx="1"/><rect x="15.2" y="4.5" width="3.4" height="2.4" rx="1"/><rect x="22.4" y="4.5" width="3.4" height="2.4" rx="1"/><rect x="29.6" y="4.5" width="3.4" height="2.4" rx="1"/>
+    <rect x="8" y="33.1" width="3.4" height="2.4" rx="1"/><rect x="15.2" y="33.1" width="3.4" height="2.4" rx="1"/><rect x="22.4" y="33.1" width="3.4" height="2.4" rx="1"/><rect x="29.6" y="33.1" width="3.4" height="2.4" rx="1"/>
+    <rect x="10.5" y="10" width="5" height="20" rx="1.2"/>
+    <path d="M17 19.2 24.6 10h6.2l-8.4 10Z"/>
+    <path d="M20.6 21.6 24.6 30h6.2l-6.3-11.6Z"/>
+  </g>
+  <text x="50" y="28.5" font-family="Unbounded, 'Arial Black', sans-serif" font-weight="700" font-size="21" letter-spacing="1.5" fill="#F2B441">KINORA</text>
+</svg>

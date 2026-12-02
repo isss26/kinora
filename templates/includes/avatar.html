@@ -1,0 +1,2 @@
+
+<span class="avatar {{ cls }}" data-name="u{{ u.pk }}" aria-hidden="true">{% if u.profile.avatar %}<img src="{{ u.profile.avatar.url }}" alt="">{% else %}{{ u.first_name|default:u.email|first|upper }}{% endif %}</span>

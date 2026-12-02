@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ cinema.name }}{% endblock %}
+
+{% block content %}
+<section class="banner">
+    {% with p=photos.0 %}{% if p %}<div class="banner__bg" style="background-image: url('{{ p.image_url }}')"></div>{% endif %}{% endwith %}
+    <div class="container">
+        <nav class="crumbs" aria-label="{% trans 'Навигация' %}">
+            <a href="{% url 'cinemas:list' %}">{% trans "Кинотеатры" %}</a>{% include 'includes/icon.html' with name='chevron-right' %}<span>{{ cinema.name }}</span>
+        </nav>
+        <h1 class="banner__title">{{ cinema.name }}</h1>
+        <p class="banner__orig">{% include 'includes/icon.html' with name='pin' %} {{ cinema.address|default:_("Адрес уточняется") }}</p>
+        <div class="banner__facts">
+            {% if rating.avg %}<span class="chip chip--rating">{% include 'includes/icon.html' with name='star' %}{{ rating.avg|floatformat:1 }}</span>{% endif %}
+            {% if rating.comfort %}<span class="tag">{% blocktrans with v=rating.comfort|floatformat:1 %}Комфорт залов {{ v }}{% endblocktrans %}</span>{% endif %}
+            {% if cinema.halls_count %}<span class="tag">{% blocktrans count n=cinema.halls_count %}{{ n }} зал{% plural %}{{ n }} залов{% endblocktrans %}</span>{% endif %}
+            {% if cinema.floors_count %}<span class="tag">{% blocktrans count n=cinema.floors_count %}{{ n }} этаж{% plural %}{{ n }} этажей{% endblocktrans %}</span>{% endif %}
+            {% if cinema.formats %}<span class="tag">{{ cinema.formats }}</span>{% endif %}
+        </div>
+        <div class="banner__actions">
+            <a class="button button--primary button--lg" href="{% url 'tours:tour' cinema.slug %}" data-magnetic>{% include 'includes/icon.html' with name='cube' %}{% trans "3D-тур" %}</a>
+            {% if cinema.tickets_url or cinema.website %}
+                <a class="button button--ghost button--lg" href="{% url 'core:go_cinema' cinema.slug %}" rel="nofollow">{% include 'includes/icon.html' with name='ticket' %}{% trans "Купить билет" %}</a>
+            {% endif %}
+            {% if user.is_authenticated %}
+                {% url 'favorites:toggle_cinema' cinema.id as fav_url %}{% trans "В избранном" as on %}{% trans "В избранное" as off %}
+                {% include 'includes/toggle.html' with url=fav_url active=is_favorite icon='heart' on=on off=off %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<div class="container detail-grid">
+    <div class="detail-main">
+        {% if photos %}
+        <section aria-label="{% trans 'Фотографии' %}">
+            <div class="gallery">
+                {% for p in photos %}
+                <figure class="gallery__item">
+                    <img src="{{ p.image_url }}" alt="{{ p.caption|default:cinema.name }}" loading="lazy">
+                    <figcaption><span class="chip chip--age">{{ p.get_kind_display }}</span></figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if cinema.description %}
+        <section>
+            <h2 class="card__title">{% trans "О кинотеатре" %}</h2>
+            <p class="prose">{{ cinema.description }}</p>
+        </section>
+        {% endif %}
+
+        <section id="showtimes">
+            <h2 class="section__title" style="margin-bottom: 16px">{% trans "Ближайшие сеансы" %}</h2>
+            {% if is_short %}
+                <div class="empty">
+                    <span class="empty__icon">{% include 'includes/icon.html' with name='lock' %}</span>
+                    <p class="empty__title">{% trans "Войдите, чтобы увидеть сеансы и цены" %}</p>
+                    <a class="button button--primary" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% trans "Войти" %}</a>
+                </div>
+            {% else %}
+                {% for group in showtimes_by_movie %}
+                    {% with m=group.key %}
+                    <article class="cinema-block" data-reveal>
+                        <header class="cinema-block__head">
+                            <span class="cinema-block__photo">{% if m.poster_url %}<img src="{{ m.poster_url }}" alt="" loading="lazy">{% else %}{{ m.title|first }}{% endif %}</span>
+                            <div>
+                                <a class="cinema-block__name" href="{{ m.get_absolute_url }}">{{ m.title }}</a>
+                                <p class="cinema-block__addr">{% if m.age_rating %}{{ m.age_rating }} {% endif %}{% if m.duration_min %}{% blocktrans with n=m.duration_min %}{{ n }} мин{% endblocktrans %}{% endif %}</p>
+                            </div>
+                            <span class="cinema-block__updated">{% trans "Данные обновлены" %}<br>{{ group.showtimes.0.updated_at|date:"j E, H:i" }}</span>
+                        </header>
+                        <ul class="sessions">
+                            {% for s in group.showtimes %}{% include 'includes/showtime.html' %}{% endfor %}
+                        </ul>
+                    </article>
+                    {% endwith %}
+                {% empty %}
+                    {% trans "Сеансов пока нет" as t %}{% trans "Расписание обновляется автоматически с сайта кинотеатра." as tx %}
+                    {% include 'includes/empty.html' with icon='calendar' title=t text=tx %}
+                {% endfor %}
+            {% endif %}
+        </section>
+
+        <section id="halls">
+            <h2 class="section__title" style="margin-bottom: 16px">{% trans "Залы" %}</h2>
+            {% if halls %}
+            <div class="hall-list">
+                {% for h in halls %}
+                <div class="hall-item">
+                    <span class="hall-item__name">{{ h.name }}{% if h.is_vip %} <span class="chip chip--rating">VIP</span>{% endif %}</span>
+                    {% if h.floor %}<span class="tag">{{ h.floor }}</span>{% endif %}
+                    <span class="tag">{% if h.capacity %}{% blocktrans with n=h.capacity %}{{ n }} мест{% endblocktrans %}{% else %}{% trans "Вместимость уточняется" %}{% endif %}</span>
+                    {% if h.formats %}<span class="tag">{{ h.formats }}</span>{% endif %}
+                    <span class="hall-item__actions">
+                        <a class="button button--ghost button--sm" href="{% url 'cinemas:hall' cinema.slug h.id %}">{% include 'includes/icon.html' with name='grid' %}{% trans "Схема" %}</a>
+                        <a class="button button--ghost button--sm" href="{% url 'tours:hall' cinema.slug h.id %}">{% include 'includes/icon.html' with name='cube' %}3D</a>
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="muted">{% trans "Информация о залах уточняется." %}</p>
+            {% endif %}
+        </section>
+
+        <section id="reviews">
+            <div class="section__head">
+                <h2 class="section__title">{% trans "Отзывы" %}</h2>
+                {% if my_review %}
+                    <a class="button button--ghost button--sm" href="{% url 'reviews:cinema_edit' my_review.pk %}">{% include 'includes/icon.html' with name='edit' %}{% trans "Изменить мой отзыв" %}</a>
+                {% else %}
+                    <a class="button button--primary button--sm" href="{% url 'reviews:cinema_create' cinema.slug %}">{% include 'includes/icon.html' with name='star' %}{% trans "Оценить кинотеатр" %}</a>
+                {% endif %}
+            </div>
+            <div class="reviews">
+                {% for r in reviews %}
+                <article class="review{% if r.author_id == user.id %} review--mine{% endif %}" data-reveal>
+                    {% include 'includes/avatar.html' with u=r.author %}
+                    <div>
+                        <div class="review__head">
+                            <span class="review__author">{{ r.author.first_name|default:_("Зритель") }}</span>
+                            <time class="review__date" datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|date:"j E Y" }}</time>
+                            <span class="review__score">{{ r.rating }}/10</span>
+                        </div>
+                        {% if r.hall or r.comfort %}
+                        <div class="session__tags" style="margin-bottom: 6px">
+                            {% if r.hall %}<span class="tag">{{ r.hall.name }}</span>{% endif %}
+                            {% if r.comfort %}<span class="tag">{% blocktrans with v=r.comfort %}Комфорт {{ v }}/10{% endblocktrans %}</span>{% endif %}
+                        </div>
+                        {% endif %}
+                        {% if r.text %}<p class="review__text">{{ r.text }}</p>{% endif %}
+                        {% if r.author_id == user.id %}
+                        <div class="review__actions">
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:cinema_edit' r.pk %}">{% include 'includes/icon.html' with name='edit' %}{% trans "Изменить" %}</a>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:cinema_delete' r.pk %}">{% include 'includes/icon.html' with name='trash' %}{% trans "Удалить" %}</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+                {% empty %}
+                <p class="muted">{% trans "Отзывов пока нет — станьте первым." %}</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <aside class="detail-side">
+        <div class="card">
+            <h2 class="card__title">{% trans "Контакты" %}</h2>
+            <ul class="contact-list">
+                <li>{% include 'includes/icon.html' with name='pin' %}<span>{{ cinema.address|default:_("Адрес уточняется") }}</span></li>
+                {% if cinema.phone %}<li>{% include 'includes/icon.html' with name='phone' %}<a href="tel:{{ cinema.phone|cut:' ' }}">{{ cinema.phone }}</a></li>{% endif %}
+                {% if cinema.email %}<li>{% include 'includes/icon.html' with name='mail' %}<a href="mailto:{{ cinema.email }}">{{ cinema.email }}</a></li>{% endif %}
+                {% if cinema.website %}<li>{% include 'includes/icon.html' with name='external' %}<a href="{{ cinema.website }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Официальный сайт" %}</a></li>{% endif %}
+                {% if cinema.tickets_url %}<li>{% include 'includes/icon.html' with name='ticket' %}<a href="{% url 'core:go_cinema' cinema.slug %}" rel="nofollow">{% trans "Покупка билетов" %}</a></li>{% endif %}
+                {% if cinema.instagram %}<li>{% include 'includes/icon.html' with name='instagram' %}<a href="{{ cinema.instagram }}" target="_blank" rel="noopener noreferrer nofollow">Instagram</a></li>{% endif %}
+            </ul>
+        </div>
+        {% if floors %}
+        <div class="card">
+            <h2 class="card__title">{% trans "Этажи" %}</h2>
+            <ul class="list">
+                {% for f in floors %}<li class="list__item"><span class="list__title">{{ f }}</span></li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        <div class="card">
+            <h2 class="card__title">{% trans "3D-тур" %}</h2>
+            {% if tour %}{% with accuracy=tour.accuracy %}{% include 'includes/accuracy_badge.html' %}{% endwith %}{% else %}{% with accuracy='illustrative' %}{% include 'includes/accuracy_badge.html' %}{% endwith %}{% endif %}
+            <p class="muted" style="margin: 10px 0 14px">{% trans "Пройдите от входа до зала и посмотрите вид с места." %}</p>
+            <a class="button button--ghost button--block" href="{% url 'tours:tour' cinema.slug %}">{% include 'includes/icon.html' with name='cube' %}{% trans "Открыть 3D-тур" %}</a>
+        </div>
+        {% if cinema.verified_at or cinema.source_url %}
+        <p class="muted" style="font-size: 13px">
+            {% if cinema.verified_at %}{% blocktrans with d=cinema.verified_at|date:"j E Y" %}Данные проверены: {{ d }}{% endblocktrans %}{% endif %}
+            {% if cinema.source_url %}<br><a class="link" href="{{ cinema.source_url }}" target="_blank" rel="noopener noreferrer nofollow">{% trans "Источник" %}</a>{% endif %}
+        </p>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}

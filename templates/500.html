@@ -1,0 +1,21 @@
+{% load static i18n %}<!DOCTYPE html>
+
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% trans "Ошибка сервера" %} — KINORA</title>
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <link href="{% static 'css/kinora.css' %}" rel="stylesheet">
+</head>
+<body>
+<main class="error-page">
+    <div>
+        <p class="error-page__code">500</p>
+        <h1 class="section__title">{% trans "Что-то пошло не так" %}</h1>
+        <p>{% trans "Мы уже знаем об ошибке. Обновите страницу через минуту." %}</p>
+        <a class="button button--primary" href="/">{% trans "На главную" %}</a>
+    </div>
+</main>
+</body>
+</html>

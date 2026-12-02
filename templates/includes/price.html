@@ -1,0 +1,1 @@
+{% load i18n %}{% if s.price is not None %}<span class="price{% if not s.price_verified %} price--approx{% endif %}">{% if s.price_is_min %}{% trans "от" %} {% endif %}{{ s.price|floatformat:"-2" }} TJS</span>{% else %}<span class="price price--unknown">{% trans "Цена уточняется" %}</span>{% endif %}

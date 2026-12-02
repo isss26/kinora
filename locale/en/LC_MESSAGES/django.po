@@ -1,0 +1,2379 @@
+# KINORA — переводы интерфейса (en).
+# KINORA — переводы интерфейса (en).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 12:05+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/forms.py:10 accounts/forms.py:58
+msgid "Имя"
+msgstr "Name"
+
+#: accounts/forms.py:11 accounts/forms.py:58
+msgid "Email"
+msgstr "Email"
+
+#: accounts/forms.py:12 templates/accounts/login.html:19
+msgid "Пароль"
+msgstr "Password"
+
+#: accounts/forms.py:13
+msgid "Повторите пароль"
+msgstr "Repeat password"
+
+#: accounts/forms.py:19
+msgid "Пользователь с таким email уже есть"
+msgstr "A user with this email already exists"
+
+#: accounts/forms.py:26
+msgid "Пароли не совпадают"
+msgstr "Passwords do not match"
+
+#: accounts/forms.py:43
+msgid "Код из письма"
+msgstr "Code from the email"
+
+#: accounts/forms.py:50
+msgid "Код состоит из 6 цифр"
+msgstr "The code has 6 digits"
+
+#: accounts/forms.py:63
+msgid "Этот email уже занят"
+msgstr "This email is already taken"
+
+#: accounts/forms.py:83
+msgid "Аватар должен быть не больше 2 МБ"
+msgstr "The avatar must be 2 MB or smaller"
+
+#: accounts/models.py:10
+msgid "Пользователь"
+msgstr "User"
+
+#: accounts/models.py:10
+msgid "Администратор"
+msgstr "Administrator"
+
+#: accounts/models.py:11
+msgid "email"
+msgstr "email"
+
+#: accounts/models.py:12
+msgid "роль"
+msgstr "role"
+
+#: accounts/models.py:20
+msgid "Тёмная"
+msgstr "Dark"
+
+#: accounts/models.py:20
+msgid "Светлая"
+msgstr "Light"
+
+#: accounts/models.py:22
+msgid "аватар"
+msgstr "avatar"
+
+#: accounts/models.py:23 showtimes/models.py:11
+msgid "язык"
+msgstr "language"
+
+#: accounts/models.py:24
+msgid "тема"
+msgstr "theme"
+
+#: accounts/models.py:25
+msgid "любимые жанры"
+msgstr "favourite genres"
+
+#: accounts/models.py:28
+msgid "Профиль"
+msgstr "Profile"
+
+#: accounts/services.py:12
+#, python-format
+msgid ""
+"Ваш код подтверждения: %(code)s\n"
+"Код действует %(minutes)s минут."
+msgstr ""
+"Your confirmation code: %(code)s\n"
+"The code is valid for %(minutes)s minutes."
+
+#: accounts/services.py:13
+msgid "Код подтверждения KINORA"
+msgstr "KINORA confirmation code"
+
+#: accounts/views.py:32
+msgid ""
+"Не удалось отправить письмо с кодом. Проверьте email и попробуйте ещё раз."
+msgstr "Could not send the code email. Check the email address and try again."
+
+#: accounts/views.py:45
+#, python-format
+msgid "Мы отправили 6-значный код на %(email)s"
+msgstr "We sent a 6-digit code to %(email)s"
+
+#: accounts/views.py:70
+msgid "Код истёк. Отправьте новый код."
+msgstr "The code has expired. Request a new one."
+
+#: accounts/views.py:73
+msgid "Слишком много неверных попыток. Отправьте новый код."
+msgstr "Too many wrong attempts. Request a new code."
+
+#: accounts/views.py:78
+msgid "Неверный код"
+msgstr "Wrong code"
+
+#: accounts/views.py:87
+msgid "Email подтверждён. Добро пожаловать в KINORA!"
+msgstr "Email confirmed. Welcome to KINORA!"
+
+#: accounts/views.py:96
+msgid "Новый код можно запросить через минуту."
+msgstr "You can request a new code in a minute."
+
+#: accounts/views.py:101
+msgid "Не удалось отправить письмо. Попробуйте позже."
+msgstr "Could not send the email. Try again later."
+
+#: accounts/views.py:103
+#, python-format
+msgid "Новый код отправлен на %(email)s"
+msgstr "A new code was sent to %(email)s"
+
+#: accounts/views.py:125
+msgid "Не удалось отправить письмо с кодом. Попробуйте позже."
+msgstr "Could not send the code email. Try again later."
+
+#: accounts/views.py:129
+msgid "Неверный email или пароль"
+msgstr "Incorrect email or password"
+
+#: accounts/views.py:186
+msgid "Профиль обновлён"
+msgstr "Profile updated"
+
+#: accounts/views.py:205 templates/accounts/password_reset_complete.html:3
+#: templates/accounts/password_reset_complete.html:9
+msgid "Пароль изменён"
+msgstr "Password changed"
+
+#: cinemas/admin.py:45
+msgid "Пересоздать кресла по схеме"
+msgstr "Rebuild seats from the layout"
+
+#: cinemas/models.py:8 cinemas/models.py:64 cinemas/models.py:77
+#: movies/models.py:70 virtual_tours/models.py:25
+msgid "название"
+msgstr "title"
+
+#: cinemas/models.py:10
+msgid "логотип"
+msgstr "logo"
+
+#: cinemas/models.py:11
+msgid "адрес"
+msgstr "address"
+
+#: cinemas/models.py:14
+msgid "телефон"
+msgstr "phone"
+
+#: cinemas/models.py:16 templates/movies/movie_detail.html:197
+msgid "сайт"
+msgstr "website"
+
+#: cinemas/models.py:17
+msgid "покупка билетов"
+msgstr "ticket purchase"
+
+#: cinemas/models.py:19 movies/models.py:73
+msgid "описание"
+msgstr "description"
+
+#: cinemas/models.py:20
+msgid "этажей"
+msgstr "floors"
+
+#: cinemas/models.py:21
+msgid "залов"
+msgstr "halls"
+
+#: cinemas/models.py:22 cinemas/models.py:81 movies/models.py:85
+msgid "форматы"
+msgstr "formats"
+
+#: cinemas/models.py:23
+msgid "работает"
+msgstr "open"
+
+#: cinemas/models.py:25 movies/models.py:92
+msgid "ссылка на источник"
+msgstr "source link"
+
+#: cinemas/models.py:26
+msgid "проверено"
+msgstr "verified"
+
+#: cinemas/models.py:47 templates/virtual_tours/tour.html:58
+msgid "Снаружи"
+msgstr "Exterior"
+
+#: cinemas/models.py:47 templates/virtual_tours/tour.html:59
+msgid "Внутри"
+msgstr "Interior"
+
+#: cinemas/models.py:47
+msgid "Зал"
+msgstr "Hall"
+
+#: cinemas/models.py:47
+msgid "План"
+msgstr "Plan"
+
+#: cinemas/models.py:49 movies/models.py:54
+msgid "фото"
+msgstr "photo"
+
+#: cinemas/models.py:50 virtual_tours/models.py:26
+msgid "тип"
+msgstr "type"
+
+#: cinemas/models.py:51
+msgid "подпись"
+msgstr "caption"
+
+#: cinemas/models.py:52
+msgid "источник"
+msgstr "source"
+
+#: cinemas/models.py:63
+msgid "номер"
+msgstr "number"
+
+#: cinemas/models.py:71 templates/virtual_tours/tour.html:148
+msgid "Этаж"
+msgstr "Floor"
+
+#: cinemas/models.py:78
+msgid "рядов"
+msgstr "rows"
+
+#: cinemas/models.py:79
+msgid "мест в ряду"
+msgstr "seats per row"
+
+#: cinemas/models.py:80
+msgid "вместимость"
+msgstr "capacity"
+
+#: cinemas/models.py:83
+msgid "схема"
+msgstr "layout"
+
+#: cinemas/models.py:84
+msgid "схема подтверждена"
+msgstr "layout verified"
+
+#: cinemas/models.py:113 templates/cinemas/hall.html:48
+#: templates/virtual_tours/hall.html:121
+msgid "Стандарт"
+msgstr "Standard"
+
+#: cinemas/models.py:113 templates/cinemas/hall.html:50
+#: templates/virtual_tours/hall.html:123
+msgid "Диван для двоих"
+msgstr "Love seat"
+
+#: cinemas/models.py:113 templates/cinemas/hall.html:51
+#: templates/virtual_tours/hall.html:124
+msgid "Для маломобильных"
+msgstr "Accessible"
+
+#: cinemas/models.py:115
+msgid "ряд"
+msgstr "row"
+
+#: cinemas/models.py:116 cinemas/models.py:125 favorites/models.py:77
+#: templates/accounts/profile.html:78 templates/virtual_tours/hall.html:120
+msgid "место"
+msgstr "seat"
+
+#: cinemas/models.py:117 notifications/models.py:13
+msgid "категория"
+msgstr "category"
+
+#: cinemas/models.py:118 showtimes/models.py:12
+msgid "цена, TJS"
+msgstr "price, TJS"
+
+#: cinemas/models.py:125 templates/base.html:55
+#: templates/virtual_tours/hall.html:119
+msgid "Ряд"
+msgstr "Row"
+
+#: core/middleware.py:20
+msgid "Слишком много попыток входа. Попробуйте через 5 минут."
+msgstr "Too many login attempts. Try again in 5 minutes."
+
+#: core/views.py:120
+msgid "Онлайн-покупка недоступна. Свяжитесь с кинотеатром по контактам ниже."
+msgstr ""
+"Online purchase is unavailable. Contact the cinema using the details below."
+
+#: core/views.py:123
+msgid "Ссылка на покупку не прошла проверку. Используйте контакты кинотеатра."
+msgstr ""
+"The purchase link failed verification. Please use the cinema's contacts."
+
+#: movies/admin.py:36
+msgid "Скрыть (soft delete)"
+msgstr "Hide (soft delete)"
+
+#: movies/admin.py:40
+msgid "Восстановить"
+msgstr "Restore"
+
+#: movies/models.py:25
+msgid "название (en)"
+msgstr "name (en)"
+
+#: movies/models.py:26
+msgid "название (ru)"
+msgstr "name (ru)"
+
+#: movies/models.py:27
+msgid "название (tg)"
+msgstr "name (tg)"
+
+#: movies/models.py:53
+msgid "имя"
+msgstr "name"
+
+#: movies/models.py:69
+msgid "В прокате"
+msgstr "Now showing"
+
+#: movies/models.py:69 templates/includes/navbar.html:15
+#: templates/includes/navbar.html:92
+msgid "Скоро"
+msgstr "Coming soon"
+
+#: movies/models.py:69
+msgid "Архив"
+msgstr "Archive"
+
+#: movies/models.py:71
+msgid "оригинальное название"
+msgstr "original title"
+
+#: movies/models.py:74
+msgid "постер"
+msgstr "poster"
+
+#: movies/models.py:75
+msgid "фон"
+msgstr "backdrop"
+
+#: movies/models.py:76
+msgid "трейлер"
+msgstr "trailer"
+
+#: movies/models.py:77
+msgid "жанры"
+msgstr "genres"
+
+#: movies/models.py:78
+msgid "режиссёры"
+msgstr "directors"
+
+#: movies/models.py:79
+msgid "в ролях"
+msgstr "cast"
+
+#: movies/models.py:80
+msgid "год"
+msgstr "year"
+
+#: movies/models.py:81
+msgid "длительность, мин"
+msgstr "duration, min"
+
+#: movies/models.py:82
+msgid "страна"
+msgstr "country"
+
+#: movies/models.py:83
+msgid "возраст"
+msgstr "age rating"
+
+#: movies/models.py:84
+msgid "языки"
+msgstr "languages"
+
+#: movies/models.py:86
+msgid "мультфильм"
+msgstr "animation"
+
+#: movies/models.py:87
+msgid "дата выхода"
+msgstr "release date"
+
+#: movies/models.py:88
+msgid "статус"
+msgstr "status"
+
+#: movies/models.py:89
+msgid "внешний рейтинг"
+msgstr "external rating"
+
+#: movies/models.py:90
+msgid "источник рейтинга"
+msgstr "rating source"
+
+#: movies/models.py:95
+msgid "удалён"
+msgstr "deleted"
+
+#: movies/views.py:17 templates/core/search.html:63
+#: templates/favorites/list.html:10 templates/includes/footer.html:13
+#: templates/includes/navbar.html:12 templates/includes/navbar.html:89
+#: templates/movies/movie_detail.html:16
+msgid "Фильмы"
+msgstr "Movies"
+
+#: movies/views.py:46 templates/core/home.html:148
+#: templates/includes/footer.html:14 templates/includes/navbar.html:13
+#: templates/includes/navbar.html:90
+msgid "Мультфильмы"
+msgstr "Cartoons"
+
+#: movies/views.py:53 templates/core/home.html:16 templates/core/home.html:200
+#: templates/includes/footer.html:15
+msgid "Скоро в кино"
+msgstr "Coming soon"
+
+#: notifications/models.py:8
+msgid "Новый фильм"
+msgstr "New movie"
+
+#: notifications/models.py:8 templates/movies/movie_detail.html:191
+msgid "Премьера"
+msgstr "Premiere"
+
+#: notifications/models.py:8
+msgid "Новый сеанс"
+msgstr "New showtime"
+
+#: notifications/models.py:9
+msgid "Фильм из «Хочу посмотреть» в прокате"
+msgstr "A movie from your watchlist is now showing"
+
+#: notifications/models.py:9
+msgid "Изменение цены"
+msgstr "Price change"
+
+#: notifications/models.py:10
+msgid "Новинка любимого жанра"
+msgstr "New in a favourite genre"
+
+#: notifications/models.py:14
+msgid "заголовок"
+msgstr "title"
+
+#: notifications/models.py:15
+msgid "текст"
+msgstr "text"
+
+#: notifications/models.py:17
+msgid "прочитано"
+msgstr "read"
+
+#: notifications/models.py:30
+msgid "Новые фильмы"
+msgstr "New movies"
+
+#: notifications/models.py:31
+msgid "Премьеры"
+msgstr "Premieres"
+
+#: notifications/models.py:32
+msgid "Новые сеансы"
+msgstr "New showtimes"
+
+#: notifications/models.py:33
+msgid "Фильмы из «Хочу посмотреть»"
+msgstr "Movies from your watchlist"
+
+#: notifications/models.py:34
+msgid "Изменение цен"
+msgstr "Price changes"
+
+#: notifications/models.py:35
+msgid "Новинки любимых жанров"
+msgstr "New in favourite genres"
+
+#: notifications/models.py:36
+msgid "Дублировать на email"
+msgstr "Also send by email"
+
+#: notifications/models.py:39 templates/notifications/settings.html:3
+#: templates/notifications/settings.html:9
+msgid "Настройки уведомлений"
+msgstr "Notification settings"
+
+#: notifications/signals.py:25
+#, python-format
+msgid "Новый фильм: %(title)s"
+msgstr "New movie: %(title)s"
+
+#: notifications/signals.py:34
+#, python-format
+msgid "Новинка в любимом жанре: %(title)s"
+msgstr "New in your favourite genre: %(title)s"
+
+#: notifications/signals.py:41
+#, python-format
+msgid "Новый сеанс: %(title)s"
+msgstr "New showtime: %(title)s"
+
+#: notifications/signals.py:58
+#, python-format
+msgid "Цена изменилась: %(title)s"
+msgstr "Price changed: %(title)s"
+
+#: notifications/views.py:40
+msgid "Все уведомления прочитаны"
+msgstr "All notifications marked as read"
+
+#: notifications/views.py:53
+msgid "Настройки уведомлений сохранены"
+msgstr "Notification settings saved"
+
+#: reviews/forms.py:11
+msgid "Оценка должна быть от 1 до 10"
+msgstr "Rating must be from 1 to 10"
+
+#: reviews/forms.py:21 templates/movies/movie_detail.html:142
+msgid "Ваши впечатления о фильме..."
+msgstr "Your thoughts about the movie..."
+
+#: reviews/forms.py:35
+msgid "Как вам кинотеатр?"
+msgstr "How did you like the cinema?"
+
+#: reviews/models.py:12 reviews/models.py:28
+msgid "оценка"
+msgstr "rating"
+
+#: reviews/models.py:13 reviews/models.py:31
+msgid "отзыв"
+msgstr "review"
+
+#: reviews/models.py:29
+msgid "зал"
+msgstr "hall"
+
+#: reviews/models.py:30
+msgid "комфорт зала"
+msgstr "hall comfort"
+
+#: reviews/views.py:21
+msgid "Вы уже оценили этот фильм — можно изменить отзыв"
+msgstr "You have already rated this movie — you can edit your review"
+
+#: reviews/views.py:34 reviews/views.py:103
+msgid "Спасибо за отзыв!"
+msgstr "Thanks for your review!"
+
+#: reviews/views.py:53 reviews/views.py:127
+msgid "Отзыв обновлён"
+msgstr "Review updated"
+
+#: reviews/views.py:72 reviews/views.py:146
+msgid "Отзыв удалён"
+msgstr "Review deleted"
+
+#: reviews/views.py:85
+msgid "Вы уже оценили этот кинотеатр — можно изменить отзыв"
+msgstr "You have already rated this cinema — you can edit your review"
+
+#: showtimes/models.py:9
+msgid "начало"
+msgstr "start"
+
+#: showtimes/models.py:10
+msgid "формат"
+msgstr "format"
+
+#: showtimes/models.py:13
+msgid "цена подтверждена"
+msgstr "price verified"
+
+#: showtimes/models.py:14
+msgid "минимальная цена («от»)"
+msgstr "minimum price (\"from\")"
+
+#: showtimes/models.py:15
+msgid "покупка билета"
+msgstr "ticket purchase"
+
+#: templates/404.html:3
+msgid "Страница не найдена"
+msgstr "Page not found"
+
+#: templates/404.html:9
+msgid "Такой страницы нет"
+msgstr "This page doesn't exist"
+
+#: templates/404.html:10
+msgid "Возможно, фильм сошёл с экранов или ссылка устарела."
+msgstr "The movie may have left cinemas, or the link is out of date."
+
+#: templates/404.html:12 templates/500.html:17
+msgid "На главную"
+msgstr "Go to home page"
+
+#: templates/404.html:13 templates/core/home.html:159
+#: templates/includes/footer.html:11 templates/includes/footer.html:12
+msgid "Афиша"
+msgstr "What's on"
+
+#: templates/500.html:7
+msgid "Ошибка сервера"
+msgstr "Server error"
+
+#: templates/500.html:15
+msgid "Что-то пошло не так"
+msgstr "Something went wrong"
+
+#: templates/500.html:16
+msgid "Мы уже знаем об ошибке. Обновите страницу через минуту."
+msgstr "We already know about the error. Refresh the page in a minute."
+
+#: templates/accounts/change_password.html:3
+#: templates/accounts/change_password.html:8
+#: templates/accounts/change_password.html:9
+msgid "Смена пароля"
+msgstr "Change password"
+
+#: templates/accounts/change_password.html:8 templates/accounts/profile.html:3
+#: templates/accounts/profile_edit.html:8 templates/includes/footer.html:22
+#: templates/includes/navbar.html:64
+msgid "Кабинет"
+msgstr "My account"
+
+#: templates/accounts/change_password.html:15
+#: templates/accounts/password_reset_confirm.html:14
+msgid "Сохранить пароль"
+msgstr "Save password"
+
+#: templates/accounts/change_password.html:16
+#: templates/accounts/profile_edit.html:26
+#: templates/reviews/review_confirm_delete.html:17
+#: templates/reviews/review_form.html:20
+msgid "Отмена"
+msgstr "Cancel"
+
+#: templates/accounts/login.html:3 templates/virtual_tours/tour.html:125
+#: templates/virtual_tours/tour.html:139 virtual_tours/models.py:20
+msgid "Вход"
+msgstr "Sign in"
+
+#: templates/accounts/login.html:8
+msgid "Вход в KINORA"
+msgstr "Sign in to KINORA"
+
+#: templates/accounts/login.html:9
+msgid "Сеансы, 3D-туры по залам и избранное — после входа."
+msgstr ""
+"Showtimes, 3D hall tours and favourites are available after you sign in."
+
+#: templates/accounts/login.html:23
+msgid "Запомнить меня"
+msgstr "Remember me"
+
+#: templates/accounts/login.html:24
+msgid "Забыли пароль?"
+msgstr "Forgot password?"
+
+#: templates/accounts/login.html:26
+#: templates/accounts/password_reset_complete.html:11
+#: templates/accounts/register.html:16 templates/cinemas/cinema_detail.html:62
+#: templates/includes/navbar.html:77 templates/includes/navbar.html:98
+msgid "Войти"
+msgstr "Sign in"
+
+#: templates/accounts/login.html:28
+msgid "Нет аккаунта?"
+msgstr "No account?"
+
+#: templates/accounts/login.html:28
+msgid "Зарегистрироваться"
+msgstr "Sign up"
+
+#: templates/accounts/password_reset_complete.html:10
+msgid "Теперь войдите с новым паролем."
+msgstr "Now sign in with your new password."
+
+#: templates/accounts/password_reset_confirm.html:3
+#: templates/accounts/password_reset_confirm.html:9
+msgid "Новый пароль"
+msgstr "New password"
+
+#: templates/accounts/password_reset_confirm.html:10
+msgid "Придумайте пароль не короче 8 символов."
+msgstr "Choose a password of at least 8 characters."
+
+#: templates/accounts/password_reset_confirm.html:17
+msgid "Ссылка устарела"
+msgstr "Link expired"
+
+#: templates/accounts/password_reset_confirm.html:18
+msgid ""
+"Ссылка для смены пароля недействительна или уже использована. Запросите "
+"новую."
+msgstr ""
+"The password reset link is invalid or has already been used. Request a new "
+"one."
+
+#: templates/accounts/password_reset_confirm.html:19
+msgid "Запросить новую ссылку"
+msgstr "Request a new link"
+
+#: templates/accounts/password_reset_done.html:3
+#: templates/accounts/password_reset_done.html:9
+msgid "Проверьте почту"
+msgstr "Check your email"
+
+#: templates/accounts/password_reset_done.html:10
+msgid ""
+"Если такой email зарегистрирован, мы отправили на него ссылку для смены "
+"пароля. Письмо может попасть в спам."
+msgstr ""
+"If this email is registered, we've sent a password reset link to it. The "
+"message may end up in spam."
+
+#: templates/accounts/password_reset_done.html:11
+#: templates/accounts/password_reset_form.html:15
+msgid "Вернуться ко входу"
+msgstr "Back to sign in"
+
+#: templates/accounts/password_reset_email.txt:1
+msgid "Здравствуйте!"
+msgstr "Hello!"
+
+#: templates/accounts/password_reset_email.txt:3
+msgid ""
+"Вы запросили смену пароля на KINORA. Перейдите по ссылке, чтобы задать новый"
+" пароль:"
+msgstr ""
+"You requested a password reset on KINORA. Follow the link to set a new "
+"password:"
+
+#: templates/accounts/password_reset_email.txt:7
+msgid "Если вы не запрашивали смену пароля, просто проигнорируйте это письмо."
+msgstr "If you didn't request a password reset, just ignore this email."
+
+#: templates/accounts/password_reset_form.html:3
+#: templates/accounts/password_reset_form.html:8
+msgid "Восстановление пароля"
+msgstr "Reset password"
+
+#: templates/accounts/password_reset_form.html:9
+msgid "Укажите email — отправим ссылку для смены пароля."
+msgstr "Enter your email and we'll send a password reset link."
+
+#: templates/accounts/password_reset_form.html:13
+msgid "Отправить ссылку"
+msgstr "Send link"
+
+#: templates/accounts/password_reset_subject.txt:1
+msgid "KINORA: смена пароля"
+msgstr "KINORA: password reset"
+
+#: templates/accounts/profile.html:16
+#, python-format
+msgid "%(n)s оценка"
+msgid_plural "%(n)s оценок"
+msgstr[0] "%(n)s rating"
+msgstr[1] "%(n)s ratings"
+
+#: templates/accounts/profile.html:20
+msgid "Редактировать"
+msgstr "Edit"
+
+#: templates/accounts/profile.html:21 templates/accounts/profile_edit.html:27
+msgid "Сменить пароль"
+msgstr "Change password"
+
+#: templates/accounts/profile.html:27
+msgid "Разделы кабинета"
+msgstr "Account sections"
+
+#: templates/accounts/profile.html:28 templates/favorites/list.html:3
+#: templates/favorites/list.html:7 templates/includes/navbar.html:48
+#: templates/includes/navbar.html:65 templates/includes/navbar.html:94
+msgid "Избранное"
+msgstr "Favourites"
+
+#: templates/accounts/profile.html:29 templates/accounts/profile.html:49
+msgid "Любимые кинотеатры"
+msgstr "Favourite cinemas"
+
+#: templates/accounts/profile.html:30 templates/accounts/profile.html:56
+#: templates/favorites/list.html:20 templates/movies/movie_detail.html:35
+msgid "Хочу посмотреть"
+msgstr "Watchlist"
+
+#: templates/accounts/profile.html:31 templates/accounts/profile.html:63
+msgid "История просмотров"
+msgstr "Viewing history"
+
+#: templates/accounts/profile.html:32
+msgid "Переходы к покупке"
+msgstr "Ticket site visits"
+
+#: templates/accounts/profile.html:33
+msgid "Трейлеры"
+msgstr "Trailers"
+
+#: templates/accounts/profile.html:34
+msgid "Мои отзывы"
+msgstr "My reviews"
+
+#: templates/accounts/profile.html:35 templates/accounts/profile.html:123
+#: templates/includes/navbar.html:66 templates/recommendations/list.html:3
+msgid "Рекомендации"
+msgstr "Recommendations"
+
+#: templates/accounts/profile.html:36 templates/accounts/profile.html:131
+#: templates/includes/navbar.html:51 templates/notifications/list.html:3
+#: templates/notifications/list.html:8 templates/notifications/settings.html:8
+msgid "Уведомления"
+msgstr "Notifications"
+
+#: templates/accounts/profile.html:37 templates/accounts/profile.html:145
+msgid "Язык и тема"
+msgstr "Language and theme"
+
+#: templates/accounts/profile.html:42
+msgid "Избранные фильмы"
+msgstr "Favourite movies"
+
+#: templates/accounts/profile.html:42 templates/accounts/profile.html:123
+#: templates/accounts/profile.html:132 templates/movies/movie_detail.html:64
+#: templates/showtimes/showtime_list.html:24
+msgid "Все"
+msgstr "All"
+
+#: templates/accounts/profile.html:45
+msgid "Нажмите «В избранное» на странице фильма, и он появится здесь."
+msgstr "Tap “Add to favourites” on a movie page and it will appear here."
+
+#: templates/accounts/profile.html:52
+msgid "Пока нет любимых кинотеатров."
+msgstr "No favourite cinemas yet."
+
+#: templates/accounts/profile.html:59
+msgid "Добавляйте фильмы, чтобы не пропустить начало показов."
+msgstr "Add movies so you don't miss when they start showing."
+
+#: templates/accounts/profile.html:66
+msgid "Здесь появятся фильмы, которые вы открывали."
+msgstr "Movies you've opened will appear here."
+
+#: templates/accounts/profile.html:70
+msgid "Переходы к покупке билетов"
+msgstr "Visits to ticket sites"
+
+#: templates/accounts/profile.html:71
+msgid "KINORA не продаёт билеты — это ваши переходы на сайты кинотеатров."
+msgstr ""
+"KINORA doesn't sell tickets — these are your visits to cinema websites."
+
+#: templates/accounts/profile.html:81 templates/core/home.html:73
+#: templates/core/home.html:168 templates/core/home.html:184
+msgid "Открыть"
+msgstr "Open"
+
+#: templates/accounts/profile.html:85
+msgid "Переходов пока не было."
+msgstr "No visits yet."
+
+#: templates/accounts/profile.html:89
+msgid "Недавние трейлеры"
+msgstr "Recent trailers"
+
+#: templates/accounts/profile.html:92
+msgid "Вы ещё не смотрели трейлеры."
+msgstr "You haven't watched any trailers yet."
+
+#: templates/accounts/profile.html:97
+msgid "Мои отзывы и оценки"
+msgstr "My reviews and ratings"
+
+#: templates/accounts/profile.html:98
+#, python-format
+msgid "Средняя оценка %(v)s"
+msgstr "Average rating %(v)s"
+
+#: templates/accounts/profile.html:106 templates/accounts/profile.html:114
+#: templates/accounts/profile.html:151
+#: templates/cinemas/cinema_detail.html:138
+#: templates/movies/movie_detail.html:160
+msgid "Изменить"
+msgstr "Edit"
+
+#: templates/accounts/profile.html:107 templates/accounts/profile.html:115
+#: templates/cinemas/cinema_detail.html:139
+#: templates/movies/movie_detail.html:161
+#: templates/reviews/review_confirm_delete.html:16
+msgid "Удалить"
+msgstr "Delete"
+
+#: templates/accounts/profile.html:113
+#: templates/cinemas/cinema_detail.html:132
+#, python-format
+msgid "Комфорт %(v)s/10"
+msgstr "Comfort %(v)s/10"
+
+#: templates/accounts/profile.html:119
+msgid "Оцените фильм от 1 до 10 на его странице."
+msgstr "Rate a movie from 1 to 10 on its page."
+
+#: templates/accounts/profile.html:126
+msgid "Оцените пару фильмов — и мы подберём похожие."
+msgstr "Rate a couple of movies and we'll find similar ones."
+
+#: templates/accounts/profile.html:140
+msgid "Новых уведомлений нет."
+msgstr "No new notifications."
+
+#: templates/accounts/profile.html:141
+msgid "Настроить уведомления"
+msgstr "Notification settings"
+
+#: templates/accounts/profile.html:147 templates/core/search.html:38
+#: templates/includes/navbar.html:22 templates/movies/movie_detail.html:74
+#: templates/movies/movie_list.html:31
+#: templates/showtimes/showtime_list.html:34
+msgid "Язык"
+msgstr "Language"
+
+#: templates/accounts/profile.html:148
+msgid "Тема"
+msgstr "Theme"
+
+#: templates/accounts/profile.html:149
+msgid "Любимые жанры"
+msgstr "Favourite genres"
+
+#: templates/accounts/profile_edit.html:3
+#: templates/accounts/profile_edit.html:9
+msgid "Настройки профиля"
+msgstr "Profile settings"
+
+#: templates/accounts/profile_edit.html:8 templates/includes/navbar.html:68
+#: templates/notifications/list.html:9 templates/notifications/settings.html:8
+msgid "Настройки"
+msgstr "Settings"
+
+#: templates/accounts/profile_edit.html:16
+msgid "Фото до 2 МБ. Без фото покажем первую букву имени."
+msgstr ""
+"Photo up to 2 MB. Without a photo we'll show the first letter of your name."
+
+#: templates/accounts/profile_edit.html:21
+msgid "Язык, тема и любимые жанры"
+msgstr "Language, theme and favourite genres"
+
+#: templates/accounts/profile_edit.html:25
+#: templates/notifications/settings.html:15
+#: templates/reviews/review_form.html:19
+msgid "Сохранить"
+msgstr "Save"
+
+#: templates/accounts/register.html:3 templates/accounts/register.html:8
+#: templates/includes/footer.html:22 templates/includes/navbar.html:78
+#: templates/includes/navbar.html:99
+msgid "Регистрация"
+msgstr "Sign up"
+
+#: templates/accounts/register.html:9
+msgid "Сохраняйте фильмы, получайте уведомления о премьерах и сеансах."
+msgstr "Save movies and get notified about premieres and showtimes."
+
+#: templates/accounts/register.html:14
+msgid "Создать аккаунт"
+msgstr "Create account"
+
+#: templates/accounts/register.html:16
+msgid "Уже есть аккаунт?"
+msgstr "Already have an account?"
+
+#: templates/accounts/verify_email.html:3
+#: templates/accounts/verify_email.html:8
+msgid "Подтверждение email"
+msgstr "Email confirmation"
+
+#: templates/accounts/verify_email.html:9
+#, python-format
+msgid ""
+"Введите 6-значный код, который мы отправили на %(email)s. Код действует 10 "
+"минут."
+msgstr ""
+"Enter the 6-digit code we sent to %(email)s. The code is valid for 10 "
+"minutes."
+
+#: templates/accounts/verify_email.html:13
+msgid "Подтвердить"
+msgstr "Confirm"
+
+#: templates/accounts/verify_email.html:17
+msgid "Не пришёл код?"
+msgstr "Didn't get the code?"
+
+#: templates/accounts/verify_email.html:17
+msgid "Отправить ещё раз"
+msgstr "Send again"
+
+#: templates/accounts/verify_email.html:19
+msgid "Изменить email"
+msgstr "Change email"
+
+#: templates/base.html:8
+msgid "Кино в Душанбе"
+msgstr "Movies in Dushanbe"
+
+#: templates/base.html:37
+msgid "Перейти к содержимому"
+msgstr "Skip to content"
+
+#: templates/base.html:46
+msgid "Показать пароль"
+msgstr "Show password"
+
+#: templates/base.html:47
+msgid "Скрыть пароль"
+msgstr "Hide password"
+
+#: templates/base.html:48 templates/core/search.html:67
+msgid "Ничего не найдено"
+msgstr "Nothing found"
+
+#: templates/base.html:49
+msgid "Фильм"
+msgstr "Movie"
+
+#: templates/base.html:50 templates/movies/movie_detail.html:62
+#: templates/showtimes/showtime_list.html:22
+msgid "Кинотеатр"
+msgstr "Cinema"
+
+#: templates/base.html:51
+msgid "Все результаты"
+msgstr "All results"
+
+#: templates/base.html:52
+msgid "Оценка"
+msgstr "Rating"
+
+#: templates/base.html:53
+msgid "Выберите оценку"
+msgstr "Choose a rating"
+
+#: templates/base.html:54
+msgid "из 10"
+msgstr "of 10"
+
+#: templates/base.html:56
+msgid "Место"
+msgstr "Seat"
+
+#: templates/base.html:57 templates/virtual_tours/hall.html:130
+msgid "Цена"
+msgstr "Price"
+
+#: templates/base.html:58 templates/includes/price.html:1
+#: templates/virtual_tours/hall.html:125
+msgid "Цена уточняется"
+msgstr "Price to be confirmed"
+
+#: templates/base.html:59
+msgid "Не удалось выполнить действие. Попробуйте ещё раз."
+msgstr "The action failed. Please try again."
+
+#: templates/base.html:60 templates/includes/messages.html:9
+#: templates/movies/movie_detail.html:214
+#: templates/virtual_tours/hall.html:115 templates/virtual_tours/tour.html:135
+msgid "Закрыть"
+msgstr "Close"
+
+#: templates/cinemas/cinema_detail.html:9 templates/cinemas/hall.html:8
+#: templates/movies/movie_detail.html:15 templates/movies/trailer.html:8
+msgid "Навигация"
+msgstr "Breadcrumbs"
+
+#: templates/cinemas/cinema_detail.html:10 templates/cinemas/hall.html:9
+#: templates/core/home.html:230 templates/core/search.html:57
+#: templates/favorites/list.html:30 templates/includes/footer.html:18
+#: templates/includes/footer.html:19 templates/includes/navbar.html:14
+#: templates/includes/navbar.html:91
+msgid "Кинотеатры"
+msgstr "Cinemas"
+
+#: templates/cinemas/cinema_detail.html:13
+#: templates/cinemas/cinema_detail.html:155
+#: templates/includes/cinema_card.html:12
+#: templates/movies/movie_detail.html:107
+msgid "Адрес уточняется"
+msgstr "Address to be confirmed"
+
+#: templates/cinemas/cinema_detail.html:16
+#, python-format
+msgid "Комфорт залов %(v)s"
+msgstr "Hall comfort %(v)s"
+
+#: templates/cinemas/cinema_detail.html:17
+#: templates/includes/cinema_card.html:18
+#, python-format
+msgid "%(n)s зал"
+msgid_plural "%(n)s залов"
+msgstr[0] "%(n)s hall"
+msgstr[1] "%(n)s halls"
+
+#: templates/cinemas/cinema_detail.html:18
+#, python-format
+msgid "%(n)s этаж"
+msgid_plural "%(n)s этажей"
+msgstr[0] "%(n)s floor"
+msgstr[1] "%(n)s floors"
+
+#: templates/cinemas/cinema_detail.html:22
+#: templates/cinemas/cinema_detail.html:172
+msgid "3D-тур"
+msgstr "3D tour"
+
+#: templates/cinemas/cinema_detail.html:24 templates/cinemas/hall.html:61
+#: templates/cinemas/hall.html:86 templates/includes/showtime.html:23
+#: templates/virtual_tours/hall.html:72
+msgid "Купить билет"
+msgstr "Buy ticket"
+
+#: templates/cinemas/cinema_detail.html:27
+#: templates/movies/movie_detail.html:33
+msgid "В избранном"
+msgstr "In favourites"
+
+#: templates/cinemas/cinema_detail.html:27
+#: templates/movies/movie_detail.html:33
+msgid "В избранное"
+msgstr "Add to favourites"
+
+#: templates/cinemas/cinema_detail.html:37
+msgid "Фотографии"
+msgstr "Photos"
+
+#: templates/cinemas/cinema_detail.html:51
+msgid "О кинотеатре"
+msgstr "About the cinema"
+
+#: templates/cinemas/cinema_detail.html:57
+msgid "Ближайшие сеансы"
+msgstr "Upcoming showtimes"
+
+#: templates/cinemas/cinema_detail.html:61
+msgid "Войдите, чтобы увидеть сеансы и цены"
+msgstr "Sign in to see showtimes and prices"
+
+#: templates/cinemas/cinema_detail.html:72 templates/core/home.html:22
+#: templates/movies/movie_detail.html:25
+#: templates/movies/movie_detail.html:193
+#, python-format
+msgid "%(n)s мин"
+msgstr "%(n)s min"
+
+#: templates/cinemas/cinema_detail.html:74
+#: templates/movies/movie_detail.html:109
+msgid "Данные обновлены"
+msgstr "Data updated"
+
+#: templates/cinemas/cinema_detail.html:82
+#: templates/movies/movie_detail.html:117
+msgid "Сеансов пока нет"
+msgstr "No showtimes yet"
+
+#: templates/cinemas/cinema_detail.html:82
+msgid "Расписание обновляется автоматически с сайта кинотеатра."
+msgstr "The schedule updates automatically from the cinema's website."
+
+#: templates/cinemas/cinema_detail.html:89
+#: templates/virtual_tours/tour.html:70
+msgid "Залы"
+msgstr "Halls"
+
+#: templates/cinemas/cinema_detail.html:96 templates/cinemas/hall.html:17
+#, python-format
+msgid "%(n)s мест"
+msgstr "%(n)s seats"
+
+#: templates/cinemas/cinema_detail.html:96
+msgid "Вместимость уточняется"
+msgstr "Capacity to be confirmed"
+
+#: templates/cinemas/cinema_detail.html:99
+msgid "Схема"
+msgstr "Seat map"
+
+#: templates/cinemas/cinema_detail.html:106
+msgid "Информация о залах уточняется."
+msgstr "Hall information is being confirmed."
+
+#: templates/cinemas/cinema_detail.html:112
+#: templates/movies/movie_detail.html:126
+msgid "Отзывы"
+msgstr "Reviews"
+
+#: templates/cinemas/cinema_detail.html:114
+#: templates/movies/movie_detail.html:127
+msgid "Изменить мой отзыв"
+msgstr "Edit my review"
+
+#: templates/cinemas/cinema_detail.html:116
+msgid "Оценить кинотеатр"
+msgstr "Rate the cinema"
+
+#: templates/cinemas/cinema_detail.html:125
+#: templates/movies/movie_detail.html:153
+msgid "Зритель"
+msgstr "Viewer"
+
+#: templates/cinemas/cinema_detail.html:145
+#: templates/movies/movie_detail.html:167
+msgid "Отзывов пока нет — станьте первым."
+msgstr "No reviews yet — be the first."
+
+#: templates/cinemas/cinema_detail.html:153
+msgid "Контакты"
+msgstr "Contacts"
+
+#: templates/cinemas/cinema_detail.html:158
+msgid "Официальный сайт"
+msgstr "Official website"
+
+#: templates/cinemas/cinema_detail.html:159
+msgid "Покупка билетов"
+msgstr "Buy tickets"
+
+#: templates/cinemas/cinema_detail.html:165
+#: templates/virtual_tours/tour.html:65
+msgid "Этажи"
+msgstr "Floors"
+
+#: templates/cinemas/cinema_detail.html:174
+msgid "Пройдите от входа до зала и посмотрите вид с места."
+msgstr ""
+"Walk from the entrance to the hall and preview the view from your seat."
+
+#: templates/cinemas/cinema_detail.html:175
+msgid "Открыть 3D-тур"
+msgstr "Open 3D tour"
+
+#: templates/cinemas/cinema_detail.html:179
+#, python-format
+msgid "Данные проверены: %(d)s"
+msgstr "Data verified: %(d)s"
+
+#: templates/cinemas/cinema_detail.html:180
+#: templates/movies/movie_detail.html:197
+msgid "Источник"
+msgstr "Source"
+
+#: templates/cinemas/cinema_list.html:3 templates/cinemas/cinema_list.html:8
+msgid "Кинотеатры Душанбе"
+msgstr "Cinemas of Dushanbe"
+
+#: templates/cinemas/cinema_list.html:9
+msgid ""
+"Адреса, залы, сеансы и 3D-туры. Данные берём с официальных сайтов и страниц "
+"кинотеатров."
+msgstr ""
+"Addresses, halls, showtimes and 3D tours. Data comes from the cinemas' "
+"official websites and pages."
+
+#: templates/cinemas/cinema_list.html:16
+msgid "Кинотеатры ещё не загружены"
+msgstr "Cinemas haven't been loaded yet"
+
+#: templates/cinemas/cinema_list.html:16
+msgid "Данные появятся после синхронизации с источниками."
+msgstr "Data will appear after syncing with the sources."
+
+#: templates/cinemas/hall.html:22 templates/includes/showtime.html:20
+msgid "Посмотреть кинозал в 3D"
+msgstr "View the hall in 3D"
+
+#: templates/cinemas/hall.html:31
+msgid "Экран"
+msgstr "Screen"
+
+#: templates/cinemas/hall.html:41
+#, python-format
+msgid "Ряд %(r)s, место %(n)s"
+msgstr "Row %(r)s, seat %(n)s"
+
+#: templates/cinemas/hall.html:52
+msgid "Выбрано"
+msgstr "Selected"
+
+#: templates/cinemas/hall.html:57
+msgid "Выбранное место"
+msgstr "Selected seat"
+
+#: templates/cinemas/hall.html:58
+msgid "Нажмите на кресло на схеме"
+msgstr "Click a seat on the map"
+
+#: templates/cinemas/hall.html:65
+msgid "Схема зала уточняется"
+msgstr "Seat map to be confirmed"
+
+#: templates/cinemas/hall.html:65
+msgid "Мы ещё не получили проверенную схему кресел для этого зала."
+msgstr "We don't have a verified seat map for this hall yet."
+
+#: templates/cinemas/hall.html:70
+msgid "Сеансы в этом зале"
+msgstr "Showtimes in this hall"
+
+#: templates/cinemas/hall.html:93
+msgid "Ближайших сеансов в этом зале нет."
+msgstr "No upcoming showtimes in this hall."
+
+#: templates/core/home.html:3
+msgid "Афиша кинотеатров Душанбе"
+msgstr "What's on in Dushanbe cinemas"
+
+#: templates/core/home.html:10 templates/core/home.html:16
+#: templates/core/home.html:88
+msgid "Сейчас в кино"
+msgstr "Now showing"
+
+#: templates/core/home.html:26 templates/movies/movie_detail.html:29
+#: templates/movies/trailer.html:24
+msgid "Выбрать сеанс"
+msgstr "Choose a showtime"
+
+#: templates/core/home.html:27 templates/movies/movie_detail.html:31
+msgid "Смотреть трейлер"
+msgstr "Watch trailer"
+
+#: templates/core/home.html:28
+msgid "Подробнее"
+msgstr "Details"
+
+#: templates/core/home.html:38
+msgid "Слайды"
+msgstr "Slides"
+
+#: templates/core/home.html:44
+msgid "Предыдущий фильм"
+msgstr "Previous movie"
+
+#: templates/core/home.html:45
+msgid "Следующий фильм"
+msgstr "Next movie"
+
+#: templates/core/home.html:55
+msgid "Все кинотеатры Душанбе в одном месте"
+msgstr "Every cinema in Dushanbe in one place"
+
+#: templates/core/home.html:56
+msgid ""
+"Афиша, сеансы и цены собираются с официальных сайтов кинотеатров. Расписание"
+" скоро появится."
+msgstr ""
+"Listings, showtimes and prices are collected from the cinemas' official "
+"websites. The schedule will appear soon."
+
+#: templates/core/home.html:64
+msgid "Постеры фильмов в прокате"
+msgstr "Posters of movies now showing"
+
+#: templates/core/home.html:89
+msgid "Фильмы, на которые есть сеансы в кинотеатрах Душанбе."
+msgstr "Movies with showtimes in Dushanbe cinemas."
+
+#: templates/core/home.html:91
+msgid "Все фильмы"
+msgstr "All movies"
+
+#: templates/core/home.html:105 templates/core/home.html:109
+msgid "Популярные"
+msgstr "Popular"
+
+#: templates/core/home.html:106
+msgid "Чаще всего смотрят, добавляют в избранное и оценивают на KINORA."
+msgstr "Most viewed, favourited and rated on KINORA."
+
+#: templates/core/home.html:124 templates/includes/pagination.html:5
+#: templates/virtual_tours/tour.html:57 templates/virtual_tours/tour.html:91
+msgid "Назад"
+msgstr "Previous"
+
+#: templates/core/home.html:125
+msgid "Листайте мышью, свайпом или стрелками"
+msgstr "Drag, swipe or use the arrow keys"
+
+#: templates/core/home.html:126 templates/includes/pagination.html:7
+#: templates/virtual_tours/tour.html:88
+msgid "Вперёд"
+msgstr "Next"
+
+#: templates/core/home.html:136
+msgid "Премьеры недели"
+msgstr "This week's premieres"
+
+#: templates/core/home.html:149
+msgid "Все мультфильмы"
+msgstr "All cartoons"
+
+#: templates/core/home.html:201
+msgid ""
+"Добавьте фильм в «Хочу посмотреть» — пришлём уведомление, когда появятся "
+"сеансы."
+msgstr ""
+"Add a movie to your watchlist and we'll notify you when showtimes appear."
+
+#: templates/core/home.html:203
+msgid "Все премьеры"
+msgstr "All premieres"
+
+#: templates/core/home.html:215
+msgid "По жанрам"
+msgstr "By genre"
+
+#: templates/core/home.html:229
+msgid "Все кинотеатры Душанбе"
+msgstr "All cinemas in Dushanbe"
+
+#: templates/core/home.html:244
+msgid "Рекомендуем вам"
+msgstr "Recommended for you"
+
+#: templates/core/home.html:245
+msgid "Подобрано по вашим жанрам, оценкам и любимым кинотеатрам."
+msgstr "Picked using your genres, ratings and favourite cinemas."
+
+#: templates/core/home.html:247
+msgid "Все рекомендации"
+msgstr "All recommendations"
+
+#: templates/core/home.html:260
+msgid "Найти фильм или кинотеатр"
+msgstr "Find a movie or cinema"
+
+#: templates/core/home.html:261
+msgid "Ищите по названию, актёру, режиссёру или адресу кинотеатра."
+msgstr "Search by title, actor, director or cinema address."
+
+#: templates/core/search.html:3
+#, python-format
+msgid "Поиск: %(q)s"
+msgstr "Search: %(q)s"
+
+#: templates/core/search.html:3 templates/core/search.html:8
+#: templates/includes/footer.html:21
+msgid "Поиск"
+msgstr "Search"
+
+#: templates/core/search.html:8
+#, python-format
+msgid "Результаты по запросу «%(q)s»"
+msgstr "Results for “%(q)s”"
+
+#: templates/core/search.html:13
+msgid "Название, актёр, режиссёр"
+msgstr "Title, actor, director"
+
+#: templates/core/search.html:17
+msgid "Рейтинг от"
+msgstr "Rating from"
+
+#: templates/core/search.html:19 templates/core/search.html:26
+#: templates/core/search.html:33 templates/core/search.html:40
+#: templates/movies/movie_detail.html:76 templates/movies/movie_detail.html:85
+#: templates/movies/movie_list.html:26 templates/movies/movie_list.html:33
+#: templates/movies/movie_list.html:42
+#: templates/showtimes/showtime_list.html:36
+#: templates/showtimes/showtime_list.html:45
+msgid "Любой"
+msgstr "Any"
+
+#: templates/core/search.html:24 templates/movies/movie_detail.html:194
+#: templates/movies/movie_list.html:40
+msgid "Возраст"
+msgstr "Age"
+
+#: templates/core/search.html:31 templates/movies/movie_detail.html:83
+#: templates/movies/movie_list.html:24
+#: templates/showtimes/showtime_list.html:43
+msgid "Формат"
+msgstr "Format"
+
+#: templates/core/search.html:41 templates/movies/movie_list.html:34
+msgid "Русский"
+msgstr "Russian"
+
+#: templates/core/search.html:42 templates/movies/movie_list.html:35
+msgid "Таджикский"
+msgstr "Tajik"
+
+#: templates/core/search.html:43 templates/movies/movie_list.html:36
+msgid "Английский"
+msgstr "English"
+
+#: templates/core/search.html:47
+msgid "Дата сеанса"
+msgstr "Showtime date"
+
+#: templates/core/search.html:51
+msgid "Найти"
+msgstr "Search"
+
+#: templates/core/search.html:67
+msgid "Проверьте написание или попробуйте другое слово."
+msgstr "Check the spelling or try another word."
+
+#: templates/favorites/list.html:14
+msgid "Избранных фильмов пока нет"
+msgstr "No favourite movies yet"
+
+#: templates/favorites/list.html:14
+msgid "Открыть афишу"
+msgstr "Open listings"
+
+#: templates/favorites/list.html:24
+msgid "Список пуст"
+msgstr "The list is empty"
+
+#: templates/favorites/list.html:24
+msgid ""
+"Отмечайте фильмы из раздела «Скоро» — пришлём уведомление о начале показов."
+msgstr ""
+"Mark movies from “Coming soon” and we'll notify you when they start showing."
+
+#: templates/favorites/list.html:34
+msgid "Любимых кинотеатров пока нет"
+msgstr "No favourite cinemas yet"
+
+#: templates/favorites/list.html:34 templates/includes/footer.html:20
+msgid "Все кинотеатры"
+msgstr "All cinemas"
+
+#: templates/includes/accuracy_warning.html:2
+#: templates/virtual_tours/hall.html:33 templates/virtual_tours/tour.html:31
+msgid ""
+"Данная 3D-модель является приблизительной реконструкцией. Реальное "
+"расположение объектов и вид с места могут отличаться"
+msgstr ""
+"This 3D model is an approximate reconstruction. The actual layout and the "
+"view from a seat may differ"
+
+#: templates/includes/cinema_card.html:16
+#, python-format
+msgid "%(n)s сеанс"
+msgid_plural "%(n)s сеансов"
+msgstr[0] "%(n)s showtime"
+msgstr[1] "%(n)s showtimes"
+
+#: templates/includes/footer.html:9
+msgid ""
+"Все кинотеатры Душанбе в одном месте: афиша, сеансы, цены и 3D-туры по "
+"залам."
+msgstr ""
+"Every cinema in Dushanbe in one place: listings, showtimes, prices and 3D "
+"hall tours."
+
+#: templates/includes/footer.html:16 templates/includes/navbar.html:67
+#: templates/includes/navbar.html:95 templates/showtimes/showtime_list.html:3
+#: templates/showtimes/showtime_list.html:8
+msgid "Все сеансы"
+msgstr "All showtimes"
+
+#: templates/includes/footer.html:25
+msgid ""
+"KINORA — агрегатор. Билеты продаются на официальных сайтах кинотеатров; цены"
+" и доступность мест уточняйте там."
+msgstr ""
+"KINORA is an aggregator. Tickets are sold on the cinemas' official websites;"
+" check prices and seat availability there."
+
+#: templates/includes/navbar.html:5
+msgid "на главную"
+msgstr "home page"
+
+#: templates/includes/navbar.html:10
+msgid "Основная навигация"
+msgstr "Main navigation"
+
+#: templates/includes/navbar.html:11 templates/includes/navbar.html:88
+msgid "Главная"
+msgstr "Home"
+
+#: templates/includes/navbar.html:41
+msgid "Сменить тему"
+msgstr "Switch theme"
+
+#: templates/includes/navbar.html:56
+msgid "Меню профиля"
+msgstr "Profile menu"
+
+#: templates/includes/navbar.html:69
+msgid "Админка"
+msgstr "Admin"
+
+#: templates/includes/navbar.html:72
+msgid "Выйти"
+msgstr "Sign out"
+
+#: templates/includes/navbar.html:82
+msgid "Меню"
+msgstr "Menu"
+
+#: templates/includes/pagination.html:4
+msgid "Страницы"
+msgstr "Pages"
+
+#: templates/includes/pagination.html:6
+#, python-format
+msgid "Страница %(a)s из %(b)s"
+msgstr "Page %(a)s of %(b)s"
+
+#: templates/includes/price.html:1
+msgid "от"
+msgstr "from"
+
+#: templates/includes/rating_chip.html:1
+msgid "Рейтинг"
+msgstr "Rating"
+
+#: templates/includes/rating_chip.html:1
+#: templates/movies/movie_detail.html:177
+msgid "Оценка зрителей KINORA"
+msgstr "KINORA audience rating"
+
+#: templates/includes/search_form.html:4
+msgid "Поиск фильмов и кинотеатров"
+msgstr "Search movies and cinemas"
+
+#: templates/includes/search_form.html:6
+msgid "Фильм, актёр, кинотеатр"
+msgstr "Movie, actor, cinema"
+
+#: templates/includes/showtime.html:12
+msgid "Зал уточняется"
+msgstr "Hall to be confirmed"
+
+#: templates/includes/showtime.html:20
+msgid "Кинозал в 3D"
+msgstr "Hall in 3D"
+
+#: templates/includes/showtime.html:21 templates/virtual_tours/hall.html:52
+msgid "Выбрать место"
+msgstr "Choose a seat"
+
+#: templates/movies/movie_detail.html:11
+#, python-format
+msgid "Постер фильма «%(t)s»"
+msgstr "Poster for “%(t)s”"
+
+#: templates/movies/movie_detail.html:35
+msgid "Хочу посмотреть ✓"
+msgstr "In watchlist ✓"
+
+#: templates/movies/movie_detail.html:46
+msgid "О фильме"
+msgstr "About the movie"
+
+#: templates/movies/movie_detail.html:52
+msgid "Сеансы"
+msgstr "Showtimes"
+
+#: templates/movies/movie_detail.html:55
+#: templates/showtimes/showtime_list.html:15
+msgid "Дата"
+msgstr "Date"
+
+#: templates/movies/movie_detail.html:57
+#: templates/showtimes/showtime_list.html:17
+msgid "Все дни"
+msgstr "All days"
+
+#: templates/movies/movie_detail.html:69
+#: templates/showtimes/showtime_list.html:29
+msgid "Не раньше"
+msgstr "Not before"
+
+#: templates/movies/movie_detail.html:91
+#: templates/showtimes/showtime_list.html:51
+msgid "Цена до, TJS"
+msgstr "Max price, TJS"
+
+#: templates/movies/movie_detail.html:95 templates/movies/movie_list.html:55
+#: templates/showtimes/showtime_list.html:55
+msgid "Показать"
+msgstr "Show"
+
+#: templates/movies/movie_detail.html:96 templates/movies/movie_list.html:56
+#: templates/showtimes/showtime_list.html:56
+msgid "Сбросить"
+msgstr "Reset"
+
+#: templates/movies/movie_detail.html:117
+msgid "Сеансов по этим условиям нет"
+msgstr "No showtimes match these filters"
+
+#: templates/movies/movie_detail.html:118
+msgid ""
+"Расписание обновляется автоматически. Добавьте фильм в «Хочу посмотреть» — "
+"сообщим о новых сеансах."
+msgstr ""
+"The schedule updates automatically. Add the movie to your watchlist and "
+"we'll tell you about new showtimes."
+
+#: templates/movies/movie_detail.html:121 virtual_tours/services.py:8
+msgid "Доступность уточняется на сайте кинотеатра"
+msgstr "Availability is confirmed on the cinema's website"
+
+#: templates/movies/movie_detail.html:121
+msgid "Покупка — на официальном сайте кинотеатра."
+msgstr "Tickets are bought on the cinema's official website."
+
+#: templates/movies/movie_detail.html:133
+msgid "Ваша оценка"
+msgstr "Your rating"
+
+#: templates/movies/movie_detail.html:141
+#: templates/reviews/review_form.html:10
+msgid "Отзыв"
+msgstr "Review"
+
+#: templates/movies/movie_detail.html:144
+#: templates/reviews/review_form.html:19
+msgid "Опубликовать"
+msgstr "Publish"
+
+#: templates/movies/movie_detail.html:177
+#, python-format
+msgid "%(n)s отзыв"
+msgid_plural "%(n)s отзывов"
+msgstr[0] "%(n)s review"
+msgstr[1] "%(n)s reviews"
+
+#: templates/movies/movie_detail.html:182
+msgid "Внешний рейтинг"
+msgstr "External rating"
+
+#: templates/movies/movie_detail.html:187
+msgid "Информация"
+msgstr "Details"
+
+#: templates/movies/movie_detail.html:189
+msgid "Режиссёр"
+msgstr "Director"
+
+#: templates/movies/movie_detail.html:190
+msgid "В ролях"
+msgstr "Cast"
+
+#: templates/movies/movie_detail.html:192
+msgid "Страна"
+msgstr "Country"
+
+#: templates/movies/movie_detail.html:193
+msgid "Длительность"
+msgstr "Running time"
+
+#: templates/movies/movie_detail.html:195
+msgid "Языки"
+msgstr "Languages"
+
+#: templates/movies/movie_detail.html:196
+msgid "Форматы"
+msgstr "Formats"
+
+#: templates/movies/movie_detail.html:206
+msgid "Похожие фильмы"
+msgstr "Similar movies"
+
+#: templates/movies/movie_detail.html:213 templates/movies/trailer.html:9
+msgid "Трейлер"
+msgstr "Trailer"
+
+#: templates/movies/movie_list.html:9
+#, python-format
+msgid "%(n)s фильм в афише"
+msgid_plural "%(n)s фильмов в афише"
+msgstr[0] "%(n)s movie listed"
+msgstr[1] "%(n)s movies listed"
+
+#: templates/movies/movie_list.html:13
+msgid "Жанры"
+msgstr "Genres"
+
+#: templates/movies/movie_list.html:14
+msgid "Все жанры"
+msgstr "All genres"
+
+#: templates/movies/movie_list.html:47
+msgid "Сортировка"
+msgstr "Sort by"
+
+#: templates/movies/movie_list.html:49
+msgid "Сначала новые"
+msgstr "Newest first"
+
+#: templates/movies/movie_list.html:50
+msgid "По рейтингу"
+msgstr "By rating"
+
+#: templates/movies/movie_list.html:51
+msgid "По названию"
+msgstr "By title"
+
+#: templates/movies/movie_list.html:66
+msgid "Фильмов по этим условиям нет"
+msgstr "No movies match these filters"
+
+#: templates/movies/movie_list.html:66
+msgid ""
+"Измените фильтры или загляните позже — афиша обновляется автоматически."
+msgstr ""
+"Change the filters or check back later — listings update automatically."
+
+#: templates/movies/movie_list.html:66
+msgid "Сбросить фильтры"
+msgstr "Reset filters"
+
+#: templates/movies/trailer.html:3 templates/movies/trailer.html:14
+#, python-format
+msgid "Трейлер: %(t)s"
+msgstr "Trailer: %(t)s"
+
+#: templates/movies/trailer.html:16
+msgid "Трейлер доступен на внешнем сайте"
+msgstr "The trailer is available on an external website"
+
+#: templates/movies/trailer.html:17
+msgid "Открыть трейлер"
+msgstr "Open trailer"
+
+#: templates/movies/trailer.html:20
+msgid "Трейлера пока нет"
+msgstr "No trailer yet"
+
+#: templates/movies/trailer.html:20
+msgid "Вернуться к фильму"
+msgstr "Back to the movie"
+
+#: templates/movies/trailer.html:25
+msgid "К фильму"
+msgstr "To the movie"
+
+#: templates/notifications/list.html:22
+msgid "Уведомлений нет"
+msgstr "No notifications"
+
+#: templates/notifications/list.html:22
+msgid "Сообщим о премьерах, новых сеансах и фильмах из «Хочу посмотреть»."
+msgstr ""
+"We'll tell you about premieres, new showtimes and movies from your "
+"watchlist."
+
+#: templates/notifications/settings.html:10
+msgid "Выберите, о чём сообщать."
+msgstr "Choose what to be notified about."
+
+#: templates/recommendations/list.html:8
+msgid "Рекомендации для вас"
+msgstr "Recommendations for you"
+
+#: templates/recommendations/list.html:9
+msgid ""
+"Подбираем по жанрам избранного, вашим оценкам, истории просмотров и любимым "
+"кинотеатрам."
+msgstr ""
+"Based on the genres of your favourites, your ratings, viewing history and "
+"favourite cinemas."
+
+#: templates/recommendations/list.html:19
+msgid "Пока нечего посоветовать"
+msgstr "Nothing to recommend yet"
+
+#: templates/recommendations/list.html:19
+msgid "Оцените несколько фильмов или выберите любимые жанры в настройках."
+msgstr "Rate a few movies or pick favourite genres in settings."
+
+#: templates/recommendations/list.html:19
+msgid "Выбрать жанры"
+msgstr "Choose genres"
+
+#: templates/reviews/review_confirm_delete.html:3
+#: templates/reviews/review_form.html:22
+msgid "Удалить отзыв"
+msgstr "Delete review"
+
+#: templates/reviews/review_confirm_delete.html:8
+msgid "Удалить отзыв?"
+msgstr "Delete review?"
+
+#: templates/reviews/review_confirm_delete.html:14
+msgid "Отзыв и оценка будут удалены без возможности восстановления."
+msgstr "The review and rating will be deleted permanently."
+
+#: templates/reviews/review_form.html:3 templates/reviews/review_form.html:12
+msgid "Изменить отзыв"
+msgstr "Edit review"
+
+#: templates/reviews/review_form.html:3 templates/reviews/review_form.html:12
+msgid "Новый отзыв"
+msgstr "New review"
+
+#: templates/showtimes/showtime_list.html:9
+msgid ""
+"Расписание всех кинотеатров Душанбе. Цены и места уточняйте на сайте "
+"кинотеатра."
+msgstr ""
+"Schedules for every cinema in Dushanbe. Check prices and seats on the "
+"cinema's website."
+
+#: templates/showtimes/showtime_list.html:68
+msgid "Сеансов не найдено"
+msgstr "No showtimes found"
+
+#: templates/showtimes/showtime_list.html:68
+msgid "Измените фильтры или выберите другой день."
+msgstr "Change the filters or pick another day."
+
+#: templates/virtual_tours/hall.html:4
+#, python-format
+msgid "3D-зал %(hall)s — %(name)s"
+msgstr "3D hall %(hall)s — %(name)s"
+
+#: templates/virtual_tours/hall.html:18
+#, python-format
+msgid "3D-модель зала %(hall)s"
+msgstr "3D model of hall %(hall)s"
+
+#: templates/virtual_tours/hall.html:23 templates/virtual_tours/tour.html:21
+msgid "Загрузка 3D-сцены"
+msgstr "Loading 3D scene"
+
+#: templates/virtual_tours/hall.html:25 templates/virtual_tours/tour.html:23
+msgid "Загрузка 3D-сцены…"
+msgstr "Loading 3D scene…"
+
+#: templates/virtual_tours/hall.html:31 templates/virtual_tours/tour.html:29
+msgid "Точность 3D-модели"
+msgstr "3D model accuracy"
+
+#: templates/virtual_tours/hall.html:37
+msgid ""
+"Схема зала не опубликована: кресла показаны условно, номера рядов и мест не "
+"соответствуют реальным."
+msgstr ""
+"The hall's seat map isn't published: seats are shown schematically and row "
+"and seat numbers don't match the real ones."
+
+#: templates/virtual_tours/hall.html:43 templates/virtual_tours/tour.html:39
+msgid "Качество графики"
+msgstr "Graphics quality"
+
+#: templates/virtual_tours/hall.html:44 templates/virtual_tours/hall.html:105
+#: templates/virtual_tours/tour.html:40 templates/virtual_tours/tour.html:122
+msgid "Управление"
+msgstr "Controls"
+
+#: templates/virtual_tours/hall.html:45 templates/virtual_tours/tour.html:41
+msgid "Во весь экран"
+msgstr "Full screen"
+
+#: templates/virtual_tours/hall.html:46 templates/virtual_tours/tour.html:44
+#: templates/virtual_tours/tour.html:52 templates/virtual_tours/tour.html:102
+msgid "2D-схема"
+msgstr "2D seat map"
+
+#: templates/virtual_tours/hall.html:49
+msgid "Выбор места"
+msgstr "Seat selection"
+
+#: templates/virtual_tours/hall.html:50 templates/virtual_tours/hall.html:69
+#: templates/virtual_tours/hall.html:111
+msgid "Общий вид"
+msgstr "Overview"
+
+#: templates/virtual_tours/hall.html:53
+msgid "Выбрать место…"
+msgstr "Choose a seat…"
+
+#: templates/virtual_tours/hall.html:63
+msgid "Углы и расстояния — оценка по модели, не замер."
+msgstr "Angles and distances are estimated from the model, not measured."
+
+#: templates/virtual_tours/hall.html:65
+msgid "Предыдущее"
+msgstr "Previous"
+
+#: templates/virtual_tours/hall.html:66
+msgid "Следующее"
+msgstr "Next"
+
+#: templates/virtual_tours/hall.html:70
+msgid "Сравнить с другим местом"
+msgstr "Compare with another seat"
+
+#: templates/virtual_tours/hall.html:85
+msgid "Оценка по модели, не замер."
+msgstr "Estimated from the model, not measured."
+
+#: templates/virtual_tours/hall.html:86
+msgid "Закрыть сравнение"
+msgstr "Close comparison"
+
+#: templates/virtual_tours/hall.html:91
+msgid "Ваш браузер не поддерживает WebGL, поэтому 3D-зал недоступен."
+msgstr "Your browser doesn't support WebGL, so the 3D hall is unavailable."
+
+#: templates/virtual_tours/hall.html:92
+msgid "Открыть 2D-схему зала"
+msgstr "Open the 2D seat map"
+
+#: templates/virtual_tours/hall.html:107 templates/virtual_tours/tour.html:124
+msgid "Мышь / палец"
+msgstr "Mouse / finger"
+
+#: templates/virtual_tours/hall.html:107 templates/virtual_tours/tour.html:124
+msgid "Вращение — перетаскивание, масштаб — колесо или щипок"
+msgstr "Drag to rotate, wheel or pinch to zoom"
+
+#: templates/virtual_tours/hall.html:108
+msgid "Наведение"
+msgstr "Hover"
+
+#: templates/virtual_tours/hall.html:108
+msgid "Подсказка: ряд, место, категория, цена"
+msgstr "Tooltip: row, seat, category, price"
+
+#: templates/virtual_tours/hall.html:109
+msgid "Клик по креслу"
+msgstr "Click a seat"
+
+#: templates/virtual_tours/hall.html:109
+msgid "Вид с этого места; перетаскивание — осмотреться"
+msgstr "View from this seat; drag to look around"
+
+#: templates/virtual_tours/hall.html:110
+msgid "Предыдущее / следующее место"
+msgstr "Previous / next seat"
+
+#: templates/virtual_tours/hall.html:112
+msgid "Сравнить"
+msgstr "Compare"
+
+#: templates/virtual_tours/hall.html:112
+msgid "Выберите место, нажмите «Сравнить с другим местом» и выберите второе"
+msgstr ""
+"Choose a seat, press “Compare with another seat” and choose the second one"
+
+#: templates/virtual_tours/hall.html:113 templates/virtual_tours/tour.html:133
+msgid "Это окно"
+msgstr "This window"
+
+#: templates/virtual_tours/hall.html:126
+msgid "условно"
+msgstr "approximate"
+
+#: templates/virtual_tours/hall.html:127
+msgid "Выход"
+msgstr "Exit"
+
+#: templates/virtual_tours/hall.html:128
+msgid "м"
+msgstr "m"
+
+#: templates/virtual_tours/hall.html:129
+msgid "Категория"
+msgstr "Category"
+
+#: templates/virtual_tours/hall.html:131
+msgid "До экрана"
+msgstr "To screen"
+
+#: templates/virtual_tours/hall.html:132
+msgid "Угол по горизонтали"
+msgstr "Horizontal angle"
+
+#: templates/virtual_tours/hall.html:133
+msgid "Угол по вертикали"
+msgstr "Vertical angle"
+
+#: templates/virtual_tours/hall.html:134
+msgid "Экран занимает"
+msgstr "Screen fills"
+
+#: templates/virtual_tours/hall.html:135
+msgid "Комфорт (оценка)"
+msgstr "Comfort (estimate)"
+
+#: templates/virtual_tours/hall.html:136
+msgid "Комфортный обзор"
+msgstr "Comfortable view"
+
+#: templates/virtual_tours/hall.html:137
+msgid "Слишком близко к экрану"
+msgstr "Too close to the screen"
+
+#: templates/virtual_tours/hall.html:138
+msgid "Далеко: экран кажется небольшим"
+msgstr "Far: the screen looks small"
+
+#: templates/virtual_tours/hall.html:139
+msgid "Сильный боковой угол"
+msgstr "Steep side angle"
+
+#: templates/virtual_tours/hall.html:140
+msgid "Придётся смотреть вверх"
+msgstr "You'll have to look up"
+
+#: templates/virtual_tours/hall.html:141
+msgid "Наведите на кресло, нажмите — вид с места"
+msgstr "Hover over a seat, click for the view"
+
+#: templates/virtual_tours/hall.html:142
+msgid "Перетаскивайте, чтобы осмотреться. Esc — общий вид"
+msgstr "Drag to look around. Esc — overview"
+
+#: templates/virtual_tours/hall.html:143
+msgid "Выберите второе место для сравнения"
+msgstr "Choose a second seat to compare"
+
+#: templates/virtual_tours/hall.html:144
+msgid "Сравнение видов с двух мест"
+msgstr "Comparing the view from two seats"
+
+#: templates/virtual_tours/hall.html:145 templates/virtual_tours/tour.html:149
+msgid "Качество: высокое"
+msgstr "Quality: high"
+
+#: templates/virtual_tours/hall.html:146 templates/virtual_tours/tour.html:150
+msgid "Качество: низкое"
+msgstr "Quality: low"
+
+#: templates/virtual_tours/hall.html:147 templates/virtual_tours/tour.html:151
+msgid "Не удалось загрузить 3D-сцену. Обновите страницу."
+msgstr "Couldn't load the 3D scene. Refresh the page."
+
+#: templates/virtual_tours/tour.html:4
+#, python-format
+msgid "3D-тур: %(name)s"
+msgstr "3D tour: %(name)s"
+
+#: templates/virtual_tours/tour.html:15
+#, python-format
+msgid "3D-тур по кинотеатру %(name)s"
+msgstr "3D tour of %(name)s"
+
+#: templates/virtual_tours/tour.html:56
+msgid "Режим просмотра"
+msgstr "View mode"
+
+#: templates/virtual_tours/tour.html:60
+msgid "От первого лица"
+msgstr "First person"
+
+#: templates/virtual_tours/tour.html:67 templates/virtual_tours/tour.html:126
+msgid "Точки обзора"
+msgstr "Viewpoints"
+
+#: templates/virtual_tours/tour.html:81
+msgid "Мини-карта: нажмите, чтобы переместиться"
+msgstr "Mini-map: click to move"
+
+#: templates/virtual_tours/tour.html:86
+msgid "Движение"
+msgstr "Movement"
+
+#: templates/virtual_tours/tour.html:87
+msgid "Повернуть влево"
+msgstr "Turn left"
+
+#: templates/virtual_tours/tour.html:89
+msgid "Повернуть вправо"
+msgstr "Turn right"
+
+#: templates/virtual_tours/tour.html:90
+msgid "Шаг влево"
+msgstr "Step left"
+
+#: templates/virtual_tours/tour.html:92
+msgid "Шаг вправо"
+msgstr "Step right"
+
+#: templates/virtual_tours/tour.html:98
+msgid ""
+"Ваш браузер не поддерживает WebGL, поэтому 3D-тур недоступен. Ниже — "
+"фотографии и 2D-схемы залов."
+msgstr ""
+"Your browser doesn't support WebGL, so the 3D tour is unavailable. Below are"
+" photos and 2D seat maps."
+
+#: templates/virtual_tours/tour.html:116
+msgid "Фотографии пока не опубликованы."
+msgstr "No photos published yet."
+
+#: templates/virtual_tours/tour.html:125
+msgid "Нажмите на светящийся вход или вывеску"
+msgstr "Click the glowing entrance or sign"
+
+#: templates/virtual_tours/tour.html:126
+msgid "Жёлтые маркеры, список слева или клик по мини-карте"
+msgstr "Yellow markers, the list on the left or a click on the mini-map"
+
+#: templates/virtual_tours/tour.html:127
+msgid "Двери залов"
+msgstr "Hall doors"
+
+#: templates/virtual_tours/tour.html:127
+msgid "Нажмите на дверь, чтобы открыть 3D-зал"
+msgstr "Click a door to open the 3D hall"
+
+#: templates/virtual_tours/tour.html:128
+msgid "Движение от первого лица (Shift — быстрее)"
+msgstr "First-person movement (Shift — faster)"
+
+#: templates/virtual_tours/tour.html:129
+msgid "Поворот"
+msgstr "Turn"
+
+#: templates/virtual_tours/tour.html:130
+msgid "Клик по сцене"
+msgstr "Click the scene"
+
+#: templates/virtual_tours/tour.html:130
+msgid "Захват мыши для обзора (Esc — отпустить)"
+msgstr "Capture the mouse to look around (Esc to release)"
+
+#: templates/virtual_tours/tour.html:131
+msgid "Открыть зал, глядя на его дверь"
+msgstr "Open a hall while looking at its door"
+
+#: templates/virtual_tours/tour.html:132 templates/virtual_tours/tour.html:144
+#: virtual_tours/models.py:21
+msgid "Лестница"
+msgstr "Stairs"
+
+#: templates/virtual_tours/tour.html:132
+msgid "Зайдите на лестницу, чтобы перейти на другой этаж"
+msgstr "Step onto the stairs to change floors"
+
+#: templates/virtual_tours/tour.html:140 virtual_tours/models.py:20
+msgid "Холл"
+msgstr "Lobby"
+
+#: templates/virtual_tours/tour.html:141 virtual_tours/models.py:20
+msgid "Кассы"
+msgstr "Box office"
+
+#: templates/virtual_tours/tour.html:142 virtual_tours/models.py:20
+msgid "Зона ожидания"
+msgstr "Waiting area"
+
+#: templates/virtual_tours/tour.html:143 virtual_tours/models.py:21
+msgid "Коридор"
+msgstr "Corridor"
+
+#: templates/virtual_tours/tour.html:145 virtual_tours/models.py:21
+msgid "Вход в зал"
+msgstr "Hall entrance"
+
+#: templates/virtual_tours/tour.html:146
+msgid "Зал (условно)"
+msgstr "Hall (approximate)"
+
+#: templates/virtual_tours/tour.html:147
+msgid "Данных об этом зале нет — дверь условная."
+msgstr "There's no data on this hall — the door is approximate."
+
+#: templates/virtual_tours/tour.html:152
+msgid "Вращайте здание и нажмите на вход, чтобы зайти внутрь"
+msgstr "Rotate the building and click the entrance to go inside"
+
+#: templates/virtual_tours/tour.html:153
+msgid "Выберите точку обзора или дверь зала"
+msgstr "Choose a viewpoint or a hall door"
+
+#: templates/virtual_tours/tour.html:154
+msgid "WASD — движение, клик по сцене — обзор мышью"
+msgstr "WASD to move, click the scene to look around with the mouse"
+
+#: templates/virtual_tours/tour.html:155
+msgid "Джойстик — движение, перетаскивание — обзор"
+msgstr "Joystick to move, drag to look around"
+
+#: templates/virtual_tours/tour.html:156
+msgid "Esc — отпустить мышь"
+msgstr "Esc to release the mouse"
+
+#: virtual_tours/models.py:8
+msgid "точность"
+msgstr "accuracy"
+
+#: virtual_tours/models.py:9
+msgid "GLB-модель"
+msgstr "GLB model"
+
+#: virtual_tours/models.py:10
+msgid "сцена"
+msgstr "scene"
+
+#: virtual_tours/models.py:11
+msgid "заметки"
+msgstr "notes"
+
+#: virtual_tours/models.py:12
+msgid "источники"
+msgstr "sources"
+
+#: virtual_tours/models.py:15
+msgid "Тур"
+msgstr "Tour"
+
+#: virtual_tours/services.py:4
+msgid "Модель построена по проверенным планам и фото."
+msgstr "The model is built from verified plans and photos."
+
+#: virtual_tours/services.py:5
+msgid "Модель восстановлена по фото и описаниям, размеры приблизительные."
+msgstr ""
+"The model is reconstructed from photos and descriptions; dimensions are "
+"approximate."
+
+#: virtual_tours/services.py:6
+msgid ""
+"Иллюстративная модель: планировка условная, не соответствует реальному "
+"зданию."
+msgstr ""
+"Illustrative model: the layout is schematic and doesn't match the real "
+"building."

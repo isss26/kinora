@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% trans "Афиша кинотеатров Душанбе" %}{% endblock %}
+{% block body_class %}page--home{% endblock %}
+
+{% block content %}
+
+{% with slides=hero_movies|default:now_showing %}
+{% if slides %}
+<section class="hero" data-hero data-delay="7000" aria-roledescription="carousel" aria-label="{% trans 'Сейчас в кино' %}">
+    {% for m in slides|slice:':5' %}
+    <article class="hero__slide{% if forloop.first %} is-active{% endif %}" data-hero-slide aria-roledescription="slide" aria-label="{{ forloop.counter }} / {{ slides|slice:':5'|length }}" {% if not forloop.first %}aria-hidden="true"{% endif %}>
+        <div class="hero__bg" style="background-image: url('{{ m.backdrop_url|default:m.poster_url }}')"></div>
+        <div class="container hero__inner">
+            <div class="hero__text">
+                <p class="hero__kicker">{% if m.status == 'soon' %}{% trans "Скоро в кино" %}{% else %}{% trans "Сейчас в кино" %}{% endif %}</p>
+                <h1 class="hero__title">{{ m.title }}</h1>
+                <div class="hero__facts">
+                    {% include 'includes/rating_chip.html' %}
+                    {% for g in m.genres.all|slice:':3' %}<span class="tag">{% include 'includes/genre_name.html' %}</span>{% endfor %}
+                    {% if m.age_rating %}<span class="tag">{{ m.age_rating }}</span>{% endif %}
+                    {% if m.duration_min %}<span class="tag">{% blocktrans with n=m.duration_min %}{{ n }} мин{% endblocktrans %}</span>{% endif %}
+                </div>
+                {% if m.description %}<p class="hero__desc">{{ m.description|truncatechars:260 }}</p>{% endif %}
+                <div class="hero__actions">
+                    <a class="button button--primary button--lg" href="{{ m.get_absolute_url }}#showtimes" data-magnetic>{% include 'includes/icon.html' with name='ticket' %}{% trans "Выбрать сеанс" %}</a>
+                    {% if m.trailer_url %}<a class="button button--glass button--lg" href="{% url 'movies:trailer' m.slug %}">{% include 'includes/icon.html' with name='play' %}{% trans "Смотреть трейлер" %}</a>{% endif %}
+                    <a class="button button--ghost button--lg" href="{{ m.get_absolute_url }}">{% trans "Подробнее" %}</a>
+                </div>
+            </div>
+            {% if m.poster_url %}<div class="hero__poster"><img src="{{ m.poster_url }}" alt="" {% if not forloop.first %}loading="lazy"{% endif %}></div>{% endif %}
+        </div>
+    </article>
+    {% endfor %}
+    {% if slides|slice:':5'|length > 1 %}
+    <div class="hero__controls">
+        <div class="container">
+            <div class="hero__dots" role="tablist" aria-label="{% trans 'Слайды' %}">
+                {% for m in slides|slice:':5' %}
+                    <button class="hero__dot{% if forloop.first %} is-active{% endif %}" type="button" data-hero-dot role="tab" aria-label="{{ m.title }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+                {% endfor %}
+            </div>
+            <div class="hero__arrows">
+                <button class="round-btn" type="button" data-hero-prev aria-label="{% trans 'Предыдущий фильм' %}">{% include 'includes/icon.html' with name='chevron-left' %}</button>
+                <button class="round-btn" type="button" data-hero-next aria-label="{% trans 'Следующий фильм' %}">{% include 'includes/icon.html' with name='chevron-right' %}</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% else %}
+<section class="hero hero--plain">
+    <div class="container">
+        <p class="hero__kicker">KINORA</p>
+        <h1 class="hero__title">{% trans "Все кинотеатры Душанбе в одном месте" %}</h1>
+        <p class="hero__desc">{% trans "Афиша, сеансы и цены собираются с официальных сайтов кинотеатров. Расписание скоро появится." %}</p>
+        {% include 'includes/search_form.html' with cls='search--page' %}
+    </div>
+</section>
+{% endif %}
+{% endwith %}
+
+{% if marquee_movies %}
+<section class="marquee" aria-label="{% trans 'Постеры фильмов в прокате' %}">
+    <div class="marquee__track">
+        {% for copy in '12' %}
+        <div class="marquee__group" {% if forloop.last %}aria-hidden="true"{% endif %}>
+            {% for m in marquee_movies %}
+            <div class="mq-card">
+                <div class="poster skeleton"><img src="{{ m.poster_url }}" alt="" loading="lazy" data-img><span class="poster__fallback">{{ m.title }}</span></div>
+                <div class="mq-card__info">
+                    <p class="mq-card__title">{{ m.title }}</p>
+                    <a class="button button--primary" href="{{ m.get_absolute_url }}" {% if forloop.parentloop.last %}tabindex="-1"{% endif %}>{% trans "Открыть" %}</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if now_showing %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="section__title">{% trans "Сейчас в кино" %}</h2>
+                <p class="section__sub">{% trans "Фильмы, на которые есть сеансы в кинотеатрах Душанбе." %}</p>
+            </div>
+            <a class="section__more" href="{% url 'movies:list' %}">{% trans "Все фильмы" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
+        </div>
+        <div class="poster-row">
+            {% for m in now_showing %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if carousel_movies %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="section__title">{% trans "Популярные" %}</h2>
+                <p class="section__sub">{% trans "Чаще всего смотрят, добавляют в избранное и оценивают на KINORA." %}</p>
+            </div>
+        </div>
+        <div class="stage" data-stage tabindex="0" aria-roledescription="carousel" aria-label="{% trans 'Популярные' %}">
+            {% for m in carousel_movies %}
+            <div class="stage__item" data-stage-item>
+                <a href="{{ m.get_absolute_url }}" draggable="false">
+                    <div class="poster skeleton"><img src="{{ m.poster_url }}" alt="" loading="lazy" draggable="false" data-img><span class="poster__fallback">{{ m.title }}</span></div>
+                </a>
+                <div class="stage__caption">
+                    <h3>{{ m.title }}</h3>
+                    <p class="muted">{% for g in m.genres.all|slice:':2' %}{% include 'includes/genre_name.html' %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if carousel_movies|length > 1 %}
+        <div class="stage__controls">
+            <button class="round-btn" type="button" data-stage-prev aria-label="{% trans 'Назад' %}">{% include 'includes/icon.html' with name='chevron-left' %}</button>
+            <span class="stage__hint">{% trans "Листайте мышью, свайпом или стрелками" %}</span>
+            <button class="round-btn" type="button" data-stage-next aria-label="{% trans 'Вперёд' %}">{% include 'includes/icon.html' with name='chevron-right' %}</button>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+{% if premieres_week %}
+<section class="section">
+    <div class="container">
+        <div class="section__head"><h2 class="section__title">{% trans "Премьеры недели" %}</h2></div>
+        <div class="poster-grid">
+            {% for m in premieres_week %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if cartoons %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="section__title">{% trans "Мультфильмы" %}</h2>
+            <a class="section__more" href="{% url 'movies:cartoons' %}">{% trans "Все мультфильмы" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
+        </div>
+        <div class="poster-row">
+            {% for m in cartoons %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if row_a or row_b %}
+<section class="section section--tight" aria-label="{% trans 'Афиша' %}">
+    {% if row_a %}
+    <div class="marquee" style="--speed: 55s">
+        <div class="marquee__track">
+            {% for copy in '12' %}
+            <div class="marquee__group" {% if forloop.last %}aria-hidden="true"{% endif %}>
+                {% for m in row_a %}
+                <div class="mq-card mq-card--sm">
+                    <div class="poster skeleton">{% if m.poster_url %}<img src="{{ m.poster_url }}" alt="" loading="lazy" data-img>{% endif %}<span class="poster__fallback">{{ m.title }}</span></div>
+                    <div class="mq-card__info"><p class="mq-card__title">{{ m.title }}</p><a class="button button--primary" href="{{ m.get_absolute_url }}" {% if forloop.parentloop.last %}tabindex="-1"{% endif %}>{% trans "Открыть" %}</a></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    {% if row_b %}
+    <div class="marquee marquee--reverse" style="--speed: 60s">
+        <div class="marquee__track">
+            {% for copy in '12' %}
+            <div class="marquee__group" {% if forloop.last %}aria-hidden="true"{% endif %}>
+                {% for m in row_b %}
+                <div class="mq-card mq-card--sm">
+                    <div class="poster skeleton">{% if m.poster_url %}<img src="{{ m.poster_url }}" alt="" loading="lazy" data-img>{% endif %}<span class="poster__fallback">{{ m.title }}</span>{% if m.release_date %}<span class="poster__date">{{ m.release_date|date:"j E" }}</span>{% endif %}</div>
+                    <div class="mq-card__info"><p class="mq-card__title">{{ m.title }}</p><a class="button button--primary" href="{{ m.get_absolute_url }}" {% if forloop.parentloop.last %}tabindex="-1"{% endif %}>{% trans "Открыть" %}</a></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+{% if soon %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="section__title">{% trans "Скоро в кино" %}</h2>
+                <p class="section__sub">{% trans "Добавьте фильм в «Хочу посмотреть» — пришлём уведомление, когда появятся сеансы." %}</p>
+            </div>
+            <a class="section__more" href="{% url 'movies:soon' %}">{% trans "Все премьеры" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
+        </div>
+        <div class="poster-row">
+            {% for m in soon %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if genres %}
+<section class="section">
+    <div class="container">
+        <div class="section__head"><h2 class="section__title">{% trans "По жанрам" %}</h2></div>
+        <div class="genre-cloud">
+            {% for g in genres %}
+                <a class="genre-pill" href="{% url 'movies:genre' g.slug %}" data-reveal style="--i: {{ forloop.counter0 }}">{% include 'includes/genre_name.html' %}<small>{{ g.movies_count }}</small></a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if cinemas %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="section__title">{% trans "Все кинотеатры Душанбе" %}</h2>
+            <a class="section__more" href="{% url 'cinemas:list' %}">{% trans "Кинотеатры" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
+        </div>
+        <div class="cinema-grid">
+            {% for c in cinemas %}{% include 'includes/cinema_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if user.is_authenticated and recommended %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="section__title">{% trans "Рекомендуем вам" %}</h2>
+                <p class="section__sub">{% trans "Подобрано по вашим жанрам, оценкам и любимым кинотеатрам." %}</p>
+            </div>
+            <a class="section__more" href="{% url 'recommendations:list' %}">{% trans "Все рекомендации" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
+        </div>
+        <div class="poster-row">
+            {% for m in recommended %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if now_showing %}
+<section class="section">
+    <div class="container">
+        <div class="card">
+            <h2 class="section__title">{% trans "Найти фильм или кинотеатр" %}</h2>
+            <p class="section__sub">{% trans "Ищите по названию, актёру, режиссёру или адресу кинотеатра." %}</p>
+            <div style="margin-top: 18px">{% include 'includes/search_form.html' with cls='search--page' %}</div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/home.js' %}" defer></script>{% endblock %}

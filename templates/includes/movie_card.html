@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<article class="poster-card {{ cls }}" data-reveal data-tilt style="--i: {{ i|default:0 }}">
+    <a class="poster-card__link" href="{{ m.get_absolute_url }}">
+        <div class="poster skeleton">
+            {% if m.poster_url %}<img src="{{ m.poster_url }}" alt="" loading="lazy" decoding="async" data-img>{% endif %}
+            <span class="poster__fallback" aria-hidden="true">{{ m.title }}</span>
+            <span class="poster__badges">
+                {% include 'includes/rating_chip.html' %}
+                {% if m.age_rating %}<span class="chip chip--age">{{ m.age_rating }}</span>{% endif %}
+            </span>
+            {% if m.status == 'soon' and m.release_date %}<span class="poster__date">{{ m.release_date|date:"j E" }}</span>{% endif %}
+        </div>
+        <h3 class="poster-card__title">{{ m.title }}</h3>
+        <p class="poster-card__meta">
+            {% for g in m.genres.all|slice:':2' %}<span>{% include 'includes/genre_name.html' %}</span>{% endfor %}
+            {% if m.year %}<span>{{ m.year }}</span>{% endif %}
+        </p>
+    </a>
+</article>

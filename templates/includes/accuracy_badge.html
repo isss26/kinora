@@ -1,0 +1,2 @@
+{% load i18n %}
+<span class="accuracy accuracy--{{ accuracy }}">{% if accuracy == 'verified' %}{% include 'includes/icon.html' with name='check' %}Verified{% elif accuracy == 'reconstructed' %}{% include 'includes/icon.html' with name='layers' %}Reconstructed{% else %}{% include 'includes/icon.html' with name='image' %}Illustrative{% endif %}</span>

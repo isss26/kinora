@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "action",
+    "name": "Action",
+    "name_ru": "Боевик",
+    "name_tg": "Ҷангӣ"
+  },
+  {
+    "slug": "adventure",
+    "name": "Adventure",
+    "name_ru": "Приключения",
+    "name_tg": "Саргузаштӣ"
+  },
+  {
+    "slug": "animation",
+    "name": "Animation",
+    "name_ru": "Мультфильм",
+    "name_tg": "Мултфилм"
+  },
+  {
+    "slug": "biography",
+    "name": "Biography",
+    "name_ru": "Биография",
+    "name_tg": "Тарҷумаи ҳол"
+  },
+  {
+    "slug": "comedy",
+    "name": "Comedy",
+    "name_ru": "Комедия",
+    "name_tg": "Мазҳака"
+  },
+  {
+    "slug": "crime",
+    "name": "Crime",
+    "name_ru": "Криминал",
+    "name_tg": "Ҷиноӣ"
+  },
+  {
+    "slug": "detective",
+    "name": "Detective",
+    "name_ru": "Детектив",
+    "name_tg": "Детективӣ"
+  },
+  {
+    "slug": "drama",
+    "name": "Drama",
+    "name_ru": "Драма",
+    "name_tg": "Драма"
+  },
+  {
+    "slug": "family",
+    "name": "Family",
+    "name_ru": "Семейный",
+    "name_tg": "Оилавӣ"
+  },
+  {
+    "slug": "fantasy",
+    "name": "Fantasy",
+    "name_ru": "Фэнтези",
+    "name_tg": "Фэнтезӣ"
+  },
+  {
+    "slug": "horror",
+    "name": "Horror",
+    "name_ru": "Ужасы",
+    "name_tg": "Даҳшатнок"
+  },
+  {
+    "slug": "kids",
+    "name": "Kids",
+    "name_ru": "Детский",
+    "name_tg": "Кӯдакона"
+  },
+  {
+    "slug": "mystery",
+    "name": "Mystery",
+    "name_ru": "Мистика",
+    "name_tg": "Асрорангез"
+  },
+  {
+    "slug": "romance",
+    "name": "Romance",
+    "name_ru": "Мелодрама",
+    "name_tg": "Мелодрама"
+  },
+  {
+    "slug": "sci-fi",
+    "name": "Sci-Fi",
+    "name_ru": "Фантастика",
+    "name_tg": "Фантастикаи илмӣ"
+  },
+  {
+    "slug": "thriller",
+    "name": "Thriller",
+    "name_ru": "Триллер",
+    "name_tg": "Триллер"
+  }
+]

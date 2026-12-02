@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Кабинет" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <div class="card profile-card">
+            {% include 'includes/avatar.html' with u=user cls='avatar--lg' %}
+            <div>
+                <h1 class="profile-card__name">{{ user.first_name|default:user.email }}</h1>
+                <p class="muted">{{ user.email }}</p>
+                <div class="profile-card__stats">
+                    <span class="chip">{% include 'includes/icon.html' with name='heart' %}{{ favorite_movies|length }}</span>
+                    <span class="chip">{% include 'includes/icon.html' with name='bookmark' %}{{ watchlist|length }}</span>
+                    <span class="chip">{% include 'includes/icon.html' with name='star' %}{% blocktrans count n=movie_reviews|length %}{{ n }} оценка{% plural %}{{ n }} оценок{% endblocktrans %}</span>
+                </div>
+            </div>
+            <div class="profile-card__actions">
+                <a class="button button--ghost button--sm" href="{% url 'profile_edit' %}">{% include 'includes/icon.html' with name='edit' %}{% trans "Редактировать" %}</a>
+                <a class="button button--ghost button--sm" href="{% url 'change_password' %}">{% include 'includes/icon.html' with name='lock' %}{% trans "Сменить пароль" %}</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="cabinet">
+        <nav class="cabinet__nav" aria-label="{% trans 'Разделы кабинета' %}">
+            <a href="#favorites">{% include 'includes/icon.html' with name='heart' %}{% trans "Избранное" %}</a>
+            <a href="#cinemas">{% include 'includes/icon.html' with name='building' %}{% trans "Любимые кинотеатры" %}</a>
+            <a href="#watchlist">{% include 'includes/icon.html' with name='bookmark' %}{% trans "Хочу посмотреть" %}</a>
+            <a href="#history">{% include 'includes/icon.html' with name='history' %}{% trans "История просмотров" %}</a>
+            <a href="#redirects">{% include 'includes/icon.html' with name='ticket' %}{% trans "Переходы к покупке" %}</a>
+            <a href="#trailers">{% include 'includes/icon.html' with name='play' %}{% trans "Трейлеры" %}</a>
+            <a href="#reviews">{% include 'includes/icon.html' with name='star' %}{% trans "Мои отзывы" %}</a>
+            <a href="#recommendations">{% include 'includes/icon.html' with name='sparkles' %}{% trans "Рекомендации" %}</a>
+            <a href="#notifications">{% include 'includes/icon.html' with name='bell' %}{% trans "Уведомления" %}</a>
+            <a href="#settings">{% include 'includes/icon.html' with name='settings' %}{% trans "Язык и тема" %}</a>
+        </nav>
+
+        <div class="cabinet__main">
+            <section class="card" id="favorites">
+                <div class="section__head"><h2 class="card__title">{% trans "Избранные фильмы" %}</h2><a class="section__more" href="{% url 'favorites:list' %}">{% trans "Все" %}</a></div>
+                {% if favorite_movies %}
+                    <div class="mini-posters">{% for f in favorite_movies %}{% include 'includes/movie_card.html' with m=f.movie i=forloop.counter0 %}{% endfor %}</div>
+                {% else %}<p class="muted">{% trans "Нажмите «В избранное» на странице фильма, и он появится здесь." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="cinemas">
+                <h2 class="card__title">{% trans "Любимые кинотеатры" %}</h2>
+                {% if favorite_cinemas %}
+                    <ul class="list">{% for f in favorite_cinemas %}<li class="list__item"><div class="list__main"><a class="list__title" href="{{ f.cinema.get_absolute_url }}">{{ f.cinema.name }}</a><p class="list__meta">{{ f.cinema.address }}</p></div></li>{% endfor %}</ul>
+                {% else %}<p class="muted">{% trans "Пока нет любимых кинотеатров." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="watchlist">
+                <h2 class="card__title">{% trans "Хочу посмотреть" %}</h2>
+                {% if watchlist %}
+                    <div class="mini-posters">{% for w in watchlist %}{% include 'includes/movie_card.html' with m=w.movie i=forloop.counter0 %}{% endfor %}</div>
+                {% else %}<p class="muted">{% trans "Добавляйте фильмы, чтобы не пропустить начало показов." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="history">
+                <h2 class="card__title">{% trans "История просмотров" %}</h2>
+                {% if history %}
+                    <ul class="list">{% for h in history %}<li class="list__item"><div class="list__main"><a class="list__title" href="{{ h.movie.get_absolute_url }}">{{ h.movie.title }}</a></div><time class="list__meta" datetime="{{ h.viewed_at|date:'c' }}">{{ h.viewed_at|date:"j E, H:i" }}</time></li>{% endfor %}</ul>
+                {% else %}<p class="muted">{% trans "Здесь появятся фильмы, которые вы открывали." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="redirects">
+                <h2 class="card__title">{% trans "Переходы к покупке билетов" %}</h2>
+                <p class="muted" style="margin: -6px 0 10px; font-size: 14px">{% trans "KINORA не продаёт билеты — это ваши переходы на сайты кинотеатров." %}</p>
+                {% if booking_redirects %}
+                    <ul class="list">
+                        {% for b in booking_redirects %}
+                        <li class="list__item">
+                            <div class="list__main">
+                                <span class="list__title">{% if b.showtime %}{{ b.showtime.movie.title }}{% else %}{{ b.cinema.name }}{% endif %}</span>
+                                <p class="list__meta">{{ b.cinema.name }}{% if b.showtime %}, {{ b.showtime.starts_at|date:"j E H:i" }}{% endif %}{% if b.seat_label %}, {% trans "место" %} {{ b.seat_label }}{% endif %}</p>
+                            </div>
+                            <time class="list__meta">{{ b.created_at|date:"j E, H:i" }}</time>
+                            <a class="button button--ghost button--sm" href="{{ b.url }}" target="_blank" rel="noopener noreferrer nofollow">{% include 'includes/icon.html' with name='external' %}{% trans "Открыть" %}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}<p class="muted">{% trans "Переходов пока не было." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="trailers">
+                <h2 class="card__title">{% trans "Недавние трейлеры" %}</h2>
+                {% if trailer_views %}
+                    <ul class="list">{% for t in trailer_views %}<li class="list__item"><div class="list__main"><a class="list__title" href="{% url 'movies:trailer' t.movie.slug %}">{{ t.movie.title }}</a></div><time class="list__meta">{{ t.viewed_at|date:"j E, H:i" }}</time></li>{% endfor %}</ul>
+                {% else %}<p class="muted">{% trans "Вы ещё не смотрели трейлеры." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="reviews">
+                <div class="section__head">
+                    <h2 class="card__title">{% trans "Мои отзывы и оценки" %}</h2>
+                    {% if ratings.avg %}<span class="chip chip--rating">{% blocktrans with v=ratings.avg|floatformat:1 %}Средняя оценка {{ v }}{% endblocktrans %}</span>{% endif %}
+                </div>
+                {% if movie_reviews or cinema_reviews %}
+                    <ul class="list">
+                        {% for r in movie_reviews %}
+                        <li class="list__item">
+                            <span class="review__score">{{ r.rating }}/10</span>
+                            <div class="list__main"><a class="list__title" href="{{ r.movie.get_absolute_url }}">{{ r.movie.title }}</a>{% if r.text %}<p class="list__meta">{{ r.text|truncatechars:90 }}</p>{% endif %}</div>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:movie_edit' r.pk %}" aria-label="{% trans 'Изменить' %}">{% include 'includes/icon.html' with name='edit' %}</a>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:movie_delete' r.pk %}" aria-label="{% trans 'Удалить' %}">{% include 'includes/icon.html' with name='trash' %}</a>
+                        </li>
+                        {% endfor %}
+                        {% for r in cinema_reviews %}
+                        <li class="list__item">
+                            <span class="review__score">{{ r.rating }}/10</span>
+                            <div class="list__main"><a class="list__title" href="{{ r.cinema.get_absolute_url }}">{{ r.cinema.name }}</a><p class="list__meta">{% if r.hall %}{{ r.hall.name }}{% endif %}{% if r.comfort %} {% blocktrans with v=r.comfort %}Комфорт {{ v }}/10{% endblocktrans %}{% endif %}</p></div>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:cinema_edit' r.pk %}" aria-label="{% trans 'Изменить' %}">{% include 'includes/icon.html' with name='edit' %}</a>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:cinema_delete' r.pk %}" aria-label="{% trans 'Удалить' %}">{% include 'includes/icon.html' with name='trash' %}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}<p class="muted">{% trans "Оцените фильм от 1 до 10 на его странице." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="recommendations">
+                <div class="section__head"><h2 class="card__title">{% trans "Рекомендации" %}</h2><a class="section__more" href="{% url 'recommendations:list' %}">{% trans "Все" %}</a></div>
+                {% if recommended %}
+                    <div class="mini-posters">{% for m in recommended %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}</div>
+                {% else %}<p class="muted">{% trans "Оцените пару фильмов — и мы подберём похожие." %}</p>{% endif %}
+            </section>
+
+            <section class="card" id="notifications">
+                <div class="section__head">
+                    <h2 class="card__title">{% trans "Уведомления" %}</h2>
+                    <a class="section__more" href="{% url 'notifications:list' %}">{% trans "Все" %}</a>
+                </div>
+                {% for n in notifications %}
+                    <div class="notif{% if not n.is_read %} notif--new{% endif %}">
+                        <span class="notif__dot"></span>
+                        <div><p class="notif__title">{{ n.title }}</p>{% if n.text %}<p class="notif__text">{{ n.text|truncatechars:120 }}</p>{% endif %}</div>
+                        <time class="notif__date">{{ n.created_at|date:"j E" }}</time>
+                    </div>
+                {% empty %}<p class="muted">{% trans "Новых уведомлений нет." %}</p>{% endfor %}
+                <p style="margin-top: 12px"><a class="link" href="{% url 'notifications:settings' %}">{% trans "Настроить уведомления" %}</a></p>
+            </section>
+
+            <section class="card" id="settings">
+                <h2 class="card__title">{% trans "Язык и тема" %}</h2>
+                <dl class="facts">
+                    <dt>{% trans "Язык" %}</dt><dd>{{ user.profile.get_language_display }}</dd>
+                    <dt>{% trans "Тема" %}</dt><dd>{{ user.profile.get_theme_display }}</dd>
+                    {% if user.profile.favorite_genres.all %}<dt>{% trans "Любимые жанры" %}</dt><dd>{% for g in user.profile.favorite_genres.all %}{% include 'includes/genre_name.html' %}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+                </dl>
+                <p style="margin-top: 14px"><a class="button button--ghost button--sm" href="{% url 'profile_edit' %}">{% include 'includes/icon.html' with name='settings' %}{% trans "Изменить" %}</a></p>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

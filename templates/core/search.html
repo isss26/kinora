@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if q %}{% blocktrans %}Поиск: {{ q }}{% endblocktrans %}{% else %}{% trans "Поиск" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <h1 class="page-head__title">{% if q %}{% blocktrans %}Результаты по запросу «{{ q }}»{% endblocktrans %}{% else %}{% trans "Поиск" %}{% endif %}</h1>
+    </header>
+
+    <form class="filters" method="get" action="{% url 'core:search' %}" role="search">
+        <div class="filters__item" style="flex-basis: 260px">
+            <label for="s-q">{% trans "Название, актёр, режиссёр" %}</label>
+            <input class="field" id="s-q" type="search" name="q" value="{{ q }}" maxlength="100">
+        </div>
+        <div class="filters__item">
+            <label for="s-rating">{% trans "Рейтинг от" %}</label>
+            <select class="field" id="s-rating" name="rating_min">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="5" {% if filters.rating_min == '5' %}selected{% endif %}>5+</option><option value="6" {% if filters.rating_min == '6' %}selected{% endif %}>6+</option><option value="7" {% if filters.rating_min == '7' %}selected{% endif %}>7+</option><option value="8" {% if filters.rating_min == '8' %}selected{% endif %}>8+</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="s-age">{% trans "Возраст" %}</label>
+            <select class="field" id="s-age" name="age">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="0+" {% if filters.age == '0+' %}selected{% endif %}>0+</option><option value="6+" {% if filters.age == '6+' %}selected{% endif %}>6+</option><option value="12+" {% if filters.age == '12+' %}selected{% endif %}>12+</option><option value="16+" {% if filters.age == '16+' %}selected{% endif %}>16+</option><option value="18+" {% if filters.age == '18+' %}selected{% endif %}>18+</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="s-format">{% trans "Формат" %}</label>
+            <select class="field" id="s-format" name="format">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="2D" {% if filters.format == '2D' %}selected{% endif %}>2D</option><option value="3D" {% if filters.format == '3D' %}selected{% endif %}>3D</option><option value="IMAX" {% if filters.format == 'IMAX' %}selected{% endif %}>IMAX</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="s-lang">{% trans "Язык" %}</label>
+            <select class="field" id="s-lang" name="language">
+                <option value="">{% trans "Любой" %}</option>
+                <option value="ru" {% if filters.language == 'ru' %}selected{% endif %}>{% trans "Русский" %}</option>
+                <option value="tg" {% if filters.language == 'tg' %}selected{% endif %}>{% trans "Таджикский" %}</option>
+                <option value="en" {% if filters.language == 'en' %}selected{% endif %}>{% trans "Английский" %}</option>
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="s-date">{% trans "Дата сеанса" %}</label>
+            <input class="field" id="s-date" type="date" name="date" value="{{ filters.date }}">
+        </div>
+        <div class="filters__actions">
+            <button class="button button--primary" type="submit">{% include 'includes/icon.html' with name='search' %}{% trans "Найти" %}</button>
+        </div>
+    </form>
+
+    {% if cinemas %}
+    <section class="section--tight">
+        <h2 class="section__title" style="margin-bottom: 16px">{% trans "Кинотеатры" %}</h2>
+        <div class="cinema-grid">{% for c in cinemas %}{% include 'includes/cinema_card.html' with i=forloop.counter0 %}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    <section class="section--tight">
+        {% if cinemas %}<h2 class="section__title" style="margin-bottom: 16px">{% trans "Фильмы" %}</h2>{% endif %}
+        {% if movies %}
+            <div class="poster-grid">{% for m in movies %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}</div>
+        {% else %}
+            {% trans "Ничего не найдено" as t %}{% trans "Проверьте написание или попробуйте другое слово." as tx %}
+            {% include 'includes/empty.html' with icon='search' title=t text=tx %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

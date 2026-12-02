@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Удалить отзыв" %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 560px">
+    <header class="page-head">
+        <h1 class="page-head__title">{% trans "Удалить отзыв?" %}</h1>
+        <p class="page-head__sub">{% if movie %}{{ movie.title }}{% else %}{{ cinema.name }}{% endif %}: {{ review.rating }}/10</p>
+    </header>
+    <form class="card form" method="post">
+        {% csrf_token %}
+        {% if review.text %}<p class="review__text">{{ review.text }}</p>{% endif %}
+        <p class="muted">{% trans "Отзыв и оценка будут удалены без возможности восстановления." %}</p>
+        <div class="form-actions">
+            <button class="button button--danger" type="submit">{% include 'includes/icon.html' with name='trash' %}{% trans "Удалить" %}</button>
+            <a class="button button--ghost" href="{% if movie %}{{ movie.get_absolute_url }}{% else %}{{ cinema.get_absolute_url }}{% endif %}">{% trans "Отмена" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

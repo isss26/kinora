@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with t=movie.title %}Трейлер: {{ t }}{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1040px">
+    <header class="page-head">
+        <nav class="crumbs" aria-label="{% trans 'Навигация' %}">
+            <a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a>{% include 'includes/icon.html' with name='chevron-right' %}<span>{% trans "Трейлер" %}</span>
+        </nav>
+        <h1 class="page-head__title">{{ movie.title }}</h1>
+    </header>
+    {% if embed_url and 'youtube' in embed_url %}
+        <div class="video"><iframe src="{{ embed_url }}" title="{% blocktrans with t=movie.title %}Трейлер: {{ t }}{% endblocktrans %}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    {% elif embed_url %}
+        {% trans "Трейлер доступен на внешнем сайте" as t %}
+        {% trans "Открыть трейлер" as lt %}
+        {% include 'includes/empty.html' with icon='play' title=t link=embed_url link_text=lt %}
+    {% else %}
+        {% trans "Трейлера пока нет" as t %}{% trans "Вернуться к фильму" as lt %}
+        {% include 'includes/empty.html' with icon='play' title=t link=movie.get_absolute_url link_text=lt %}
+    {% endif %}
+    <div class="form-actions" style="margin-top: 24px">
+        <a class="button button--primary" href="{{ movie.get_absolute_url }}#showtimes">{% include 'includes/icon.html' with name='ticket' %}{% trans "Выбрать сеанс" %}</a>
+        <a class="button button--ghost" href="{{ movie.get_absolute_url }}">{% include 'includes/icon.html' with name='arrow-left' %}{% trans "К фильму" %}</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ hall.name }} — {{ cinema.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <nav class="crumbs" aria-label="{% trans 'Навигация' %}">
+            <a href="{% url 'cinemas:list' %}">{% trans "Кинотеатры" %}</a>{% include 'includes/icon.html' with name='chevron-right' %}
+            <a href="{{ cinema.get_absolute_url }}">{{ cinema.name }}</a>{% include 'includes/icon.html' with name='chevron-right' %}
+            <span>{{ hall.name }}</span>
+        </nav>
+        <h1 class="page-head__title">{{ hall.name }}</h1>
+        <div class="banner__facts">
+            {% include 'includes/accuracy_badge.html' %}
+            {% if hall.floor %}<span class="tag">{{ hall.floor }}</span>{% endif %}
+            {% if hall.capacity %}<span class="tag">{% blocktrans with n=hall.capacity %}{{ n }} мест{% endblocktrans %}</span>{% endif %}
+            {% if hall.formats %}<span class="tag">{{ hall.formats }}</span>{% endif %}
+            {% if hall.is_vip %}<span class="chip chip--rating">VIP</span>{% endif %}
+        </div>
+        <div class="form-actions">
+            <a class="button button--ghost" href="{% url 'tours:hall' cinema.slug hall.id %}">{% include 'includes/icon.html' with name='cube' %}{% trans "Посмотреть кинозал в 3D" %}</a>
+        </div>
+    </header>
+
+    {% include 'includes/accuracy_warning.html' %}
+    <p class="notice notice--info" style="margin: 12px 0 20px">{% include 'includes/icon.html' with name='info' %}<span>{{ availability_note }}</span></p>
+
+    {% if rows %}
+    <div class="seatmap" data-seatmap>
+        <div class="seatmap__screen">{% trans "Экран" %}</div>
+        <div class="seatmap__rows">
+            {% for row_number, row_seats in rows %}
+            <div class="seatmap__row">
+                <span class="seatmap__label">{{ row_number }}</span>
+                {% for s in row_seats %}
+                    <button type="button" class="seat seat--{{ s.category }}{% if s.number in layout.aisles %} seat--aisle{% endif %}"
+                            data-row="{{ s.row }}" data-number="{{ s.number }}" data-category="{{ s.get_category_display }}"
+                            {% if s.price is not None %}data-price="{{ s.price|floatformat:'-2' }}"{% endif %}
+                            aria-pressed="false"
+                            aria-label="{% blocktrans with r=s.row n=s.number %}Ряд {{ r }}, место {{ n }}{% endblocktrans %}, {{ s.get_category_display }}">{{ s.number }}</button>
+                {% endfor %}
+                <span class="seatmap__label">{{ row_number }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="seatmap__legend">
+            <span><span class="seat"></span>{% trans "Стандарт" %}</span>
+            <span><span class="seat seat--vip"></span>VIP</span>
+            <span><span class="seat seat--love"></span>{% trans "Диван для двоих" %}</span>
+            <span><span class="seat seat--accessible"></span>{% trans "Для маломобильных" %}</span>
+            <span><span class="seat is-selected"></span>{% trans "Выбрано" %}</span>
+        </div>
+    </div>
+    <div class="seat-pick">
+        <div>
+            <p class="muted">{% trans "Выбранное место" %}</p>
+            <p class="seat-pick__label" data-seat-output aria-live="polite">{% trans "Нажмите на кресло на схеме" %}</p>
+        </div>
+        {% if not upcoming %}
+            {% if cinema.tickets_url or cinema.website %}<a class="button button--primary" href="{% url 'core:go_cinema' cinema.slug %}" rel="nofollow" data-buy>{% include 'includes/icon.html' with name='ticket' %}{% trans "Купить билет" %}</a>{% endif %}
+        {% endif %}
+    </div>
+    {% else %}
+        {% trans "Схема зала уточняется" as t %}{% trans "Мы ещё не получили проверенную схему кресел для этого зала." as tx %}
+        {% include 'includes/empty.html' with icon='grid' title=t text=tx %}
+    {% endif %}
+
+    <section class="section">
+        <h2 class="section__title" style="margin-bottom: 16px">{% trans "Сеансы в этом зале" %}</h2>
+        {% if upcoming %}
+        <div class="cinema-block">
+            <ul class="sessions">
+                {% for s in upcoming %}
+                <li class="session">
+                    <div class="session__time"><strong>{{ s.starts_at|time:"H:i" }}</strong><span>{{ s.starts_at|date:"D, j E" }}</span></div>
+                    <div class="session__info">
+                        <a class="session__title" href="{{ s.movie.get_absolute_url }}">{{ s.movie.title }}</a>
+                        <div class="session__tags">
+                            {% if s.format %}<span class="tag">{{ s.format }}</span>{% endif %}
+                            {% if s.language %}<span class="tag">{{ s.language|upper }}</span>{% endif %}
+                            {% include 'includes/price.html' %}
+                        </div>
+                    </div>
+                    <div class="session__actions">
+                        <a class="button button--primary button--sm" href="{% url 'core:go' s.id %}" rel="nofollow" data-buy>{% include 'includes/icon.html' with name='ticket' %}{% trans "Купить билет" %}</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+            <p class="muted">{% trans "Ближайших сеансов в этом зале нет." %}</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

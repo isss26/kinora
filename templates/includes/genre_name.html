@@ -1,0 +1,1 @@
+{% if LANGUAGE_CODE == 'tg' and g.name_tg %}{{ g.name_tg }}{% elif LANGUAGE_CODE == 'en' %}{{ g.name }}{% else %}{{ g.name_ru|default:g.name }}{% endif %}

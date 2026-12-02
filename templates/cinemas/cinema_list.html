@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Кинотеатры Душанбе" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <h1 class="page-head__title">{% trans "Кинотеатры Душанбе" %}</h1>
+        <p class="page-head__sub">{% trans "Адреса, залы, сеансы и 3D-туры. Данные берём с официальных сайтов и страниц кинотеатров." %}</p>
+    </header>
+    {% if cinemas %}
+        <div class="cinema-grid">
+            {% for c in cinemas %}{% include 'includes/cinema_card.html' with i=forloop.counter0 %}{% endfor %}
+        </div>
+    {% else %}
+        {% trans "Кинотеатры ещё не загружены" as t %}{% trans "Данные появятся после синхронизации с источниками." as tx %}
+        {% include 'includes/empty.html' with icon='building' title=t text=tx %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="no-js" data-theme="{{ theme|default:'dark' }}" data-server-theme="{% if user.is_authenticated or request.COOKIES.theme %}{{ theme }}{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#14162B">
+    <meta name="color-scheme" content="dark light">
+    <title>{% block title %}{% trans "Кино в Душанбе" %}{% endblock %} — KINORA</title>
+
+    <script>
+        (function () {
+            var d = document.documentElement, t;
+            d.className = d.className.replace('no-js', 'js');
+            try { t = localStorage.getItem('kinora-theme'); } catch (e) {}
+            if (t !== 'dark' && t !== 'light') {
+                t = d.getAttribute('data-server-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            }
+            d.setAttribute('data-theme', t);
+            try { if (!sessionStorage.getItem('kinora-intro')) d.classList.add('is-intro'); } catch (e) {}
+        })();
+</script>
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="{% static 'css/kinora.css' %}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div class="intro" aria-hidden="true">
+    <div class="intro__frame">
+        {% include 'includes/logo_mark.html' with cls='intro__mark' %}
+        <span class="intro__word">KINORA</span>
+        <span class="intro__beam"></span>
+    </div>
+</div>
+<a class="skip-link" href="#main">{% trans "Перейти к содержимому" %}</a>
+{% include 'includes/navbar.html' %}
+{% include 'includes/messages.html' %}
+<main id="main" class="page">
+    {% block content %}{% endblock %}
+</main>
+{% include 'includes/footer.html' %}
+
+<div id="kinora-i18n" hidden
+     data-show-password="{% trans 'Показать пароль' %}"
+     data-hide-password="{% trans 'Скрыть пароль' %}"
+     data-nothing-found="{% trans 'Ничего не найдено' %}"
+     data-movie="{% trans 'Фильм' %}"
+     data-cinema="{% trans 'Кинотеатр' %}"
+     data-all-results="{% trans 'Все результаты' %}"
+     data-rating="{% trans 'Оценка' %}"
+     data-choose-rating="{% trans 'Выберите оценку' %}"
+     data-of-ten="{% trans 'из 10' %}"
+     data-row="{% trans 'Ряд' %}"
+     data-seat="{% trans 'Место' %}"
+     data-price="{% trans 'Цена' %}"
+     data-price-unknown="{% trans 'Цена уточняется' %}"
+     data-error="{% trans 'Не удалось выполнить действие. Попробуйте ещё раз.' %}"
+     data-close="{% trans 'Закрыть' %}"></div>
+<script src="{% static 'js/main.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

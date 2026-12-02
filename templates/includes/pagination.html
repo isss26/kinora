@@ -1,0 +1,9 @@
+{% load i18n %}
+
+{% if is_paginated %}
+<nav class="pager" aria-label="{% trans 'Страницы' %}">
+    {% if page_obj.has_previous %}<a class="pager__btn" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" aria-label="{% trans 'Назад' %}">{% include 'includes/icon.html' with name='chevron-left' %}</a>{% endif %}
+    <span class="pager__info">{% blocktrans with a=page_obj.number b=paginator.num_pages %}Страница {{ a }} из {{ b }}{% endblocktrans %}</span>
+    {% if page_obj.has_next %}<a class="pager__btn" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" aria-label="{% trans 'Вперёд' %}">{% include 'includes/icon.html' with name='chevron-right' %}</a>{% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Страница не найдена" %}{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div>
+        <p class="error-page__code">404</p>
+        <h1 class="section__title">{% trans "Такой страницы нет" %}</h1>
+        <p>{% trans "Возможно, фильм сошёл с экранов или ссылка устарела." %}</p>
+        <div class="form-actions" style="justify-content: center">
+            <a class="button button--primary" href="{% url 'home' %}">{% trans "На главную" %}</a>
+            <a class="button button--ghost" href="{% url 'movies:list' %}">{% trans "Афиша" %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

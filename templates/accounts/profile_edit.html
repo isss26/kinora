@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Настройки профиля" %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 760px">
+    <header class="page-head">
+        <nav class="crumbs"><a href="{% url 'profile' %}">{% trans "Кабинет" %}</a>{% include 'includes/icon.html' with name='chevron-right' %}<span>{% trans "Настройки" %}</span></nav>
+        <h1 class="page-head__title">{% trans "Настройки профиля" %}</h1>
+    </header>
+    <form class="form" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="card form">
+            <div class="profile-card">
+                {% include 'includes/avatar.html' with u=user cls='avatar--lg' %}
+                <p class="muted">{% trans "Фото до 2 МБ. Без фото покажем первую букву имени." %}</p>
+            </div>
+            {% include 'includes/form_fields.html' with form=user_form %}
+        </div>
+        <div class="card form">
+            <h2 class="card__title">{% trans "Язык, тема и любимые жанры" %}</h2>
+            {% include 'includes/form_fields.html' with form=profile_form %}
+        </div>
+        <div class="form-actions">
+            <button class="button button--primary" type="submit">{% trans "Сохранить" %}</button>
+            <a class="button button--ghost" href="{% url 'profile' %}">{% trans "Отмена" %}</a>
+            <a class="link" href="{% url 'change_password' %}" style="margin-left: auto">{% trans "Сменить пароль" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

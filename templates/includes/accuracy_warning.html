@@ -1,0 +1,3 @@
+{% load i18n %}{% if accuracy != 'verified' %}
+<p class="notice notice--warn">{% include 'includes/icon.html' with name='alert' %}<span>{% trans "Данная 3D-модель является приблизительной реконструкцией. Реальное расположение объектов и вид с места могут отличаться" %}</span></p>
+{% endif %}

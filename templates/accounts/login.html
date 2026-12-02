@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Вход" %}{% endblock %}
+
+{% block content %}
+<div class="auth auth--plain">
+    <div class="auth__card">
+        <h1 class="auth__title">{% trans "Вход в KINORA" %}</h1>
+        <p class="auth__sub">{% trans "Сеансы, 3D-туры по залам и избранное — после входа." %}</p>
+        {% if error %}<div class="form-errors" role="alert" style="margin-bottom: 18px">{{ error }}</div>{% endif %}
+        <form class="form" method="post" action="{% url 'login' %}" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-row">
+                <label class="form-row__label" for="id_email">Email</label>
+                <input class="field" id="id_email" type="email" name="email" value="{{ email|default:'' }}" autocomplete="email" required autofocus>
+            </div>
+            <div class="form-row">
+                <label class="form-row__label" for="id_password">{% trans "Пароль" %}</label>
+                <input class="field" id="id_password" type="password" name="password" autocomplete="current-password" required>
+            </div>
+            <div class="auth__row">
+                <label><input class="check" type="checkbox" name="remember_me" checked>{% trans "Запомнить меня" %}</label>
+                <a class="link" href="{% url 'password_reset' %}">{% trans "Забыли пароль?" %}</a>
+            </div>
+            <button class="button button--primary button--lg button--block" type="submit">{% trans "Войти" %}</button>
+        </form>
+        <p class="auth__alt">{% trans "Нет аккаунта?" %} <a class="link" href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Зарегистрироваться" %}</a></p>
+    </div>
+</div>
+{% endblock %}

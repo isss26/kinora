@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Избранное" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head"><h1 class="page-head__title">{% trans "Избранное" %}</h1></header>
+
+    <section class="section--tight">
+        <h2 class="section__title" style="margin-bottom: 16px">{% trans "Фильмы" %}</h2>
+        {% if favorite_movies %}
+            <div class="poster-grid">{% for f in favorite_movies %}{% include 'includes/movie_card.html' with m=f.movie i=forloop.counter0 %}{% endfor %}</div>
+        {% else %}
+            {% trans "Избранных фильмов пока нет" as t %}{% trans "Открыть афишу" as lt %}{% url 'movies:list' as link %}
+            {% include 'includes/empty.html' with icon='heart' title=t link=link link_text=lt %}
+        {% endif %}
+    </section>
+
+    <section class="section--tight">
+        <h2 class="section__title" style="margin-bottom: 16px">{% trans "Хочу посмотреть" %}</h2>
+        {% if watchlist %}
+            <div class="poster-grid">{% for w in watchlist %}{% include 'includes/movie_card.html' with m=w.movie i=forloop.counter0 %}{% endfor %}</div>
+        {% else %}
+            {% trans "Список пуст" as t %}{% trans "Отмечайте фильмы из раздела «Скоро» — пришлём уведомление о начале показов." as tx %}
+            {% include 'includes/empty.html' with icon='bookmark' title=t text=tx %}
+        {% endif %}
+    </section>
+
+    <section class="section--tight">
+        <h2 class="section__title" style="margin-bottom: 16px">{% trans "Кинотеатры" %}</h2>
+        {% if favorite_cinemas %}
+            <div class="cinema-grid">{% for f in favorite_cinemas %}{% include 'includes/cinema_card.html' with c=f.cinema i=forloop.counter0 %}{% endfor %}</div>
+        {% else %}
+            {% trans "Любимых кинотеатров пока нет" as t %}{% trans "Все кинотеатры" as lt %}{% url 'cinemas:list' as link %}
+            {% include 'includes/empty.html' with icon='building' title=t link=link link_text=lt %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load i18n %}
+
+<form class="search {{ cls }}" action="{% url 'core:search' %}" method="get" role="search" data-search data-suggest-url="{% url 'core:suggest' %}">
+    <label class="visually-hidden" for="q-{{ cls }}">{% trans "Поиск фильмов и кинотеатров" %}</label>
+    <span class="search__icon">{% include 'includes/icon.html' with name='search' %}</span>
+    <input class="search__input" id="q-{{ cls }}" type="search" name="q" value="{{ q|default:'' }}" placeholder="{% trans 'Фильм, актёр, кинотеатр' %}" autocomplete="off" maxlength="100" aria-autocomplete="list" aria-controls="suggest-{{ cls }}" aria-expanded="false">
+    <ul class="search__list" id="suggest-{{ cls }}" role="listbox" hidden></ul>
+</form>

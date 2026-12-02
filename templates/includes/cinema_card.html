@@ -1,0 +1,21 @@
+{% load i18n %}
+
+<article class="cinema-card" data-reveal style="--i: {{ i|default:0 }}">
+    <a class="cinema-card__media skeleton" href="{{ c.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+        {% with photo=c.photos.all.0 %}
+            {% if photo %}<img src="{{ photo.image_url }}" alt="" loading="lazy" data-img>{% elif c.logo_url %}<img class="cinema-card__logo" src="{{ c.logo_url }}" alt="" loading="lazy" data-img>{% endif %}
+        {% endwith %}
+        <span class="cinema-card__initial">{{ c.name|first }}</span>
+    </a>
+    <div class="cinema-card__body">
+        <h3 class="cinema-card__title"><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></h3>
+        <p class="cinema-card__addr">{% include 'includes/icon.html' with name='pin' %}{{ c.address|default:_("Адрес уточняется") }}</p>
+        <div class="cinema-card__stats">
+            {% if c.avg_rating %}<span class="chip chip--rating">{% include 'includes/icon.html' with name='star' %}{{ c.avg_rating|floatformat:1 }}</span>{% endif %}
+            {% if c.showtimes_count is not None %}
+                <span class="chip">{% include 'includes/icon.html' with name='calendar' %}{% blocktrans count n=c.showtimes_count %}{{ n }} сеанс{% plural %}{{ n }} сеансов{% endblocktrans %}</span>
+            {% endif %}
+            {% if c.halls_count %}<span class="chip">{% blocktrans count n=c.halls_count %}{{ n }} зал{% plural %}{{ n }} залов{% endblocktrans %}</span>{% endif %}
+        </div>
+    </div>
+</article>

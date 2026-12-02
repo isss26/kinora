@@ -1,0 +1,25 @@
+{% load i18n %}
+
+<li class="session" data-reveal style="--i: {{ forloop.counter0|default:0 }}">
+    <div class="session__time">
+        <strong>{{ s.starts_at|time:"H:i" }}</strong>
+        <span>{{ s.starts_at|date:"D, j E" }}</span>
+    </div>
+    <div class="session__info">
+        {% if show_movie %}<a class="session__title" href="{{ s.movie.get_absolute_url }}">{{ s.movie.title }}</a>{% endif %}
+        {% if show_cinema %}<a class="session__title" href="{{ s.cinema.get_absolute_url }}">{{ s.cinema.name }}</a>{% endif %}
+        <div class="session__tags">
+            <span class="tag">{% if s.hall %}{{ s.hall.name }}{% else %}{% trans "Зал уточняется" %}{% endif %}</span>
+            {% if s.format %}<span class="tag">{{ s.format }}</span>{% endif %}
+            {% if s.language %}<span class="tag">{{ s.language|upper }}</span>{% endif %}
+            {% include 'includes/price.html' %}
+        </div>
+    </div>
+    <div class="session__actions">
+        {% if s.hall %}
+            <a class="button button--ghost button--sm" href="{% url 'tours:hall' s.cinema.slug s.hall.id %}" title="{% trans 'Посмотреть кинозал в 3D' %}">{% include 'includes/icon.html' with name='cube' %}<span>{% trans "Кинозал в 3D" %}</span></a>
+            <a class="button button--ghost button--sm" href="{% url 'cinemas:hall' s.cinema.slug s.hall.id %}">{% include 'includes/icon.html' with name='seat' %}<span>{% trans "Выбрать место" %}</span></a>
+        {% endif %}
+        <a class="button button--primary button--sm" href="{% url 'core:go' s.id %}" rel="nofollow">{% include 'includes/icon.html' with name='ticket' %}<span>{% trans "Купить билет" %}</span></a>
+    </div>
+</li>

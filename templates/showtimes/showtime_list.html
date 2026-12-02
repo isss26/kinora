@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Все сеансы" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-head">
+        <h1 class="page-head__title">{% trans "Все сеансы" %}</h1>
+        <p class="page-head__sub">{% trans "Расписание всех кинотеатров Душанбе. Цены и места уточняйте на сайте кинотеатра." %}</p>
+    </header>
+
+    <form class="filters" method="get">
+        {% if filters.movie %}<input type="hidden" name="movie" value="{{ filters.movie }}">{% endif %}
+        <div class="filters__item">
+            <label for="sl-date">{% trans "Дата" %}</label>
+            <select class="field" id="sl-date" name="date">
+                <option value="">{% trans "Все дни" %}</option>
+                {% for d in dates %}<option value="{{ d|date:'Y-m-d' }}" {% if filters.date == d|date:'Y-m-d' %}selected{% endif %}>{{ d|date:"D, j E" }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="sl-cinema">{% trans "Кинотеатр" %}</label>
+            <select class="field" id="sl-cinema" name="cinema">
+                <option value="">{% trans "Все" %}</option>
+                {% for c in cinemas %}<option value="{{ c.slug }}" {% if filters.cinema == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="filters__item">
+            <label for="sl-time">{% trans "Не раньше" %}</label>
+            <input class="field" id="sl-time" type="time" name="time_from" value="{{ filters.time_from }}">
+        </div>
+        {% if languages %}
+        <div class="filters__item">
+            <label for="sl-lang">{% trans "Язык" %}</label>
+            <select class="field" id="sl-lang" name="language">
+                <option value="">{% trans "Любой" %}</option>
+                {% for l in languages %}<option value="{{ l }}" {% if filters.language == l %}selected{% endif %}>{{ l|upper }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        {% if formats %}
+        <div class="filters__item">
+            <label for="sl-format">{% trans "Формат" %}</label>
+            <select class="field" id="sl-format" name="format">
+                <option value="">{% trans "Любой" %}</option>
+                {% for f in formats %}<option value="{{ f }}" {% if filters.format == f %}selected{% endif %}>{{ f }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        <div class="filters__item">
+            <label for="sl-price">{% trans "Цена до, TJS" %}</label>
+            <input class="field" id="sl-price" type="number" name="price_max" min="0" step="1" value="{{ filters.price_max }}">
+        </div>
+        <div class="filters__actions">
+            <button class="button button--primary" type="submit">{% trans "Показать" %}</button>
+            {% if request.GET %}<a class="button button--ghost" href="{{ request.path }}">{% trans "Сбросить" %}</a>{% endif %}
+        </div>
+    </form>
+
+    {% if showtimes %}
+        <div class="cinema-block">
+            <ul class="sessions">
+                {% for s in showtimes %}{% include 'includes/showtime.html' with show_movie=True %}{% endfor %}
+            </ul>
+        </div>
+        {% include 'includes/pagination.html' %}
+    {% else %}
+        {% trans "Сеансов не найдено" as t %}{% trans "Измените фильтры или выберите другой день." as tx %}
+        {% include 'includes/empty.html' with icon='calendar' title=t text=tx %}
+    {% endif %}
+</div>
+{% endblock %}

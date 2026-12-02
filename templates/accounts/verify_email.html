@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Подтверждение email" %}{% endblock %}
+
+{% block content %}
+<div class="auth auth--plain">
+    <div class="auth__card">
+        <h1 class="auth__title">{% trans "Подтверждение email" %}</h1>
+        <p class="auth__sub">{% blocktrans %}Введите 6-значный код, который мы отправили на {{ email }}. Код действует 10 минут.{% endblocktrans %}</p>
+        <form class="form" method="post" action="{% url 'verify_email' %}" novalidate>
+            {% csrf_token %}
+            {% include 'includes/form_fields.html' %}
+            <button class="button button--primary button--lg button--block" type="submit">{% trans "Подтвердить" %}</button>
+        </form>
+        <form class="auth__alt" method="post" action="{% url 'resend_code' %}">
+            {% csrf_token %}
+            {% trans "Не пришёл код?" %} <button class="link" type="submit">{% trans "Отправить ещё раз" %}</button>
+        </form>
+        <p class="auth__alt"><a class="link" href="{% url 'register' %}">{% trans "Изменить email" %}</a></p>
+    </div>
+</div>
+{% endblock %}

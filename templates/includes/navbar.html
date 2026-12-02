@@ -1,0 +1,107 @@
+{% load i18n %}
+{% with un=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+<header class="nav" data-nav>
+    <div class="container nav__inner">
+        <a class="brand" href="{% url 'home' %}" aria-label="KINORA — {% trans 'на главную' %}">
+            {% include 'includes/logo_mark.html' %}
+            <span class="brand__word">KINORA</span>
+        </a>
+
+        <nav class="nav__menu" aria-label="{% trans 'Основная навигация' %}">
+            <a class="nav__link" href="{% url 'home' %}" {% if un == 'home' %}aria-current="page"{% endif %}>{% trans "Главная" %}</a>
+            <a class="nav__link" href="{% url 'movies:list' %}" {% if ns == 'movies' and un != 'cartoons' and un != 'soon' %}aria-current="page"{% endif %}>{% trans "Фильмы" %}</a>
+            <a class="nav__link" href="{% url 'movies:cartoons' %}" {% if un == 'cartoons' %}aria-current="page"{% endif %}>{% trans "Мультфильмы" %}</a>
+            <a class="nav__link" href="{% url 'cinemas:list' %}" {% if ns == 'cinemas' or ns == 'tours' %}aria-current="page"{% endif %}>{% trans "Кинотеатры" %}</a>
+            <a class="nav__link" href="{% url 'movies:soon' %}" {% if un == 'soon' %}aria-current="page"{% endif %}>{% trans "Скоро" %}</a>
+        </nav>
+
+        <div class="nav__tools">
+            {% include 'includes/search_form.html' with cls='search--nav' %}
+
+            <details class="dropdown" data-dropdown>
+                <summary class="icon-btn" aria-label="{% trans 'Язык' %}">
+                    {% include 'includes/icon.html' with name='globe' %}
+                    <span class="icon-btn__text">{% if LANGUAGE_CODE == 'tg' %}TJ{% else %}{{ LANGUAGE_CODE|upper }}{% endif %}</span>
+                </summary>
+                <form class="dropdown__panel dropdown__panel--narrow" action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    {% for code, label in LANGUAGES %}
+                        <button class="dropdown__item" name="language" value="{{ code }}" {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %} lang="{{ code }}">
+                            <span class="dropdown__code">{% if code == 'tg' %}TJ{% else %}{{ code|upper }}{% endif %}</span>{{ label }}
+                        </button>
+                    {% endfor %}
+                </form>
+            </details>
+
+            <form class="theme-form" action="{% url 'core:set_theme' %}" method="post" data-theme-form>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <input type="hidden" name="theme" value="{% if theme == 'light' %}dark{% else %}light{% endif %}" data-theme-value>
+                <button class="icon-btn theme-toggle" type="submit" aria-label="{% trans 'Сменить тему' %}" title="{% trans 'Сменить тему' %}">
+                    <span class="theme-toggle__sun">{% include 'includes/icon.html' with name='sun' %}</span>
+                    <span class="theme-toggle__moon">{% include 'includes/icon.html' with name='moon' %}</span>
+                </button>
+            </form>
+
+            {% if user.is_authenticated %}
+                <a class="icon-btn nav__hide-sm" href="{% url 'favorites:list' %}" aria-label="{% trans 'Избранное' %}" title="{% trans 'Избранное' %}" {% if ns == 'favorites' %}aria-current="page"{% endif %}>
+                    {% include 'includes/icon.html' with name='heart' %}
+                </a>
+                <a class="icon-btn" href="{% url 'notifications:list' %}" aria-label="{% trans 'Уведомления' %}{% if unread_notifications_count %}: {{ unread_notifications_count }}{% endif %}" title="{% trans 'Уведомления' %}">
+                    {% include 'includes/icon.html' with name='bell' %}
+                    {% if unread_notifications_count %}<span class="badge-dot">{{ unread_notifications_count|stringformat:'d'|slice:':2' }}</span>{% endif %}
+                </a>
+                <details class="dropdown dropdown--end" data-dropdown>
+                    <summary class="avatar-btn" aria-label="{% trans 'Меню профиля' %}">
+                        {% include 'includes/avatar.html' with u=user cls='avatar--sm' %}
+                    </summary>
+                    <div class="dropdown__panel">
+                        <div class="dropdown__head">
+                            <strong>{{ user.first_name|default:user.email }}</strong>
+                            <span class="muted">{{ user.email }}</span>
+                        </div>
+                        <a class="dropdown__item" href="{% url 'profile' %}">{% include 'includes/icon.html' with name='user' %}{% trans "Кабинет" %}</a>
+                        <a class="dropdown__item" href="{% url 'favorites:list' %}">{% include 'includes/icon.html' with name='heart' %}{% trans "Избранное" %}</a>
+                        <a class="dropdown__item" href="{% url 'recommendations:list' %}">{% include 'includes/icon.html' with name='sparkles' %}{% trans "Рекомендации" %}</a>
+                        <a class="dropdown__item" href="{% url 'showtimes:list' %}">{% include 'includes/icon.html' with name='calendar' %}{% trans "Все сеансы" %}</a>
+                        <a class="dropdown__item" href="{% url 'profile_edit' %}">{% include 'includes/icon.html' with name='settings' %}{% trans "Настройки" %}</a>
+                        {% if is_admin %}<a class="dropdown__item" href="{% url 'admin:index' %}">{% include 'includes/icon.html' with name='lock' %}{% trans "Админка" %}</a>{% endif %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="dropdown__item dropdown__item--danger" type="submit">{% include 'includes/icon.html' with name='logout' %}{% trans "Выйти" %}</button>
+                        </form>
+                    </div>
+                </details>
+            {% else %}
+                <a class="button button--ghost button--sm nav__hide-sm" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">{% trans "Войти" %}</a>
+                <a class="button button--primary button--sm nav__hide-xs" href="{% url 'register' %}">{% trans "Регистрация" %}</a>
+            {% endif %}
+
+            <details class="drawer" data-dropdown>
+                <summary class="icon-btn drawer__toggle" aria-label="{% trans 'Меню' %}">
+                    <span class="drawer__open">{% include 'includes/icon.html' with name='menu' %}</span>
+                    <span class="drawer__close">{% include 'includes/icon.html' with name='close' %}</span>
+                </summary>
+                <div class="drawer__panel">
+                    {% include 'includes/search_form.html' with cls='search--drawer' %}
+                    <a class="drawer__link" href="{% url 'home' %}" {% if un == 'home' %}aria-current="page"{% endif %}>{% trans "Главная" %}</a>
+                    <a class="drawer__link" href="{% url 'movies:list' %}">{% trans "Фильмы" %}</a>
+                    <a class="drawer__link" href="{% url 'movies:cartoons' %}">{% trans "Мультфильмы" %}</a>
+                    <a class="drawer__link" href="{% url 'cinemas:list' %}">{% trans "Кинотеатры" %}</a>
+                    <a class="drawer__link" href="{% url 'movies:soon' %}">{% trans "Скоро" %}</a>
+                    {% if user.is_authenticated %}
+                        <a class="drawer__link" href="{% url 'favorites:list' %}">{% trans "Избранное" %}</a>
+                        <a class="drawer__link" href="{% url 'showtimes:list' %}">{% trans "Все сеансы" %}</a>
+                    {% else %}
+                        <div class="drawer__auth">
+                            <a class="button button--ghost" href="{% url 'login' %}">{% trans "Войти" %}</a>
+                            <a class="button button--primary" href="{% url 'register' %}">{% trans "Регистрация" %}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </details>
+        </div>
+    </div>
+</header>
+{% endwith %}

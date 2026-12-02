@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<section class="banner">
+    {% if movie.backdrop_url or movie.poster_url %}<div class="banner__bg" style="background-image: url('{{ movie.backdrop_url|default:movie.poster_url }}')"></div>{% endif %}
+    <div class="container banner__inner">
+        <div class="poster banner__poster skeleton">
+            {% if movie.poster_url %}<img src="{{ movie.poster_url }}" alt="{% blocktrans with t=movie.title %}Постер фильма «{{ t }}»{% endblocktrans %}" data-img>{% endif %}
+            <span class="poster__fallback">{{ movie.title }}</span>
+        </div>
+        <div>
+            <nav class="crumbs" aria-label="{% trans 'Навигация' %}">
+                <a href="{% url 'movies:list' %}">{% trans "Фильмы" %}</a>{% include 'includes/icon.html' with name='chevron-right' %}
+                <span>{{ movie.get_status_display }}</span>
+            </nav>
+            <h1 class="banner__title">{{ movie.title }}</h1>
+            {% if movie.original_title and movie.original_title != movie.title %}<p class="banner__orig">{{ movie.original_title }}</p>{% endif %}
+            <div class="banner__facts">
+                {% if movie.external_rating %}<span class="chip chip--rating" title="{{ movie.external_rating_source }}">{% include 'includes/icon.html' with name='star' %}{{ movie.external_rating }}</span>{% endif %}
+                {% for g in movie.genres.all %}<a class="tag" href="{% url 'movies:genre' g.slug %}">{% include 'includes/genre_name.html' %}</a>{% endfor %}
+                {% if movie.age_rating %}<span class="tag">{{ movie.age_rating }}</span>{% endif %}
+                {% if movie.duration_min %}<span class="tag">{% blocktrans with n=movie.duration_min %}{{ n }} мин{% endblocktrans %}</span>{% endif %}
+                {% if movie.year %}<span class="tag">{{ movie.year }}</span>{% endif %}
+            </div>
+            <div class="banner__actions">
+                <a class="button button--primary button--lg" href="#showtimes" data-magnetic>{% include 'includes/icon.html' with name='ticket' %}{% trans "Выбрать сеанс" %}</a>
+                {% if movie.trailer_url %}
+                    <a class="button button--ghost button--lg" href="{% url 'movies:trailer' movie.slug %}" data-trailer="{{ movie.trailer_url }}" data-title="{{ movie.title }}" aria-controls="trailer-modal">{% include 'includes/icon.html' with name='play' %}{% trans "Смотреть трейлер" %}</a>
+                {% endif %}
+                {% url 'favorites:toggle_movie' movie.id as fav_url %}{% trans "В избранном" as on %}{% trans "В избранное" as off %}
+                {% include 'includes/toggle.html' with url=fav_url active=is_favorite icon='heart' on=on off=off %}
+                {% url 'favorites:toggle_watchlist' movie.id as wl_url %}{% trans "Хочу посмотреть ✓" as on2 %}{% trans "Хочу посмотреть" as off2 %}
+                {% include 'includes/toggle.html' with url=wl_url active=in_watchlist icon='bookmark' on=on2 off=off2 %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container detail-grid">
+    <div class="detail-main">
+        {% if movie.description %}
+        <section>
+            <h2 class="card__title">{% trans "О фильме" %}</h2>
+            <p class="prose">{{ movie.description }}</p>
+        </section>
+        {% endif %}
+
+        <section id="showtimes">
+            <h2 class="section__title" style="margin-bottom: 16px">{% trans "Сеансы" %}</h2>
+            <form class="filters" method="get" action="#showtimes">
+                <div class="filters__item">
+                    <label for="st-date">{% trans "Дата" %}</label>
+                    <select class="field" id="st-date" name="date">
+                        <option value="">{% trans "Все дни" %}</option>
+                        {% for d in dates %}<option value="{{ d|date:'Y-m-d' }}" {% if filters.date == d|date:'Y-m-d' %}selected{% endif %}>{{ d|date:"D, j E" }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="filters__item">
+                    <label for="st-cinema">{% trans "Кинотеатр" %}</label>
+                    <select class="field" id="st-cinema" name="cinema">
+                        <option value="">{% trans "Все" %}</option>
+                        {% for c in cinemas %}<option value="{{ c.slug }}" {% if filters.cinema == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="filters__item">
+                    <label for="st-time">{% trans "Не раньше" %}</label>
+                    <input class="field" id="st-time" type="time" name="time_from" value="{{ filters.time_from }}">
+                </div>
+                {% if languages %}
+                <div class="filters__item">
+                    <label for="st-lang">{% trans "Язык" %}</label>
+                    <select class="field" id="st-lang" name="language">
+                        <option value="">{% trans "Любой" %}</option>
+                        {% for l in languages %}<option value="{{ l }}" {% if filters.language == l %}selected{% endif %}>{{ l|upper }}</option>{% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                {% if formats %}
+                <div class="filters__item">
+                    <label for="st-format">{% trans "Формат" %}</label>
+                    <select class="field" id="st-format" name="format">
+                        <option value="">{% trans "Любой" %}</option>
+                        {% for f in formats %}<option value="{{ f }}" {% if filters.format == f %}selected{% endif %}>{{ f }}</option>{% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                <div class="filters__item">
+                    <label for="st-price">{% trans "Цена до, TJS" %}</label>
+                    <input class="field" id="st-price" type="number" name="price_max" min="0" step="1" value="{{ filters.price_max }}">
+                </div>
+                <div class="filters__actions">
+                    <button class="button button--primary" type="submit">{% trans "Показать" %}</button>
+                    {% if request.GET %}<a class="button button--ghost" href="{{ request.path }}#showtimes">{% trans "Сбросить" %}</a>{% endif %}
+                </div>
+            </form>
+
+            {% for group in showtimes_by_cinema %}
+                {% with c=group.key %}
+                <article class="cinema-block" data-reveal>
+                    <header class="cinema-block__head">
+                        <span class="cinema-block__photo">{% with p=c.photos.all.0 %}{% if p %}<img src="{{ p.image_url }}" alt="" loading="lazy">{% else %}{{ c.name|first }}{% endif %}{% endwith %}</span>
+                        <div>
+                            <a class="cinema-block__name" href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+                            <p class="cinema-block__addr">{{ c.address|default:_("Адрес уточняется") }}</p>
+                        </div>
+                        <span class="cinema-block__updated">{% trans "Данные обновлены" %}<br>{{ group.showtimes.0.updated_at|date:"j E, H:i" }}</span>
+                    </header>
+                    <ul class="sessions">
+                        {% for s in group.showtimes %}{% include 'includes/showtime.html' %}{% endfor %}
+                    </ul>
+                </article>
+                {% endwith %}
+            {% empty %}
+                {% if request.GET %}{% trans "Сеансов по этим условиям нет" as t %}{% else %}{% trans "Сеансов пока нет" as t %}{% endif %}
+                {% trans "Расписание обновляется автоматически. Добавьте фильм в «Хочу посмотреть» — сообщим о новых сеансах." as tx %}
+                {% include 'includes/empty.html' with icon='calendar' title=t text=tx %}
+            {% endfor %}
+            <p class="notice notice--info" style="margin-top: 16px">{% include 'includes/icon.html' with name='info' %}<span>{% trans "Доступность уточняется на сайте кинотеатра" %}. {% trans "Покупка — на официальном сайте кинотеатра." %}</span></p>
+        </section>
+
+        <section id="reviews">
+            <div class="section__head">
+                <h2 class="section__title">{% trans "Отзывы" %}</h2>
+                {% if my_review %}<a class="button button--ghost button--sm" href="{% url 'reviews:movie_edit' my_review.pk %}">{% include 'includes/icon.html' with name='edit' %}{% trans "Изменить мой отзыв" %}</a>{% endif %}
+            </div>
+            {% if not my_review %}
+            <form class="card form" method="post" action="{% url 'reviews:movie_create' movie.slug %}" style="margin-bottom: 18px">
+                {% csrf_token %}
+                <div class="form-row">
+                    <label class="form-row__label" for="quick-rating">{% trans "Ваша оценка" %}</label>
+                    <select class="field" id="quick-rating" name="rating" required>
+                        <option value="">—</option>
+                        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label class="form-row__label" for="quick-text">{% trans "Отзыв" %}</label>
+                    <textarea class="field" id="quick-text" name="text" rows="3" placeholder="{% trans 'Ваши впечатления о фильме...' %}"></textarea>
+                </div>
+                <div class="form-actions"><button class="button button--primary" type="submit">{% trans "Опубликовать" %}</button></div>
+            </form>
+            {% endif %}
+            <div class="reviews">
+                {% for r in reviews %}
+                <article class="review{% if r.author_id == user.id %} review--mine{% endif %}" data-reveal>
+                    {% include 'includes/avatar.html' with u=r.author %}
+                    <div>
+                        <div class="review__head">
+                            <span class="review__author">{{ r.author.first_name|default:_("Зритель") }}</span>
+                            <time class="review__date" datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|date:"j E Y" }}</time>
+                            <span class="review__score">{{ r.rating }}/10</span>
+                        </div>
+                        {% if r.text %}<p class="review__text">{{ r.text }}</p>{% endif %}
+                        {% if r.author_id == user.id %}
+                        <div class="review__actions">
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:movie_edit' r.pk %}">{% include 'includes/icon.html' with name='edit' %}{% trans "Изменить" %}</a>
+                            <a class="button button--ghost button--sm" href="{% url 'reviews:movie_delete' r.pk %}">{% include 'includes/icon.html' with name='trash' %}{% trans "Удалить" %}</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+                {% empty %}
+                <p class="muted">{% trans "Отзывов пока нет — станьте первым." %}</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <aside class="detail-side">
+        <div class="card">
+            <div class="score">
+                <span class="score__num">{% if rating.avg %}{{ rating.avg|floatformat:1 }}{% else %}—{% endif %}</span>
+                <span class="score__label">{% trans "Оценка зрителей KINORA" %}<br>{% blocktrans count n=rating.count %}{{ n }} отзыв{% plural %}{{ n }} отзывов{% endblocktrans %}</span>
+            </div>
+            {% if movie.external_rating %}
+            <div class="score" style="margin-top: 14px">
+                <span class="score__num">{{ movie.external_rating }}</span>
+                <span class="score__label">{{ movie.external_rating_source|default:_("Внешний рейтинг") }}</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card">
+            <h2 class="card__title">{% trans "Информация" %}</h2>
+            <dl class="facts">
+                {% if movie.directors.all %}<dt>{% trans "Режиссёр" %}</dt><dd>{{ movie.directors.all|join:", " }}</dd>{% endif %}
+                {% if movie.cast.all %}<dt>{% trans "В ролях" %}</dt><dd>{% for p in movie.cast.all|slice:':8' %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+                {% if movie.release_date %}<dt>{% trans "Премьера" %}</dt><dd>{{ movie.release_date|date:"j E Y" }}</dd>{% endif %}
+                {% if movie.country %}<dt>{% trans "Страна" %}</dt><dd>{{ movie.country }}</dd>{% endif %}
+                {% if movie.duration_min %}<dt>{% trans "Длительность" %}</dt><dd>{% blocktrans with n=movie.duration_min %}{{ n }} мин{% endblocktrans %}</dd>{% endif %}
+                {% if movie.age_rating %}<dt>{% trans "Возраст" %}</dt><dd>{{ movie.age_rating }}</dd>{% endif %}
+                {% if movie.languages %}<dt>{% trans "Языки" %}</dt><dd>{{ movie.languages }}</dd>{% endif %}
+                {% if movie.formats %}<dt>{% trans "Форматы" %}</dt><dd>{{ movie.formats }}</dd>{% endif %}
+                {% if movie.source_url %}<dt>{% trans "Источник" %}</dt><dd><a class="link" href="{{ movie.source_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ movie.source.name|default:_("сайт") }}</a></dd>{% endif %}
+            </dl>
+        </div>
+    </aside>
+</div>
+
+{% if similar %}
+<section class="section">
+    <div class="container">
+        <div class="section__head"><h2 class="section__title">{% trans "Похожие фильмы" %}</h2></div>
+        <div class="poster-row">{% for m in similar %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}</div>
+    </div>
+</section>
+{% endif %}
+
+{% if movie.trailer_url %}
+<dialog class="modal" id="trailer-modal" aria-label="{% trans 'Трейлер' %}">
+    <button class="modal__close" type="button" data-close aria-label="{% trans 'Закрыть' %}">{% include 'includes/icon.html' with name='close' %}</button>
+    <div class="video" data-trailer-frame></div>
+</dialog>
+{% endif %}
+{% endblock %}

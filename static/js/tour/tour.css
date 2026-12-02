@@ -1,0 +1,200 @@
+
+.tour {
+  position: relative;
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+  background: #07070b;
+  color: var(--text, #f3efe6);
+  --ui-bg: rgba(14, 16, 34, 0.78);
+  --ui-line: rgba(243, 239, 230, 0.14);
+  --top: calc(var(--nav-h, 72px) + 12px);
+}
+.tour__stage { position: absolute; inset: 0; touch-action: none; }
+.tour__stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+.tour__fade {
+  position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.tour__fade.is-on { opacity: 1; }
+
+.tour-loading {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center;
+  background: #07070b; z-index: 5; transition: opacity 0.4s ease;
+}
+.tour-loading.is-done { opacity: 0; pointer-events: none; }
+.tour-loading__bar { width: min(280px, 70vw); height: 4px; border-radius: 4px; background: var(--ui-line); overflow: hidden; }
+.tour-loading__bar span { display: block; height: 100%; width: 0; background: var(--accent, #f2b441); transition: width 0.3s ease; }
+.tour-loading p { color: var(--muted, #a2a4c0); font-size: 14px; }
+
+.tour__top, .tour__tools, .tour__modes, .tour__hint, .tour__side, .tour-minimap, .tour-fp, .tour-seat, .tour-compare {
+  position: absolute; z-index: 3;
+}
+.tour__top { top: var(--top); left: 16px; max-width: min(560px, calc(100% - 32px)); display: grid; gap: 8px; }
+.tour-back-link {
+  justify-self: start; color: var(--text, #fff); text-decoration: none; font-weight: 700;
+  padding: 6px 12px; border-radius: 999px; background: var(--ui-bg); backdrop-filter: blur(8px);
+}
+.tour-accuracy { display: grid; gap: 6px; justify-items: start; }
+.tour-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #111;
+}
+.tour-badge--verified { background: #5bc79a; }
+.tour-badge--reconstructed { background: #f2b441; }
+.tour-badge--illustrative { background: #f0a35e; }
+.tour-warning, .tour-note {
+  margin: 0; font-size: 12.5px; line-height: 1.4; padding: 8px 12px; border-radius: var(--radius, 14px);
+  background: rgba(60, 30, 10, 0.82); border: 1px solid rgba(240, 163, 94, 0.45); color: #ffe6cc;
+}
+.tour-warning span { opacity: 0.8; }
+.tour-warning--ok { background: rgba(10, 50, 35, 0.8); border-color: rgba(91, 199, 154, 0.45); color: #d8ffee; }
+.tour-note { background: var(--ui-bg); border-color: var(--ui-line); color: var(--text, #fff); }
+
+.tour__tools { top: var(--top); right: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 50%; }
+.tour__modes {
+  left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center;
+  padding: 6px; border-radius: 999px; background: var(--ui-bg); backdrop-filter: blur(8px); border: 1px solid var(--ui-line);
+}
+.tour__hint {
+  left: 50%; bottom: 76px; transform: translateX(-50%); margin: 0; font-size: 13px; color: var(--text, #fff);
+  padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); white-space: nowrap; pointer-events: none;
+}
+.tour__hint:empty { display: none; }
+
+.tour-btn, .tour-chip {
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--text, #fff); cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--ui-line); background: var(--ui-bg); backdrop-filter: blur(8px);
+}
+.tour-btn:hover, .tour-chip:hover { border-color: var(--accent, #f2b441); }
+.tour-btn:focus-visible, .tour-chip:focus-visible, .tour-point:focus-visible, .tour-minimap canvas:focus-visible {
+  outline: 2px solid var(--accent, #f2b441); outline-offset: 2px;
+}
+.tour-chip { border-color: transparent; background: transparent; }
+.tour-chip[aria-pressed="true"] { background: var(--accent, #f2b441); color: var(--accent-ink, #1b1405); }
+.tour-btn--accent { background: var(--accent, #f2b441); color: var(--accent-ink, #1b1405); border-color: transparent; justify-content: center; }
+
+.tour-menu { position: relative; }
+.tour-menu summary { list-style: none; }
+.tour-menu summary::-webkit-details-marker { display: none; }
+.tour-menu ul {
+  position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; min-width: 180px;
+  background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: var(--radius, 14px); backdrop-filter: blur(8px);
+}
+.tour-menu a { display: block; padding: 8px 10px; color: var(--text, #fff); text-decoration: none; border-radius: 8px; }
+.tour-menu a:hover { background: rgba(255, 255, 255, 0.08); }
+
+.tour__side { left: 16px; bottom: 80px; display: flex; flex-direction: column; gap: 8px; max-height: 45%; }
+.tour__side .tour-panel { min-height: 0; }
+.tour-floors { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px; border-radius: 999px; background: var(--ui-bg); }
+.tour-panel {
+  padding: 12px; border-radius: var(--radius, 14px); background: var(--ui-bg); border: 1px solid var(--ui-line);
+  backdrop-filter: blur(8px); overflow: auto; max-width: 260px;
+}
+.tour-panel h2 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted, #a2a4c0); }
+.tour-panel ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; }
+.tour-point {
+  display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; color: var(--text, #fff);
+  background: none; border: 0; padding: 6px 8px; border-radius: 8px; cursor: pointer; text-decoration: none;
+}
+.tour-point:hover { background: rgba(255, 255, 255, 0.08); }
+
+.tour-minimap { right: 16px; bottom: 80px; padding: 6px; border-radius: var(--radius, 14px); background: var(--ui-bg); border: 1px solid var(--ui-line); }
+.tour-minimap canvas { display: block; width: 220px; height: 170px; cursor: crosshair; }
+
+.tour-fp { left: 0; right: 0; bottom: 280px; pointer-events: none; display: flex; justify-content: space-between; padding: 0 16px; }
+.tour-fp > * { pointer-events: auto; }
+.tour-joy {
+  width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; touch-action: none;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--ui-line);
+}
+.tour-joy span { width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+@media (pointer: fine) { .tour-joy { visibility: hidden; } }
+.tour-pad { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; align-self: end; }
+.tour-pad .tour-btn { min-height: 44px; padding: 0; justify-content: center; font-size: 18px; touch-action: none; user-select: none; }
+
+.tour-tip {
+  position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; display: grid; gap: 2px;
+  padding: 8px 10px; border-radius: 10px; font-size: 13px; background: rgba(10, 10, 16, 0.9); border: 1px solid var(--ui-line);
+}
+.tour-tip span { color: var(--muted, #a2a4c0); font-size: 12px; }
+.tour-seat { right: 16px; top: calc(var(--top) + 52px); display: grid; gap: 8px; width: 290px; max-width: calc(100% - 32px); max-height: calc(100% - var(--top) - 150px); }
+
+.tour--hall:not([data-mode="overview"]) .tour-warning span,
+.tour--hall:not([data-mode="overview"]) [data-generated-note],
+.tour--hall:not([data-mode="overview"]) .tour-note { display: none; }
+.tour--hall[data-mode="compare"] .tour__hint { display: none; }
+.tour-seat h2 { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--text, #fff); }
+.tour-seat__nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.tour-stats { margin: 0; display: grid; gap: 4px; font-size: 13px; }
+.tour-stats div { display: flex; justify-content: space-between; gap: 10px; }
+.tour-stats dt { color: var(--muted, #a2a4c0); }
+.tour-stats dd { margin: 0; text-align: right; font-weight: 700; }
+.tour-muted { margin: 0; font-size: 12px; color: var(--muted, #a2a4c0); }
+.tour-select select {
+  font: inherit; font-size: 13px; color: var(--text, #fff); background: transparent; border: 0; min-height: 36px; padding: 0 8px; max-width: 200px;
+}
+.tour-select option { color: #111; }
+.tour-compare { inset: auto 16px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; pointer-events: none; }
+.tour-compare .tour-stats { grid-template-columns: 1fr 1fr; column-gap: 16px; font-size: 12px; }
+.tour-compare > * { pointer-events: auto; }
+.tour-compare .tour-panel { max-width: none; }
+.tour-compare__note { grid-column: 1 / -1; margin: 0; display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 12px; color: var(--muted, #a2a4c0); }
+.tour-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.tour-dot--a { background: #4ade80; }
+.tour-dot--b { background: #60a5fa; }
+
+.tour-help {
+  max-width: 520px; width: calc(100% - 32px); border: 1px solid var(--ui-line, rgba(255,255,255,.14)); border-radius: var(--radius, 14px);
+  background: var(--surface, #1c1f3a); color: var(--text, #fff); padding: 20px;
+}
+.tour-help::backdrop { background: rgba(0, 0, 0, 0.6); }
+.tour-help h2 { margin: 0 0 12px; }
+.tour-help dl { display: grid; gap: 8px; margin: 0 0 16px; }
+.tour-help dl div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; font-size: 14px; }
+.tour-help dt { font-weight: 700; }
+.tour-help dd { margin: 0; color: var(--muted, #a2a4c0); }
+
+.tour-fallback { position: relative; z-index: 2; height: 100%; overflow: auto; padding: var(--top) 16px 32px; background: var(--bg, #14162b); }
+.tour.is-fallback .tour__modes, .tour.is-fallback .tour__hint, .tour.is-fallback .tour__tools [data-quality],
+.tour.is-fallback .tour__tools [data-fullscreen], .tour.is-fallback .tour__tools [data-help], .tour.is-fallback .tour__top { display: none; }
+.tour-fallback h1 { margin: 0 0 8px; }
+.tour-fallback__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tour-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.tour-gallery figure { margin: 0; }
+.tour-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius, 14px); background: var(--surface, #1c1f3a); }
+.tour-gallery figcaption { font-size: 12px; color: var(--muted, #a2a4c0); margin-top: 4px; }
+
+.tour .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-fullscreen][hidden], .tour [hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .tour__top { right: 16px; max-width: none; }
+  .tour-warning, .tour-note { font-size: 11.5px; padding: 6px 10px; }
+  .tour-warning span { display: none; }
+  .tour__tools { top: auto; bottom: 70px; right: 16px; left: 16px; max-width: none; justify-content: center; gap: 6px; }
+  .tour__tools .tour-btn { min-height: 32px; padding: 0 10px; font-size: 12px; white-space: nowrap; flex: none; }
+  .tour-menu ul { top: auto; bottom: calc(100% + 6px); }
+  .tour__modes { left: 16px; right: 16px; transform: none; justify-content: center; bottom: 16px; gap: 2px; }
+  .tour__modes .tour-chip, .tour__modes .tour-btn { padding: 0 9px; font-size: 12px; white-space: nowrap; }
+  .tour__hint { display: none; }
+  .tour__side { bottom: 160px; max-height: 30%; }
+  .tour-panel { max-width: 190px; }
+  .tour-minimap { bottom: 160px; }
+  .tour-minimap canvas { width: 140px; height: 108px; }
+  .tour-fp { bottom: 160px; }
+  .tour[data-mode="fp"] .tour__side, .tour[data-mode="fp"] .tour-minimap { display: none; }
+  .tour-seat { left: 16px; right: 16px; width: auto; top: auto; bottom: 150px; max-height: 42%; }
+  .tour-seat.tour-panel { max-width: none; }
+  .tour-seat .tour-stats { grid-template-columns: 1fr 1fr; column-gap: 12px; font-size: 12px; }
+  .tour-compare { grid-template-columns: 1fr 1fr; bottom: 150px; gap: 6px; }
+  .tour-compare .tour-panel { padding: 8px; font-size: 12px; }
+  .tour-compare .tour-panel h2 { font-size: 11px; }
+  .tour-compare .tour-stats { grid-template-columns: 1fr; font-size: 11.5px; }
+  .tour-compare .tour-stats div:nth-child(-n+2) { display: none; }
+  .tour-help dl div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour__fade, .tour-loading, .tour-loading__bar span { transition: none; }
+}

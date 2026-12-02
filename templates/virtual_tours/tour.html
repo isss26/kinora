@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% blocktrans with name=cinema.name %}3D-тур: {{ name }}{% endblocktrans %}{% endblock %}
+{% block body_class %}page--fullbleed page--tour{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'js/tour/tour.css' %}">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+{% endblock %}
+
+{% block content %}
+<section class="tour" data-tour data-mode="exterior"
+         data-scene-url="{% url 'tours:scene_json' cinema.slug %}"
+         aria-label="{% blocktrans with name=cinema.name %}3D-тур по кинотеатру {{ name }}{% endblocktrans %}">
+
+  <div class="tour__stage" data-stage></div>
+  <div class="tour__fade" data-fade aria-hidden="true"></div>
+
+  <div class="tour-loading" data-loading role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+       aria-label="{% trans 'Загрузка 3D-сцены' %}">
+    <div class="tour-loading__bar"><span data-progress></span></div>
+    <p data-loading-text>{% trans 'Загрузка 3D-сцены…' %}</p>
+  </div>
+
+  <header class="tour__top">
+    <a class="tour-back-link" href="{% url 'cinemas:detail' cinema.slug %}">← {{ cinema.name }}</a>
+    <div class="tour-accuracy">
+      <span class="tour-badge tour-badge--{{ accuracy }}" title="{% trans 'Точность 3D-модели' %}">{{ accuracy|capfirst }}</span>
+      {% if accuracy != 'verified' %}
+        <p class="tour-warning" role="note">{% trans 'Данная 3D-модель является приблизительной реконструкцией. Реальное расположение объектов и вид с места могут отличаться' %}. <span>{{ warning }}</span></p>
+      {% else %}
+        <p class="tour-warning tour-warning--ok" role="note">{{ warning }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="tour__tools">
+    <button type="button" class="tour-btn" data-quality aria-label="{% trans 'Качество графики' %}"></button>
+    <button type="button" class="tour-btn" data-help aria-haspopup="dialog">{% trans 'Управление' %}</button>
+    <button type="button" class="tour-btn" data-fullscreen aria-pressed="false">{% trans 'Во весь экран' %}</button>
+    {% if halls %}
+      <details class="tour-menu">
+        <summary class="tour-btn">{% trans '2D-схема' %}</summary>
+        <ul>
+          {% for hall in halls %}
+            <li><a href="{% url 'cinemas:hall' cinema.slug hall.id %}">{{ hall.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% else %}
+      <a class="tour-btn" href="{% url 'cinemas:detail' cinema.slug %}">{% trans '2D-схема' %}</a>
+    {% endif %}
+  </div>
+
+  <nav class="tour__modes" aria-label="{% trans 'Режим просмотра' %}">
+    <button type="button" class="tour-btn" data-back hidden>← {% trans 'Назад' %}</button>
+    <button type="button" class="tour-chip" data-mode="exterior" aria-pressed="true">{% trans 'Снаружи' %}</button>
+    <button type="button" class="tour-chip" data-mode="interior" aria-pressed="false">{% trans 'Внутри' %}</button>
+    <button type="button" class="tour-chip" data-mode="fp" aria-pressed="false">{% trans 'От первого лица' %}</button>
+  </nav>
+  <p class="tour__hint" data-hint aria-live="polite"></p>
+
+  <aside class="tour__side">
+    <div class="tour-floors" data-floors hidden role="group" aria-label="{% trans 'Этажи' %}"></div>
+    <div class="tour-panel" data-points hidden>
+      <h2>{% trans 'Точки обзора' %}</h2>
+      <ul></ul>
+      {% if halls %}
+        <h2>{% trans 'Залы' %}</h2>
+        <ul>
+          {% for hall in halls %}
+            <li><a class="tour-point" data-hall-link data-hall-id="{{ hall.id }}" href="{% url 'tours:hall' cinema.slug hall.id %}">{{ hall.name }} →</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="tour-minimap" data-minimap hidden>
+    <canvas width="220" height="170" aria-label="{% trans 'Мини-карта: нажмите, чтобы переместиться' %}" role="img"></canvas>
+  </div>
+
+  <div class="tour-fp" data-fp hidden>
+    <div class="tour-joy" data-joy aria-hidden="true"><span></span></div>
+    <div class="tour-pad" role="group" aria-label="{% trans 'Движение' %}">
+      <button type="button" class="tour-btn" data-move="0,0,-1" aria-label="{% trans 'Повернуть влево' %}">⟲</button>
+      <button type="button" class="tour-btn" data-move="0,1" aria-label="{% trans 'Вперёд' %}">↑</button>
+      <button type="button" class="tour-btn" data-move="0,0,1" aria-label="{% trans 'Повернуть вправо' %}">⟳</button>
+      <button type="button" class="tour-btn" data-move="-1,0" aria-label="{% trans 'Шаг влево' %}">←</button>
+      <button type="button" class="tour-btn" data-move="0,-1" aria-label="{% trans 'Назад' %}">↓</button>
+      <button type="button" class="tour-btn" data-move="1,0" aria-label="{% trans 'Шаг вправо' %}">→</button>
+    </div>
+  </div>
+
+  <div class="tour-fallback" data-fallback hidden>
+    <h1>{{ cinema.name }}</h1>
+    <p>{% trans 'Ваш браузер не поддерживает WebGL, поэтому 3D-тур недоступен. Ниже — фотографии и 2D-схемы залов.' %}</p>
+    {% if halls %}
+      <ul class="tour-fallback__links">
+        {% for hall in halls %}
+          <li><a class="tour-btn" href="{% url 'cinemas:hall' cinema.slug hall.id %}">{% trans '2D-схема' %}: {{ hall.name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if photos %}
+      <div class="tour-gallery">
+        {% for photo in photos %}
+          <figure>
+            <img src="{{ photo.image_url }}" alt="{{ photo.caption|default:cinema.name }}" loading="lazy" referrerpolicy="no-referrer">
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="tour-muted">{% trans 'Фотографии пока не опубликованы.' %}</p>
+    {% endif %}
+  </div>
+</section>
+
+<dialog class="tour-help" id="tour-help" aria-labelledby="tour-help-title">
+  <h2 id="tour-help-title">{% trans 'Управление' %}</h2>
+  <dl>
+    <div><dt>{% trans 'Мышь / палец' %}</dt><dd>{% trans 'Вращение — перетаскивание, масштаб — колесо или щипок' %}</dd></div>
+    <div><dt>{% trans 'Вход' %}</dt><dd>{% trans 'Нажмите на светящийся вход или вывеску' %}</dd></div>
+    <div><dt>{% trans 'Точки обзора' %}</dt><dd>{% trans 'Жёлтые маркеры, список слева или клик по мини-карте' %}</dd></div>
+    <div><dt>{% trans 'Двери залов' %}</dt><dd>{% trans 'Нажмите на дверь, чтобы открыть 3D-зал' %}</dd></div>
+    <div><dt>W A S D / ← ↑ → ↓</dt><dd>{% trans 'Движение от первого лица (Shift — быстрее)' %}</dd></div>
+    <div><dt>Q / E</dt><dd>{% trans 'Поворот' %}</dd></div>
+    <div><dt>{% trans 'Клик по сцене' %}</dt><dd>{% trans 'Захват мыши для обзора (Esc — отпустить)' %}</dd></div>
+    <div><dt>Enter / F</dt><dd>{% trans 'Открыть зал, глядя на его дверь' %}</dd></div>
+    <div><dt>{% trans 'Лестница' %}</dt><dd>{% trans 'Зайдите на лестницу, чтобы перейти на другой этаж' %}</dd></div>
+    <div><dt>?</dt><dd>{% trans 'Это окно' %}</dd></div>
+  </dl>
+  <form method="dialog"><button class="tour-btn" type="submit">{% trans 'Закрыть' %}</button></form>
+</dialog>
+
+<div id="tour-i18n" hidden
+     data-entrance="{% trans 'Вход' %}"
+     data-lobby="{% trans 'Холл' %}"
+     data-tickets="{% trans 'Кассы' %}"
+     data-waiting="{% trans 'Зона ожидания' %}"
+     data-corridor="{% trans 'Коридор' %}"
+     data-stairs="{% trans 'Лестница' %}"
+     data-hall-entry="{% trans 'Вход в зал' %}"
+     data-hall-placeholder="{% trans 'Зал (условно)' %}"
+     data-hall-unknown="{% trans 'Данных об этом зале нет — дверь условная.' %}"
+     data-floor="{% trans 'Этаж' %}"
+     data-quality-high="{% trans 'Качество: высокое' %}"
+     data-quality-low="{% trans 'Качество: низкое' %}"
+     data-load-error="{% trans 'Не удалось загрузить 3D-сцену. Обновите страницу.' %}"
+     data-hint-exterior="{% trans 'Вращайте здание и нажмите на вход, чтобы зайти внутрь' %}"
+     data-hint-interior="{% trans 'Выберите точку обзора или дверь зала' %}"
+     data-hint-fp="{% trans 'WASD — движение, клик по сцене — обзор мышью' %}"
+     data-hint-fp-touch="{% trans 'Джойстик — движение, перетаскивание — обзор' %}"
+     data-hint-locked="{% trans 'Esc — отпустить мышь' %}"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="{% static 'js/tour/tour.js' %}"></script>
+{% endblock %}
