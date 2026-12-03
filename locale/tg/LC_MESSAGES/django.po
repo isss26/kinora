@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 14:24+0500\n"
+"POT-Creation-Date: 2026-12-03 14:33+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -856,24 +856,10 @@ msgstr "аз 10"
 msgid "Место"
 msgstr "Ҷой"
 
-#: templates/base.html:57 templates/virtual_tours/hall.html:130
-msgid "Цена"
-msgstr "Нарх"
-
-#: templates/base.html:58 templates/includes/price.html:1
+#: templates/base.html:57 templates/includes/price.html:1
 #: templates/virtual_tours/hall.html:125
 msgid "Цена уточняется"
 msgstr "Нарх аниқ карда мешавад"
-
-#: templates/base.html:59
-msgid "Не удалось выполнить действие. Попробуйте ещё раз."
-msgstr "Амал иҷро нашуд. Боз кӯшиш кунед."
-
-#: templates/base.html:60 templates/includes/messages.html:9
-#: templates/movies/movie_detail.html:210 templates/virtual_tours/hall.html:115
-#: templates/virtual_tours/tour.html:135
-msgid "Закрыть"
-msgstr "Пӯшидан"
 
 #: templates/cinemas/cinema_detail.html:9 templates/cinemas/hall.html:8
 #: templates/movies/movie_detail.html:15 templates/movies/trailer.html:8
@@ -1331,6 +1317,11 @@ msgid ""
 msgstr ""
 "KINORA агрегатор аст. Чиптаҳо дар сайтҳои расмии кинотеатрҳо фурӯхта "
 "мешаванд; нархҳо ва дастрасии ҷойҳоро дар он ҷо аниқ кунед."
+
+#: templates/includes/messages.html:9 templates/movies/movie_detail.html:210
+#: templates/virtual_tours/hall.html:115 templates/virtual_tours/tour.html:135
+msgid "Закрыть"
+msgstr "Пӯшидан"
 
 #: templates/includes/navbar.html:5
 msgid "на главную"
@@ -1792,6 +1783,10 @@ msgstr "м"
 #: templates/virtual_tours/hall.html:129
 msgid "Категория"
 msgstr "Категория"
+
+#: templates/virtual_tours/hall.html:130
+msgid "Цена"
+msgstr "Нарх"
 
 #: templates/virtual_tours/hall.html:131
 msgid "До экрана"

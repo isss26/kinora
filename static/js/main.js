@@ -316,28 +316,10 @@
         frame.appendChild(iframe);
         dialog.showModal();
 
-        fetch(btn.href, { credentials: 'same-origin' }).catch(function () {});
       });
       dialog.addEventListener('close', function () { frame.innerHTML = ''; });
       dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
       $all('[data-close]', dialog).forEach(function (c) { c.addEventListener('click', function () { dialog.close(); }); });
-    });
-  }
-
-  function initToggles() {
-    $all('form[data-toggle]').forEach(function (form) {
-      var btn = form.querySelector('button');
-      var label = form.querySelector('[data-toggle-label]');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        btn.classList.add('is-busy');
-        postForm(form).then(function (data) {
-          btn.classList.toggle('is-active', data.active);
-          btn.setAttribute('aria-pressed', String(data.active));
-          if (label) label.textContent = data.active ? btn.getAttribute('data-on') : btn.getAttribute('data-off');
-        }).catch(function () { form.submit(); })
-          .then(function () { btn.classList.remove('is-busy'); });
-      });
     });
   }
 
@@ -491,7 +473,6 @@
     initImages();
     initTilt();
     initModals();
-    initToggles();
     initRatingInputs();
     initPasswords();
     initSeatMap();

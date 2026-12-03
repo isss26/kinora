@@ -34,7 +34,7 @@ def is_allowed_url(url, domains):
     return False
 
 
-def allowed_domains_for(cinema, showtime=None):
+def allowed_domains_for(cinema):
     from integrations.models import DataSource
     domains = [host_of(cinema.website), host_of(cinema.tickets_url)]
     for source in DataSource.objects.filter(is_active=True).exclude(allowed_domains=''):

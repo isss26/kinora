@@ -115,7 +115,7 @@ class GoMixin(LoginRequiredMixin):
         if not url:
             messages.info(request, _('Онлайн-покупка недоступна. Свяжитесь с кинотеатром по контактам ниже.'))
             return redirect('cinemas:detail', slug=cinema.slug)
-        if not is_allowed_url(url, allowed_domains_for(cinema, showtime)):
+        if not is_allowed_url(url, allowed_domains_for(cinema)):
             messages.error(request, _('Ссылка на покупку не прошла проверку. Используйте контакты кинотеатра.'))
             return redirect('cinemas:detail', slug=cinema.slug)
         return redirect(url)

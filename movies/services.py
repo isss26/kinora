@@ -9,9 +9,9 @@ def popularity_counts():
     return {row['movie']: row['n'] for row in MovieReview.objects.values('movie').annotate(n=Count('id'))}
 
 
-def popular_movies(queryset=None, counts=None):
+def popular_movies(queryset=None):
     queryset = queryset if queryset is not None else Movie.objects.exclude(status='archive')
-    counts = counts if counts is not None else popularity_counts()
+    counts = popularity_counts()
     movies = list(queryset)
     for movie in movies:
         movie.popularity = counts.get(movie.pk, 0)
