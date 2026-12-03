@@ -10,7 +10,6 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.generic import FormView, TemplateView, View
 from core.services import safe_next
-from recommendations.services import recommend_for
 from .forms import RegisterForm, EmailCodeForm, UserEditForm, ProfileEditForm, StyledPasswordChangeForm, StyledSetPasswordForm, StyledPasswordResetForm
 from .models import User, UserProfile, EmailCode
 from .services import send_email_code
@@ -160,17 +159,9 @@ class ProfileView(LoginRequiredMixin, TemplateView):
         user = self.request.user
         UserProfile.objects.get_or_create(user=user)
         context.update({
-            'favorite_movies': user.favorite_movies.filter(movie__is_deleted=False).select_related('movie').prefetch_related('movie__genres')[:12],
-            'favorite_cinemas': user.favorite_cinemas.select_related('cinema'),
-            'watchlist': user.watchlist.filter(movie__is_deleted=False).select_related('movie').prefetch_related('movie__genres')[:12],
-            'history': user.view_history.filter(movie__is_deleted=False).select_related('movie')[:12],
-            'booking_redirects': user.booking_redirects.select_related('cinema', 'showtime__movie')[:20],
-            'trailer_views': user.trailer_views.filter(movie__is_deleted=False).select_related('movie')[:12],
             'movie_reviews': user.movie_reviews.select_related('movie'),
             'cinema_reviews': user.cinema_reviews.select_related('cinema', 'hall'),
             'ratings': user.movie_reviews.aggregate(avg=Avg('rating')),
-            'recommended': recommend_for(user, limit=6),
-            'notifications': user.notifications.all()[:5],
         })
         return context
 

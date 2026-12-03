@@ -1,5 +1,4 @@
 from django.urls import path
-from notifications.views import NotificationSettingsView
 from . import views
 
 urlpatterns = [
@@ -15,7 +14,6 @@ urlpatterns = [
     path('password/code/', views.PasswordCodeVerifyView.as_view(), name='password_code_verify'),
     path('password/code/resend/', views.PasswordCodeResendView.as_view(), name='password_code_resend'),
     path('password/new/', views.PasswordNewView.as_view(), name='password_new'),
-    path('notifications/', NotificationSettingsView.as_view(), name='notification_settings'),
     path('password-reset/', views.ForgotPasswordView.as_view(), name='password_reset'),
     path('password-reset/code/', views.ResetCodeView.as_view(), name='password_reset_code'),
     path('password-reset/resend/', views.ResetResendView.as_view(), name='password_reset_resend'),

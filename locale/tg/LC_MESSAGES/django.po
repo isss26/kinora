@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:57+0500\n"
+"POT-Creation-Date: 2026-12-03 14:24+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -113,64 +113,64 @@ msgstr ""
 msgid "Код подтверждения KINORA"
 msgstr "Рамзи тасдиқи KINORA"
 
-#: accounts/views.py:37
+#: accounts/views.py:36
 msgid ""
 "Не удалось отправить письмо с кодом. Проверьте email и попробуйте ещё раз."
 msgstr ""
 "Мактуб бо рамз фиристода нашуд. Email-ро санҷед ва бори дигар кӯшиш кунед."
 
-#: accounts/views.py:50 accounts/views.py:230
+#: accounts/views.py:49 accounts/views.py:221
 #, python-format
 msgid "Мы отправили 6-значный код на %(email)s"
 msgstr "Мо рамзи 6-рақама ба %(email)s фиристодем"
 
-#: accounts/views.py:57
+#: accounts/views.py:56
 msgid "Код истёк. Отправьте новый код."
 msgstr "Мӯҳлати рамз гузашт. Рамзи навро фиристед."
 
-#: accounts/views.py:59
+#: accounts/views.py:58
 msgid "Слишком много неверных попыток. Отправьте новый код."
 msgstr "Кӯшишҳои нодуруст аз ҳад зиёд. Рамзи навро фиристед."
 
-#: accounts/views.py:63 accounts/views.py:338
+#: accounts/views.py:62 accounts/views.py:329
 msgid "Неверный код"
 msgstr "Рамз нодуруст аст"
 
-#: accounts/views.py:97
+#: accounts/views.py:96
 msgid "Email подтверждён. Добро пожаловать в KINORA!"
 msgstr "Email тасдиқ шуд. Ба KINORA хуш омадед!"
 
-#: accounts/views.py:106 accounts/views.py:258 accounts/views.py:352
+#: accounts/views.py:105 accounts/views.py:249 accounts/views.py:343
 msgid "Новый код можно запросить через 30 секунд."
 msgstr "Рамзи навро баъд аз 30 сония дархост кардан мумкин аст."
 
-#: accounts/views.py:112 accounts/views.py:228 accounts/views.py:264
-#: accounts/views.py:309 accounts/views.py:358
+#: accounts/views.py:111 accounts/views.py:219 accounts/views.py:255
+#: accounts/views.py:300 accounts/views.py:349
 msgid "Не удалось отправить письмо. Попробуйте позже."
 msgstr "Мактуб фиристода нашуд. Баъдтар кӯшиш кунед."
 
-#: accounts/views.py:114 accounts/views.py:266 accounts/views.py:360
+#: accounts/views.py:113 accounts/views.py:257 accounts/views.py:351
 #, python-format
 msgid "Новый код отправлен на %(email)s"
 msgstr "Рамзи нав ба %(email)s фиристода шуд"
 
-#: accounts/views.py:137
+#: accounts/views.py:136
 msgid "Не удалось отправить письмо с кодом. Попробуйте позже."
 msgstr "Мактуб бо рамз фиристода нашуд. Баъдтар кӯшиш кунед."
 
-#: accounts/views.py:141
+#: accounts/views.py:140
 msgid "Неверный email или пароль"
 msgstr "Почтаи электронӣ ё парол нодуруст аст"
 
-#: accounts/views.py:198
+#: accounts/views.py:189
 msgid "Профиль обновлён"
 msgstr "Профил нав карда шуд"
 
-#: accounts/views.py:217 accounts/views.py:293 accounts/views.py:388
+#: accounts/views.py:208 accounts/views.py:284 accounts/views.py:379
 msgid "Пароль изменён"
 msgstr "Парол иваз карда шуд"
 
-#: accounts/views.py:313
+#: accounts/views.py:304
 msgid "Если такой email зарегистрирован, мы отправили на него 6-значный код"
 msgstr ""
 "Агар ин email ба қайд гирифта шуда бошад, мо ба он рамзи 6-рақама фиристодем"
@@ -196,7 +196,7 @@ msgstr "суроға"
 msgid "телефон"
 msgstr "телефон"
 
-#: cinemas/models.py:16 templates/movies/movie_detail.html:197
+#: cinemas/models.py:16 templates/movies/movie_detail.html:193
 msgid "сайт"
 msgstr "сайт"
 
@@ -311,12 +311,12 @@ msgstr "Барои маъюбон"
 msgid "ряд"
 msgstr "қатор"
 
-#: cinemas/models.py:116 cinemas/models.py:125 favorites/models.py:77
-#: templates/accounts/profile.html:78 templates/virtual_tours/hall.html:120
+#: cinemas/models.py:116 cinemas/models.py:125
+#: templates/virtual_tours/hall.html:120
 msgid "место"
 msgstr "ҷой"
 
-#: cinemas/models.py:117 notifications/models.py:13
+#: cinemas/models.py:117
 msgid "категория"
 msgstr "категория"
 
@@ -333,12 +333,12 @@ msgstr "Қатор"
 msgid "Слишком много попыток входа. Попробуйте через 5 минут."
 msgstr "Кӯшишҳои воридшавӣ аз ҳад зиёданд. Пас аз 5 дақиқа боз кӯшиш кунед."
 
-#: core/views.py:120
+#: core/views.py:116
 msgid "Онлайн-покупка недоступна. Свяжитесь с кинотеатром по контактам ниже."
 msgstr ""
 "Хариди онлайн дастрас нест. Бо кинотеатр тавассути тамосҳои зер тамос гиред."
 
-#: core/views.py:123
+#: core/views.py:119
 msgid "Ссылка на покупку не прошла проверку. Используйте контакты кинотеатра."
 msgstr ""
 "Пайванди харид аз санҷиш нагузашт. Аз тамосҳои кинотеатр истифода баред."
@@ -372,7 +372,7 @@ msgid "В прокате"
 msgstr "Дар намоиш"
 
 #: movies/models.py:69 templates/includes/navbar.html:15
-#: templates/includes/navbar.html:92
+#: templates/includes/navbar.html:83
 msgid "Скоро"
 msgstr "Ба зудӣ"
 
@@ -452,126 +452,28 @@ msgstr "манбаи рейтинг"
 msgid "удалён"
 msgstr "нест карда шуд"
 
-#: movies/views.py:17 templates/core/search.html:63
-#: templates/favorites/list.html:10 templates/includes/footer.html:13
-#: templates/includes/navbar.html:12 templates/includes/navbar.html:89
-#: templates/movies/movie_detail.html:16
+#: movies/views.py:16 templates/core/search.html:63
+#: templates/includes/footer.html:13 templates/includes/navbar.html:12
+#: templates/includes/navbar.html:80 templates/movies/movie_detail.html:16
 msgid "Фильмы"
 msgstr "Филмҳо"
 
-#: movies/views.py:46 templates/core/home.html:148
+#: movies/views.py:45 templates/core/home.html:148
 #: templates/includes/footer.html:14 templates/includes/navbar.html:13
-#: templates/includes/navbar.html:90
+#: templates/includes/navbar.html:81
 msgid "Мультфильмы"
 msgstr "Мултфилмҳо"
 
-#: movies/views.py:53 templates/core/home.html:16 templates/core/home.html:200
+#: movies/views.py:52 templates/core/home.html:16 templates/core/home.html:200
 #: templates/includes/footer.html:15
 msgid "Скоро в кино"
 msgstr "Ба зудӣ дар кино"
-
-#: notifications/models.py:8
-msgid "Новый фильм"
-msgstr "Филми нав"
-
-#: notifications/models.py:8 templates/movies/movie_detail.html:191
-msgid "Премьера"
-msgstr "Нахустнамоиш"
-
-#: notifications/models.py:8
-msgid "Новый сеанс"
-msgstr "Сеанси нав"
-
-#: notifications/models.py:9
-msgid "Фильм из «Хочу посмотреть» в прокате"
-msgstr "Филм аз «Мехоҳам бинам» ба намоиш баромад"
-
-#: notifications/models.py:9
-msgid "Изменение цены"
-msgstr "Тағйири нарх"
-
-#: notifications/models.py:10
-msgid "Новинка любимого жанра"
-msgstr "Навгонӣ дар жанри дӯстдошта"
-
-#: notifications/models.py:14
-msgid "заголовок"
-msgstr "сарлавҳа"
-
-#: notifications/models.py:15
-msgid "текст"
-msgstr "матн"
-
-#: notifications/models.py:17
-msgid "прочитано"
-msgstr "хонда шуд"
-
-#: notifications/models.py:30
-msgid "Новые фильмы"
-msgstr "Филмҳои нав"
-
-#: notifications/models.py:31
-msgid "Премьеры"
-msgstr "Нахустнамоишҳо"
-
-#: notifications/models.py:32
-msgid "Новые сеансы"
-msgstr "Сеансҳои нав"
-
-#: notifications/models.py:33
-msgid "Фильмы из «Хочу посмотреть»"
-msgstr "Филмҳо аз «Мехоҳам бинам»"
-
-#: notifications/models.py:34
-msgid "Изменение цен"
-msgstr "Тағйири нархҳо"
-
-#: notifications/models.py:35
-msgid "Новинки любимых жанров"
-msgstr "Навгониҳои жанрҳои дӯстдошта"
-
-#: notifications/models.py:36
-msgid "Дублировать на email"
-msgstr "Ба почтаи электронӣ низ фиристодан"
-
-#: notifications/models.py:39 templates/notifications/settings.html:3
-#: templates/notifications/settings.html:9
-msgid "Настройки уведомлений"
-msgstr "Танзимоти огоҳиҳо"
-
-#: notifications/signals.py:25
-#, python-format
-msgid "Новый фильм: %(title)s"
-msgstr "Филми нав: %(title)s"
-
-#: notifications/signals.py:34
-#, python-format
-msgid "Новинка в любимом жанре: %(title)s"
-msgstr "Навгонӣ дар жанри дӯстдошта: %(title)s"
-
-#: notifications/signals.py:41
-#, python-format
-msgid "Новый сеанс: %(title)s"
-msgstr "Сеанси нав: %(title)s"
-
-#: notifications/signals.py:58
-#, python-format
-msgid "Цена изменилась: %(title)s"
-msgstr "Нарх тағйир ёфт: %(title)s"
-
-#: notifications/views.py:40
-msgid "Все уведомления прочитаны"
-msgstr "Ҳамаи огоҳиҳо хонда шуданд"
-
-#: notifications/views.py:53
-msgid "Настройки уведомлений сохранены"
-msgstr "Танзимоти огоҳиҳо нигоҳ дошта шуд"
 
 #: reviews/forms.py:11
 msgid "Оценка должна быть от 1 до 10"
 msgstr "Баҳо бояд аз 1 то 10 бошад"
 
-#: reviews/forms.py:21 templates/movies/movie_detail.html:142
+#: reviews/forms.py:21 templates/movies/movie_detail.html:138
 msgid "Ваши впечатления о фильме..."
 msgstr "Таассуроти шумо дар бораи филм..."
 
@@ -677,7 +579,7 @@ msgstr "Иваз кардани парол"
 
 #: templates/accounts/change_password.html:8 templates/accounts/profile.html:3
 #: templates/accounts/profile_edit.html:8 templates/includes/footer.html:22
-#: templates/includes/navbar.html:64
+#: templates/includes/navbar.html:57
 msgid "Кабинет"
 msgstr "Кабинет"
 
@@ -717,8 +619,8 @@ msgid "Запомнить меня"
 msgstr "Маро дар ёд нигоҳ дор"
 
 #: templates/accounts/login.html:26 templates/accounts/register.html:16
-#: templates/cinemas/cinema_detail.html:62 templates/includes/navbar.html:77
-#: templates/includes/navbar.html:98
+#: templates/cinemas/cinema_detail.html:58 templates/includes/navbar.html:68
+#: templates/includes/navbar.html:88
 msgid "Войти"
 msgstr "Ворид шудан"
 
@@ -782,183 +684,76 @@ msgstr "Фиристодани рамз"
 msgid "Вернуться ко входу"
 msgstr "Бозгашт ба воридшавӣ"
 
-#: templates/accounts/profile.html:16
+#: templates/accounts/profile.html:14
 #, python-format
 msgid "%(n)s оценка"
 msgid_plural "%(n)s оценок"
 msgstr[0] "%(n)s баҳо"
 msgstr[1] "%(n)s баҳо"
 
-#: templates/accounts/profile.html:20
+#: templates/accounts/profile.html:18
 msgid "Редактировать"
 msgstr "Таҳрир кардан"
 
-#: templates/accounts/profile.html:21 templates/accounts/profile_edit.html:27
+#: templates/accounts/profile.html:19 templates/accounts/profile_edit.html:27
 msgid "Сменить пароль"
 msgstr "Паролро иваз кардан"
 
-#: templates/accounts/profile.html:27
+#: templates/accounts/profile.html:25
 msgid "Разделы кабинета"
 msgstr "Бахшҳои кабинет"
 
-#: templates/accounts/profile.html:28 templates/favorites/list.html:3
-#: templates/favorites/list.html:7 templates/includes/navbar.html:48
-#: templates/includes/navbar.html:65 templates/includes/navbar.html:94
-msgid "Избранное"
-msgstr "Интихобшудаҳо"
-
-#: templates/accounts/profile.html:29 templates/accounts/profile.html:49
-msgid "Любимые кинотеатры"
-msgstr "Кинотеатрҳои дӯстдошта"
-
-#: templates/accounts/profile.html:30 templates/accounts/profile.html:56
-#: templates/favorites/list.html:20 templates/movies/movie_detail.html:35
-msgid "Хочу посмотреть"
-msgstr "Мехоҳам бинам"
-
-#: templates/accounts/profile.html:31 templates/accounts/profile.html:63
-msgid "История просмотров"
-msgstr "Таърихи тамошо"
-
-#: templates/accounts/profile.html:32
-msgid "Переходы к покупке"
-msgstr "Гузаришҳо ба харид"
-
-#: templates/accounts/profile.html:33
-msgid "Трейлеры"
-msgstr "Трейлерҳо"
-
-#: templates/accounts/profile.html:34
+#: templates/accounts/profile.html:26
 msgid "Мои отзывы"
 msgstr "Тақризҳои ман"
 
-#: templates/accounts/profile.html:35 templates/accounts/profile.html:123
-#: templates/includes/navbar.html:66 templates/recommendations/list.html:3
-msgid "Рекомендации"
-msgstr "Тавсияҳо"
-
-#: templates/accounts/profile.html:36 templates/accounts/profile.html:131
-#: templates/includes/navbar.html:51 templates/notifications/list.html:3
-#: templates/notifications/list.html:8 templates/notifications/settings.html:8
-msgid "Уведомления"
-msgstr "Огоҳиҳо"
-
-#: templates/accounts/profile.html:37 templates/accounts/profile.html:145
+#: templates/accounts/profile.html:27 templates/accounts/profile.html:59
 msgid "Язык и тема"
 msgstr "Забон ва мавзӯъ"
 
-#: templates/accounts/profile.html:42
-msgid "Избранные фильмы"
-msgstr "Филмҳои интихобшуда"
-
-#: templates/accounts/profile.html:42 templates/accounts/profile.html:123
-#: templates/accounts/profile.html:132 templates/movies/movie_detail.html:64
-#: templates/showtimes/showtime_list.html:24
-msgid "Все"
-msgstr "Ҳама"
-
-#: templates/accounts/profile.html:45
-msgid "Нажмите «В избранное» на странице фильма, и он появится здесь."
-msgstr ""
-"Дар саҳифаи филм «Ба интихобшудаҳо»-ро пахш кунед, ва он дар ин ҷо пайдо "
-"мешавад."
-
-#: templates/accounts/profile.html:52
-msgid "Пока нет любимых кинотеатров."
-msgstr "Ҳоло кинотеатрҳои дӯстдошта нестанд."
-
-#: templates/accounts/profile.html:59
-msgid "Добавляйте фильмы, чтобы не пропустить начало показов."
-msgstr "Филмҳоро илова кунед, то оғози намоишро аз даст надиҳед."
-
-#: templates/accounts/profile.html:66
-msgid "Здесь появятся фильмы, которые вы открывали."
-msgstr "Филмҳое, ки шумо кушодаед, дар ин ҷо пайдо мешаванд."
-
-#: templates/accounts/profile.html:70
-msgid "Переходы к покупке билетов"
-msgstr "Гузаришҳо ба хариди чипта"
-
-#: templates/accounts/profile.html:71
-msgid "KINORA не продаёт билеты — это ваши переходы на сайты кинотеатров."
-msgstr ""
-"KINORA чипта намефурӯшад — инҳо гузаришҳои шумо ба сайтҳои кинотеатрҳо "
-"мебошанд."
-
-#: templates/accounts/profile.html:81 templates/core/home.html:73
-#: templates/core/home.html:168 templates/core/home.html:184
-msgid "Открыть"
-msgstr "Кушодан"
-
-#: templates/accounts/profile.html:85
-msgid "Переходов пока не было."
-msgstr "Ҳоло гузаришҳо набуданд."
-
-#: templates/accounts/profile.html:89
-msgid "Недавние трейлеры"
-msgstr "Трейлерҳои охирин"
-
-#: templates/accounts/profile.html:92
-msgid "Вы ещё не смотрели трейлеры."
-msgstr "Шумо ҳоло трейлер тамошо накардаед."
-
-#: templates/accounts/profile.html:97
+#: templates/accounts/profile.html:33
 msgid "Мои отзывы и оценки"
 msgstr "Тақризҳо ва баҳоҳои ман"
 
-#: templates/accounts/profile.html:98
+#: templates/accounts/profile.html:34
 #, python-format
 msgid "Средняя оценка %(v)s"
 msgstr "Баҳои миёна %(v)s"
 
-#: templates/accounts/profile.html:106 templates/accounts/profile.html:114
-#: templates/accounts/profile.html:151
-#: templates/cinemas/cinema_detail.html:138
-#: templates/movies/movie_detail.html:160
+#: templates/accounts/profile.html:42 templates/accounts/profile.html:50
+#: templates/accounts/profile.html:65 templates/cinemas/cinema_detail.html:134
+#: templates/movies/movie_detail.html:156
 msgid "Изменить"
 msgstr "Тағйир додан"
 
-#: templates/accounts/profile.html:107 templates/accounts/profile.html:115
-#: templates/cinemas/cinema_detail.html:139
-#: templates/movies/movie_detail.html:161
+#: templates/accounts/profile.html:43 templates/accounts/profile.html:51
+#: templates/cinemas/cinema_detail.html:135
+#: templates/movies/movie_detail.html:157
 #: templates/reviews/review_confirm_delete.html:16
 msgid "Удалить"
 msgstr "Нест кардан"
 
-#: templates/accounts/profile.html:113
-#: templates/cinemas/cinema_detail.html:132
+#: templates/accounts/profile.html:49 templates/cinemas/cinema_detail.html:128
 #, python-format
 msgid "Комфорт %(v)s/10"
 msgstr "Бароҳатӣ %(v)s/10"
 
-#: templates/accounts/profile.html:119
+#: templates/accounts/profile.html:55
 msgid "Оцените фильм от 1 до 10 на его странице."
 msgstr "Филмро дар саҳифааш аз 1 то 10 баҳо диҳед."
 
-#: templates/accounts/profile.html:126
-msgid "Оцените пару фильмов — и мы подберём похожие."
-msgstr "Якчанд филмро баҳо диҳед — мо монандашро интихоб мекунем."
-
-#: templates/accounts/profile.html:140
-msgid "Новых уведомлений нет."
-msgstr "Огоҳиҳои нав нестанд."
-
-#: templates/accounts/profile.html:141
-msgid "Настроить уведомления"
-msgstr "Танзими огоҳиҳо"
-
-#: templates/accounts/profile.html:147 templates/core/search.html:38
-#: templates/includes/navbar.html:22 templates/movies/movie_detail.html:74
+#: templates/accounts/profile.html:61 templates/core/search.html:38
+#: templates/includes/navbar.html:22 templates/movies/movie_detail.html:70
 #: templates/movies/movie_list.html:31
 #: templates/showtimes/showtime_list.html:34
 msgid "Язык"
 msgstr "Забон"
 
-#: templates/accounts/profile.html:148
+#: templates/accounts/profile.html:62
 msgid "Тема"
 msgstr "Мавзӯъ"
 
-#: templates/accounts/profile.html:149
+#: templates/accounts/profile.html:63
 msgid "Любимые жанры"
 msgstr "Жанрҳои дӯстдошта"
 
@@ -967,8 +762,7 @@ msgstr "Жанрҳои дӯстдошта"
 msgid "Настройки профиля"
 msgstr "Танзимоти профил"
 
-#: templates/accounts/profile_edit.html:8 templates/includes/navbar.html:68
-#: templates/notifications/list.html:9 templates/notifications/settings.html:8
+#: templates/accounts/profile_edit.html:8 templates/includes/navbar.html:59
 msgid "Настройки"
 msgstr "Танзимот"
 
@@ -981,14 +775,13 @@ msgid "Язык, тема и любимые жанры"
 msgstr "Забон, мавзӯъ ва жанрҳои дӯстдошта"
 
 #: templates/accounts/profile_edit.html:25
-#: templates/notifications/settings.html:15
 #: templates/reviews/review_form.html:19
 msgid "Сохранить"
 msgstr "Нигоҳ доштан"
 
 #: templates/accounts/register.html:3 templates/accounts/register.html:8
-#: templates/includes/footer.html:22 templates/includes/navbar.html:78
-#: templates/includes/navbar.html:99
+#: templates/includes/footer.html:22 templates/includes/navbar.html:69
+#: templates/includes/navbar.html:89
 msgid "Регистрация"
 msgstr "Бақайдгирӣ"
 
@@ -1038,7 +831,7 @@ msgstr "Ҳеҷ чиз ёфт нашуд"
 msgid "Фильм"
 msgstr "Филм"
 
-#: templates/base.html:50 templates/movies/movie_detail.html:62
+#: templates/base.html:50 templates/movies/movie_detail.html:58
 #: templates/showtimes/showtime_list.html:22
 msgid "Кинотеатр"
 msgstr "Кинотеатр"
@@ -1077,8 +870,8 @@ msgid "Не удалось выполнить действие. Попробуй
 msgstr "Амал иҷро нашуд. Боз кӯшиш кунед."
 
 #: templates/base.html:60 templates/includes/messages.html:9
-#: templates/movies/movie_detail.html:214
-#: templates/virtual_tours/hall.html:115 templates/virtual_tours/tour.html:135
+#: templates/movies/movie_detail.html:210 templates/virtual_tours/hall.html:115
+#: templates/virtual_tours/tour.html:135
 msgid "Закрыть"
 msgstr "Пӯшидан"
 
@@ -1089,16 +882,15 @@ msgstr "Навигатсия"
 
 #: templates/cinemas/cinema_detail.html:10 templates/cinemas/hall.html:9
 #: templates/core/home.html:230 templates/core/search.html:57
-#: templates/favorites/list.html:30 templates/includes/footer.html:18
-#: templates/includes/footer.html:19 templates/includes/navbar.html:14
-#: templates/includes/navbar.html:91
+#: templates/includes/footer.html:18 templates/includes/footer.html:19
+#: templates/includes/navbar.html:14 templates/includes/navbar.html:82
 msgid "Кинотеатры"
 msgstr "Кинотеатрҳо"
 
 #: templates/cinemas/cinema_detail.html:13
-#: templates/cinemas/cinema_detail.html:155
+#: templates/cinemas/cinema_detail.html:151
 #: templates/includes/cinema_card.html:12
-#: templates/movies/movie_detail.html:107
+#: templates/movies/movie_detail.html:103
 msgid "Адрес уточняется"
 msgstr "Суроға аниқ карда мешавад"
 
@@ -1123,7 +915,7 @@ msgstr[0] "%(n)s ошёна"
 msgstr[1] "%(n)s ошёна"
 
 #: templates/cinemas/cinema_detail.html:22
-#: templates/cinemas/cinema_detail.html:172
+#: templates/cinemas/cinema_detail.html:168
 msgid "3D-тур"
 msgstr "3D-сайр"
 
@@ -1133,131 +925,119 @@ msgstr "3D-сайр"
 msgid "Купить билет"
 msgstr "Харидани чипта"
 
-#: templates/cinemas/cinema_detail.html:27
-#: templates/movies/movie_detail.html:33
-msgid "В избранном"
-msgstr "Дар интихобшудаҳо"
-
-#: templates/cinemas/cinema_detail.html:27
-#: templates/movies/movie_detail.html:33
-msgid "В избранное"
-msgstr "Ба интихобшудаҳо"
-
-#: templates/cinemas/cinema_detail.html:37
+#: templates/cinemas/cinema_detail.html:33
 msgid "Фотографии"
 msgstr "Суратҳо"
 
-#: templates/cinemas/cinema_detail.html:51
+#: templates/cinemas/cinema_detail.html:47
 msgid "О кинотеатре"
 msgstr "Дар бораи кинотеатр"
 
-#: templates/cinemas/cinema_detail.html:57
+#: templates/cinemas/cinema_detail.html:53
 msgid "Ближайшие сеансы"
 msgstr "Сеансҳои наздик"
 
-#: templates/cinemas/cinema_detail.html:61
+#: templates/cinemas/cinema_detail.html:57
 msgid "Войдите, чтобы увидеть сеансы и цены"
 msgstr "Барои дидани сеансҳо ва нархҳо ворид шавед"
 
-#: templates/cinemas/cinema_detail.html:72 templates/core/home.html:22
-#: templates/movies/movie_detail.html:25
-#: templates/movies/movie_detail.html:193
+#: templates/cinemas/cinema_detail.html:68 templates/core/home.html:22
+#: templates/movies/movie_detail.html:25 templates/movies/movie_detail.html:189
 #, python-format
 msgid "%(n)s мин"
 msgstr "%(n)s дақ"
 
-#: templates/cinemas/cinema_detail.html:74
-#: templates/movies/movie_detail.html:109
+#: templates/cinemas/cinema_detail.html:70
+#: templates/movies/movie_detail.html:105
 msgid "Данные обновлены"
 msgstr "Маълумот нав шуд"
 
-#: templates/cinemas/cinema_detail.html:82
-#: templates/movies/movie_detail.html:117
+#: templates/cinemas/cinema_detail.html:78
+#: templates/movies/movie_detail.html:113
 msgid "Сеансов пока нет"
 msgstr "Ҳоло сеансҳо нестанд"
 
-#: templates/cinemas/cinema_detail.html:82
+#: templates/cinemas/cinema_detail.html:78
 msgid "Расписание обновляется автоматически с сайта кинотеатра."
 msgstr "Ҷадвал аз сайти кинотеатр худкор нав мешавад."
 
-#: templates/cinemas/cinema_detail.html:89
-#: templates/virtual_tours/tour.html:70
+#: templates/cinemas/cinema_detail.html:85 templates/virtual_tours/tour.html:70
 msgid "Залы"
 msgstr "Толорҳо"
 
-#: templates/cinemas/cinema_detail.html:96 templates/cinemas/hall.html:17
+#: templates/cinemas/cinema_detail.html:92 templates/cinemas/hall.html:17
 #, python-format
 msgid "%(n)s мест"
 msgstr "%(n)s ҷой"
 
-#: templates/cinemas/cinema_detail.html:96
+#: templates/cinemas/cinema_detail.html:92
 msgid "Вместимость уточняется"
 msgstr "Гунҷоиш аниқ карда мешавад"
 
-#: templates/cinemas/cinema_detail.html:99
+#: templates/cinemas/cinema_detail.html:95
 msgid "Схема"
 msgstr "Нақша"
 
-#: templates/cinemas/cinema_detail.html:106
+#: templates/cinemas/cinema_detail.html:102
 msgid "Информация о залах уточняется."
 msgstr "Маълумот дар бораи толорҳо аниқ карда мешавад."
 
-#: templates/cinemas/cinema_detail.html:112
-#: templates/movies/movie_detail.html:126
+#: templates/cinemas/cinema_detail.html:108
+#: templates/movies/movie_detail.html:122
 msgid "Отзывы"
 msgstr "Тақризҳо"
 
-#: templates/cinemas/cinema_detail.html:114
-#: templates/movies/movie_detail.html:127
+#: templates/cinemas/cinema_detail.html:110
+#: templates/movies/movie_detail.html:123
 msgid "Изменить мой отзыв"
 msgstr "Тақризи худро тағйир додан"
 
-#: templates/cinemas/cinema_detail.html:116
+#: templates/cinemas/cinema_detail.html:112
 msgid "Оценить кинотеатр"
 msgstr "Кинотеатрро баҳо додан"
 
-#: templates/cinemas/cinema_detail.html:125
-#: templates/movies/movie_detail.html:153
+#: templates/cinemas/cinema_detail.html:121
+#: templates/movies/movie_detail.html:149
 msgid "Зритель"
 msgstr "Тамошобин"
 
-#: templates/cinemas/cinema_detail.html:145
-#: templates/movies/movie_detail.html:167
+#: templates/cinemas/cinema_detail.html:141
+#: templates/movies/movie_detail.html:163
 msgid "Отзывов пока нет — станьте первым."
 msgstr "Ҳоло тақриз нест — аввалин шуда нависед."
 
-#: templates/cinemas/cinema_detail.html:153
+#: templates/cinemas/cinema_detail.html:149
 msgid "Контакты"
 msgstr "Тамос"
 
-#: templates/cinemas/cinema_detail.html:158
+#: templates/cinemas/cinema_detail.html:154
 msgid "Официальный сайт"
 msgstr "Сайти расмӣ"
 
-#: templates/cinemas/cinema_detail.html:159
+#: templates/cinemas/cinema_detail.html:155
 msgid "Покупка билетов"
 msgstr "Хариди чипта"
 
-#: templates/cinemas/cinema_detail.html:165
+#: templates/cinemas/cinema_detail.html:161
 #: templates/virtual_tours/tour.html:65
 msgid "Этажи"
 msgstr "Ошёнаҳо"
 
-#: templates/cinemas/cinema_detail.html:174
+#: templates/cinemas/cinema_detail.html:170
 msgid "Пройдите от входа до зала и посмотрите вид с места."
 msgstr "Аз даромадгоҳ то толор гузаред ва манзараро аз ҷои худ бинед."
 
-#: templates/cinemas/cinema_detail.html:175
+#: templates/cinemas/cinema_detail.html:171
 msgid "Открыть 3D-тур"
 msgstr "Кушодани 3D-сайр"
 
-#: templates/cinemas/cinema_detail.html:179
+#: templates/cinemas/cinema_detail.html:175
 #, python-format
 msgid "Данные проверены: %(d)s"
 msgstr "Маълумот санҷида шуд: %(d)s"
 
-#: templates/cinemas/cinema_detail.html:180
-#: templates/movies/movie_detail.html:197
+#: templates/cinemas/cinema_detail.html:176
+#: templates/movies/movie_detail.html:193
 msgid "Источник"
 msgstr "Манбаъ"
 
@@ -1362,15 +1142,20 @@ msgstr "Ҳамаи кинотеатрҳои Душанбе дар як ҷо"
 
 #: templates/core/home.html:56
 msgid ""
-"Афиша, сеансы и цены собираются с официальных сайтов кинотеатров. Расписание"
-" скоро появится."
+"Афиша, сеансы и цены собираются с официальных сайтов кинотеатров. Расписание "
+"скоро появится."
 msgstr ""
-"Афиша, сеансҳо ва нархҳо аз сайтҳои расмии кинотеатрҳо ҷамъ оварда мешаванд."
-" Ҷадвал ба зудӣ пайдо мешавад."
+"Афиша, сеансҳо ва нархҳо аз сайтҳои расмии кинотеатрҳо ҷамъ оварда мешаванд. "
+"Ҷадвал ба зудӣ пайдо мешавад."
 
 #: templates/core/home.html:64
 msgid "Постеры фильмов в прокате"
 msgstr "Постерҳои филмҳои дар намоиш"
+
+#: templates/core/home.html:73 templates/core/home.html:168
+#: templates/core/home.html:184
+msgid "Открыть"
+msgstr "Кушодан"
 
 #: templates/core/home.html:89
 msgid "Фильмы, на которые есть сеансы в кинотеатрах Душанбе."
@@ -1430,24 +1215,11 @@ msgstr "Аз рӯи жанр"
 msgid "Все кинотеатры Душанбе"
 msgstr "Ҳамаи кинотеатрҳои Душанбе"
 
-#: templates/core/home.html:244
-msgid "Рекомендуем вам"
-msgstr "Ба шумо тавсия медиҳем"
-
-#: templates/core/home.html:245
-msgid "Подобрано по вашим жанрам, оценкам и любимым кинотеатрам."
-msgstr ""
-"Аз рӯи жанрҳо, баҳоҳо ва кинотеатрҳои дӯстдоштаи шумо интихоб шудааст."
-
-#: templates/core/home.html:247
-msgid "Все рекомендации"
-msgstr "Ҳамаи тавсияҳо"
-
-#: templates/core/home.html:260
+#: templates/core/home.html:242
 msgid "Найти фильм или кинотеатр"
 msgstr "Филм ё кинотеатрро ёбед"
 
-#: templates/core/home.html:261
+#: templates/core/home.html:243
 msgid "Ищите по названию, актёру, режиссёру или адресу кинотеатра."
 msgstr "Аз рӯи ном, ҳунарпеша, коргардон ё суроғаи кинотеатр ҷустуҷӯ кунед."
 
@@ -1476,7 +1248,7 @@ msgstr "Рейтинг аз"
 
 #: templates/core/search.html:19 templates/core/search.html:26
 #: templates/core/search.html:33 templates/core/search.html:40
-#: templates/movies/movie_detail.html:76 templates/movies/movie_detail.html:85
+#: templates/movies/movie_detail.html:72 templates/movies/movie_detail.html:81
 #: templates/movies/movie_list.html:26 templates/movies/movie_list.html:33
 #: templates/movies/movie_list.html:42
 #: templates/showtimes/showtime_list.html:36
@@ -1484,12 +1256,12 @@ msgstr "Рейтинг аз"
 msgid "Любой"
 msgstr "Ҳар кадом"
 
-#: templates/core/search.html:24 templates/movies/movie_detail.html:194
+#: templates/core/search.html:24 templates/movies/movie_detail.html:190
 #: templates/movies/movie_list.html:40
 msgid "Возраст"
 msgstr "Синну сол"
 
-#: templates/core/search.html:31 templates/movies/movie_detail.html:83
+#: templates/core/search.html:31 templates/movies/movie_detail.html:79
 #: templates/movies/movie_list.html:24
 #: templates/showtimes/showtime_list.html:43
 msgid "Формат"
@@ -1519,33 +1291,6 @@ msgstr "Ёфтан"
 msgid "Проверьте написание или попробуйте другое слово."
 msgstr "Навиштаро санҷед ё калимаи дигарро озмоед."
 
-#: templates/favorites/list.html:14
-msgid "Избранных фильмов пока нет"
-msgstr "Ҳоло филмҳои интихобшуда нестанд"
-
-#: templates/favorites/list.html:14
-msgid "Открыть афишу"
-msgstr "Кушодани афиша"
-
-#: templates/favorites/list.html:24
-msgid "Список пуст"
-msgstr "Рӯйхат холӣ аст"
-
-#: templates/favorites/list.html:24
-msgid ""
-"Отмечайте фильмы из раздела «Скоро» — пришлём уведомление о начале показов."
-msgstr ""
-"Филмҳоро аз бахши «Ба зудӣ» қайд кунед — дар бораи оғози намоиш огоҳ "
-"мекунем."
-
-#: templates/favorites/list.html:34
-msgid "Любимых кинотеатров пока нет"
-msgstr "Ҳоло кинотеатрҳои дӯстдошта нестанд"
-
-#: templates/favorites/list.html:34 templates/includes/footer.html:20
-msgid "Все кинотеатры"
-msgstr "Ҳамаи кинотеатрҳо"
-
 #: templates/includes/accuracy_warning.html:2
 #: templates/virtual_tours/hall.html:33 templates/virtual_tours/tour.html:31
 msgid ""
@@ -1564,22 +1309,25 @@ msgstr[1] "%(n)s сеанс"
 
 #: templates/includes/footer.html:9
 msgid ""
-"Все кинотеатры Душанбе в одном месте: афиша, сеансы, цены и 3D-туры по "
-"залам."
+"Все кинотеатры Душанбе в одном месте: афиша, сеансы, цены и 3D-туры по залам."
 msgstr ""
 "Ҳамаи кинотеатрҳои Душанбе дар як ҷо: афиша, сеансҳо, нархҳо ва 3D-сайр дар "
 "толорҳо."
 
-#: templates/includes/footer.html:16 templates/includes/navbar.html:67
-#: templates/includes/navbar.html:95 templates/showtimes/showtime_list.html:3
+#: templates/includes/footer.html:16 templates/includes/navbar.html:58
+#: templates/includes/navbar.html:85 templates/showtimes/showtime_list.html:3
 #: templates/showtimes/showtime_list.html:8
 msgid "Все сеансы"
 msgstr "Ҳамаи сеансҳо"
 
+#: templates/includes/footer.html:20
+msgid "Все кинотеатры"
+msgstr "Ҳамаи кинотеатрҳо"
+
 #: templates/includes/footer.html:25
 msgid ""
-"KINORA — агрегатор. Билеты продаются на официальных сайтах кинотеатров; цены"
-" и доступность мест уточняйте там."
+"KINORA — агрегатор. Билеты продаются на официальных сайтах кинотеатров; цены "
+"и доступность мест уточняйте там."
 msgstr ""
 "KINORA агрегатор аст. Чиптаҳо дар сайтҳои расмии кинотеатрҳо фурӯхта "
 "мешаванд; нархҳо ва дастрасии ҷойҳоро дар он ҷо аниқ кунед."
@@ -1592,7 +1340,7 @@ msgstr "ба саҳифаи асосӣ"
 msgid "Основная навигация"
 msgstr "Навигатсияи асосӣ"
 
-#: templates/includes/navbar.html:11 templates/includes/navbar.html:88
+#: templates/includes/navbar.html:11 templates/includes/navbar.html:79
 msgid "Главная"
 msgstr "Асосӣ"
 
@@ -1600,19 +1348,19 @@ msgstr "Асосӣ"
 msgid "Сменить тему"
 msgstr "Иваз кардани мавзӯъ"
 
-#: templates/includes/navbar.html:56
+#: templates/includes/navbar.html:49
 msgid "Меню профиля"
 msgstr "Менюи профил"
 
-#: templates/includes/navbar.html:69
+#: templates/includes/navbar.html:60
 msgid "Админка"
 msgstr "Панели маъмур"
 
-#: templates/includes/navbar.html:72
+#: templates/includes/navbar.html:63
 msgid "Выйти"
 msgstr "Баромадан"
 
-#: templates/includes/navbar.html:82
+#: templates/includes/navbar.html:73
 msgid "Меню"
 msgstr "Меню"
 
@@ -1633,8 +1381,7 @@ msgstr "аз"
 msgid "Рейтинг"
 msgstr "Рейтинг"
 
-#: templates/includes/rating_chip.html:1
-#: templates/movies/movie_detail.html:177
+#: templates/includes/rating_chip.html:1 templates/movies/movie_detail.html:173
 msgid "Оценка зрителей KINORA"
 msgstr "Баҳои тамошобинони KINORA"
 
@@ -1663,126 +1410,129 @@ msgstr "Ҷой интихоб кунед"
 msgid "Постер фильма «%(t)s»"
 msgstr "Постери филми «%(t)s»"
 
-#: templates/movies/movie_detail.html:35
-msgid "Хочу посмотреть ✓"
-msgstr "Мехоҳам бинам ✓"
-
-#: templates/movies/movie_detail.html:46
+#: templates/movies/movie_detail.html:42
 msgid "О фильме"
 msgstr "Дар бораи филм"
 
-#: templates/movies/movie_detail.html:52
+#: templates/movies/movie_detail.html:48
 msgid "Сеансы"
 msgstr "Сеансҳо"
 
-#: templates/movies/movie_detail.html:55
+#: templates/movies/movie_detail.html:51
 #: templates/showtimes/showtime_list.html:15
 msgid "Дата"
 msgstr "Сана"
 
-#: templates/movies/movie_detail.html:57
+#: templates/movies/movie_detail.html:53
 #: templates/showtimes/showtime_list.html:17
 msgid "Все дни"
 msgstr "Ҳамаи рӯзҳо"
 
-#: templates/movies/movie_detail.html:69
+#: templates/movies/movie_detail.html:60
+#: templates/showtimes/showtime_list.html:24
+msgid "Все"
+msgstr "Ҳама"
+
+#: templates/movies/movie_detail.html:65
 #: templates/showtimes/showtime_list.html:29
 msgid "Не раньше"
 msgstr "На пеш аз"
 
-#: templates/movies/movie_detail.html:91
+#: templates/movies/movie_detail.html:87
 #: templates/showtimes/showtime_list.html:51
 msgid "Цена до, TJS"
 msgstr "Нарх то, TJS"
 
-#: templates/movies/movie_detail.html:95 templates/movies/movie_list.html:55
+#: templates/movies/movie_detail.html:91 templates/movies/movie_list.html:55
 #: templates/showtimes/showtime_list.html:55
 msgid "Показать"
 msgstr "Нишон додан"
 
-#: templates/movies/movie_detail.html:96 templates/movies/movie_list.html:56
+#: templates/movies/movie_detail.html:92 templates/movies/movie_list.html:56
 #: templates/showtimes/showtime_list.html:56
 msgid "Сбросить"
 msgstr "Бекор кардан"
 
-#: templates/movies/movie_detail.html:117
+#: templates/movies/movie_detail.html:113
 msgid "Сеансов по этим условиям нет"
 msgstr "Бо ин шартҳо сеанс нест"
 
-#: templates/movies/movie_detail.html:118
+#: templates/movies/movie_detail.html:114
 msgid ""
 "Расписание обновляется автоматически. Добавьте фильм в «Хочу посмотреть» — "
 "сообщим о новых сеансах."
 msgstr ""
-"Ҷадвал худкор нав мешавад. Филмро ба «Мехоҳам бинам» илова кунед — дар бораи"
-" сеансҳои нав хабар медиҳем."
+"Ҷадвал худкор нав мешавад. Филмро ба «Мехоҳам бинам» илова кунед — дар бораи "
+"сеансҳои нав хабар медиҳем."
 
-#: templates/movies/movie_detail.html:121 virtual_tours/services.py:8
+#: templates/movies/movie_detail.html:117 virtual_tours/services.py:8
 msgid "Доступность уточняется на сайте кинотеатра"
 msgstr "Дастрасӣ дар сайти кинотеатр аниқ карда мешавад"
 
-#: templates/movies/movie_detail.html:121
+#: templates/movies/movie_detail.html:117
 msgid "Покупка — на официальном сайте кинотеатра."
 msgstr "Харид — дар сайти расмии кинотеатр."
 
-#: templates/movies/movie_detail.html:133
+#: templates/movies/movie_detail.html:129
 msgid "Ваша оценка"
 msgstr "Баҳои шумо"
 
-#: templates/movies/movie_detail.html:141
-#: templates/reviews/review_form.html:10
+#: templates/movies/movie_detail.html:137 templates/reviews/review_form.html:10
 msgid "Отзыв"
 msgstr "Тақриз"
 
-#: templates/movies/movie_detail.html:144
-#: templates/reviews/review_form.html:19
+#: templates/movies/movie_detail.html:140 templates/reviews/review_form.html:19
 msgid "Опубликовать"
 msgstr "Нашр кардан"
 
-#: templates/movies/movie_detail.html:177
+#: templates/movies/movie_detail.html:173
 #, python-format
 msgid "%(n)s отзыв"
 msgid_plural "%(n)s отзывов"
 msgstr[0] "%(n)s тақриз"
 msgstr[1] "%(n)s тақриз"
 
-#: templates/movies/movie_detail.html:182
+#: templates/movies/movie_detail.html:178
 msgid "Внешний рейтинг"
 msgstr "Рейтинги беруна"
 
-#: templates/movies/movie_detail.html:187
+#: templates/movies/movie_detail.html:183
 msgid "Информация"
 msgstr "Маълумот"
 
-#: templates/movies/movie_detail.html:189
+#: templates/movies/movie_detail.html:185
 msgid "Режиссёр"
 msgstr "Коргардон"
 
-#: templates/movies/movie_detail.html:190
+#: templates/movies/movie_detail.html:186
 msgid "В ролях"
 msgstr "Дар нақшҳо"
 
-#: templates/movies/movie_detail.html:192
+#: templates/movies/movie_detail.html:187
+msgid "Премьера"
+msgstr "Нахустнамоиш"
+
+#: templates/movies/movie_detail.html:188
 msgid "Страна"
 msgstr "Кишвар"
 
-#: templates/movies/movie_detail.html:193
+#: templates/movies/movie_detail.html:189
 msgid "Длительность"
 msgstr "Давомнокӣ"
 
-#: templates/movies/movie_detail.html:195
+#: templates/movies/movie_detail.html:191
 msgid "Языки"
 msgstr "Забонҳо"
 
-#: templates/movies/movie_detail.html:196
+#: templates/movies/movie_detail.html:192
 msgid "Форматы"
 msgstr "Форматҳо"
 
-#: templates/movies/movie_detail.html:206
+#: templates/movies/movie_detail.html:202
 msgid "Похожие фильмы"
 msgstr "Филмҳои монанд"
 
-#: templates/movies/movie_detail.html:213 templates/movies/trailer.html:9
+#: templates/movies/movie_detail.html:209 templates/movies/trailer.html:9
 msgid "Трейлер"
 msgstr "Трейлер"
 
@@ -1822,8 +1572,7 @@ msgid "Фильмов по этим условиям нет"
 msgstr "Бо ин шартҳо филм нест"
 
 #: templates/movies/movie_list.html:66
-msgid ""
-"Измените фильтры или загляните позже — афиша обновляется автоматически."
+msgid "Измените фильтры или загляните позже — афиша обновляется автоматически."
 msgstr "Филтрҳоро тағйир диҳед ё дертар биёед — афиша худкор нав мешавад."
 
 #: templates/movies/movie_list.html:66
@@ -1854,45 +1603,6 @@ msgstr "Бозгашт ба филм"
 #: templates/movies/trailer.html:25
 msgid "К фильму"
 msgstr "Ба филм"
-
-#: templates/notifications/list.html:22
-msgid "Уведомлений нет"
-msgstr "Огоҳӣ нест"
-
-#: templates/notifications/list.html:22
-msgid "Сообщим о премьерах, новых сеансах и фильмах из «Хочу посмотреть»."
-msgstr ""
-"Дар бораи нахустнамоишҳо, сеансҳои нав ва филмҳо аз «Мехоҳам бинам» хабар "
-"медиҳем."
-
-#: templates/notifications/settings.html:10
-msgid "Выберите, о чём сообщать."
-msgstr "Интихоб кунед, ки дар бораи чӣ хабар диҳем."
-
-#: templates/recommendations/list.html:8
-msgid "Рекомендации для вас"
-msgstr "Тавсияҳо барои шумо"
-
-#: templates/recommendations/list.html:9
-msgid ""
-"Подбираем по жанрам избранного, вашим оценкам, истории просмотров и любимым "
-"кинотеатрам."
-msgstr ""
-"Аз рӯи жанрҳои интихобшудаҳо, баҳоҳо, таърихи тамошо ва кинотеатрҳои "
-"дӯстдоштаи шумо интихоб мекунем."
-
-#: templates/recommendations/list.html:19
-msgid "Пока нечего посоветовать"
-msgstr "Ҳоло чизе барои тавсия нест"
-
-#: templates/recommendations/list.html:19
-msgid "Оцените несколько фильмов или выберите любимые жанры в настройках."
-msgstr ""
-"Якчанд филмро баҳо диҳед ё дар танзимот жанрҳои дӯстдоштаро интихоб кунед."
-
-#: templates/recommendations/list.html:19
-msgid "Выбрать жанры"
-msgstr "Интихоби жанрҳо"
 
 #: templates/reviews/review_confirm_delete.html:3
 #: templates/reviews/review_form.html:22
@@ -2333,8 +2043,7 @@ msgstr "Модел аз рӯи нақшаҳо ва суратҳои санҷид
 #: virtual_tours/services.py:5
 msgid "Модель восстановлена по фото и описаниям, размеры приблизительные."
 msgstr ""
-"Модел аз рӯи суратҳо ва тавсифҳо барқарор шудааст, андозаҳо тахминӣ "
-"мебошанд."
+"Модел аз рӯи суратҳо ва тавсифҳо барқарор шудааст, андозаҳо тахминӣ мебошанд."
 
 #: virtual_tours/services.py:6
 msgid ""

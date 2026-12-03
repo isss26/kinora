@@ -40,7 +40,3 @@ def allowed_domains_for(cinema, showtime=None):
     for source in DataSource.objects.filter(is_active=True).exclude(allowed_domains=''):
         domains += split_domains(source.allowed_domains)
     return [d for d in domains if d]
-
-
-def clean_seat(value):
-    return re.sub(r'[^\w\s\-]', '', value or '')[:20].strip()

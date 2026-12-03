@@ -235,24 +235,6 @@
     </div>
 </section>
 {% endif %}
-
-{% if user.is_authenticated and recommended %}
-<section class="section">
-    <div class="container">
-        <div class="section__head">
-            <div>
-                <h2 class="section__title">{% trans "Рекомендуем вам" %}</h2>
-                <p class="section__sub">{% trans "Подобрано по вашим жанрам, оценкам и любимым кинотеатрам." %}</p>
-            </div>
-            <a class="section__more" href="{% url 'recommendations:list' %}">{% trans "Все рекомендации" %}{% include 'includes/icon.html' with name='chevron-right' %}</a>
-        </div>
-        <div class="poster-row">
-            {% for m in recommended %}{% include 'includes/movie_card.html' with i=forloop.counter0 %}{% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
-
 {% if now_showing %}
 <section class="section">
     <div class="container">

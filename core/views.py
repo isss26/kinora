@@ -9,12 +9,10 @@ from django.utils.dateparse import parse_date
 from django.utils.translation import gettext as _
 from django.views.generic import TemplateView, View
 from cinemas.models import Cinema
-from favorites.models import BookingRedirect
 from movies.models import Movie, Genre
 from movies.services import popular_movies
-from recommendations.services import recommend_for
 from showtimes.models import Showtime
-from .services import safe_next, is_allowed_url, allowed_domains_for, clean_seat
+from .services import safe_next, is_allowed_url, allowed_domains_for
 
 
 def search_movies(q):
@@ -52,7 +50,6 @@ class HomeView(TemplateView):
         today = timezone.localdate()
         week_start = today - timedelta(days=today.weekday())
         popular = popular_movies(movies.exclude(status='archive'))[:12]
-        user = self.request.user
         context.update({
             'hero_movies': now_showing.exclude(backdrop_url='')[:6],
             'marquee_movies': now_showing.exclude(poster_url='')[:20],
@@ -66,7 +63,6 @@ class HomeView(TemplateView):
             'premieres_week': movies.filter(release_date__gte=week_start, release_date__lt=week_start + timedelta(days=7)),
             'genres': Genre.objects.annotate(movies_count=Count('movies', filter=Q(movies__is_deleted=False))).filter(movies_count__gt=0),
             'cinemas': Cinema.objects.filter(is_active=True).annotate(avg_rating=Avg('reviews__rating')),
-            'recommended': recommend_for(user, limit=12) if user.is_authenticated else popular,
         })
         return context
 
@@ -122,7 +118,6 @@ class GoMixin(LoginRequiredMixin):
         if not is_allowed_url(url, allowed_domains_for(cinema, showtime)):
             messages.error(request, _('Ссылка на покупку не прошла проверку. Используйте контакты кинотеатра.'))
             return redirect('cinemas:detail', slug=cinema.slug)
-        BookingRedirect.objects.create(user=request.user, showtime=showtime, cinema=cinema, url=url, seat_label=clean_seat(request.GET.get('seat')))
         return redirect(url)
 
 

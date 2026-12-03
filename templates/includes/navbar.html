@@ -45,13 +45,6 @@
             </form>
 
             {% if user.is_authenticated %}
-                <a class="icon-btn nav__hide-sm" href="{% url 'favorites:list' %}" aria-label="{% trans 'Избранное' %}" title="{% trans 'Избранное' %}" {% if ns == 'favorites' %}aria-current="page"{% endif %}>
-                    {% include 'includes/icon.html' with name='heart' %}
-                </a>
-                <a class="icon-btn" href="{% url 'notifications:list' %}" aria-label="{% trans 'Уведомления' %}{% if unread_notifications_count %}: {{ unread_notifications_count }}{% endif %}" title="{% trans 'Уведомления' %}">
-                    {% include 'includes/icon.html' with name='bell' %}
-                    {% if unread_notifications_count %}<span class="badge-dot">{{ unread_notifications_count|stringformat:'d'|slice:':2' }}</span>{% endif %}
-                </a>
                 <details class="dropdown dropdown--end" data-dropdown>
                     <summary class="avatar-btn" aria-label="{% trans 'Меню профиля' %}">
                         {% include 'includes/avatar.html' with u=user cls='avatar--sm' %}
@@ -62,8 +55,6 @@
                             <span class="muted">{{ user.email }}</span>
                         </div>
                         <a class="dropdown__item" href="{% url 'profile' %}">{% include 'includes/icon.html' with name='user' %}{% trans "Кабинет" %}</a>
-                        <a class="dropdown__item" href="{% url 'favorites:list' %}">{% include 'includes/icon.html' with name='heart' %}{% trans "Избранное" %}</a>
-                        <a class="dropdown__item" href="{% url 'recommendations:list' %}">{% include 'includes/icon.html' with name='sparkles' %}{% trans "Рекомендации" %}</a>
                         <a class="dropdown__item" href="{% url 'showtimes:list' %}">{% include 'includes/icon.html' with name='calendar' %}{% trans "Все сеансы" %}</a>
                         <a class="dropdown__item" href="{% url 'profile_edit' %}">{% include 'includes/icon.html' with name='settings' %}{% trans "Настройки" %}</a>
                         {% if is_admin %}<a class="dropdown__item" href="{% url 'admin:index' %}">{% include 'includes/icon.html' with name='lock' %}{% trans "Админка" %}</a>{% endif %}
@@ -91,7 +82,6 @@
                     <a class="drawer__link" href="{% url 'cinemas:list' %}">{% trans "Кинотеатры" %}</a>
                     <a class="drawer__link" href="{% url 'movies:soon' %}">{% trans "Скоро" %}</a>
                     {% if user.is_authenticated %}
-                        <a class="drawer__link" href="{% url 'favorites:list' %}">{% trans "Избранное" %}</a>
                         <a class="drawer__link" href="{% url 'showtimes:list' %}">{% trans "Все сеансы" %}</a>
                     {% else %}
                         <div class="drawer__auth">

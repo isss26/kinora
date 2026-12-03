@@ -23,10 +23,6 @@
             {% if cinema.tickets_url or cinema.website %}
                 <a class="button button--ghost button--lg" href="{% url 'core:go_cinema' cinema.slug %}" rel="nofollow">{% include 'includes/icon.html' with name='ticket' %}{% trans "Купить билет" %}</a>
             {% endif %}
-            {% if user.is_authenticated %}
-                {% url 'favorites:toggle_cinema' cinema.id as fav_url %}{% trans "В избранном" as on %}{% trans "В избранное" as off %}
-                {% include 'includes/toggle.html' with url=fav_url active=is_favorite icon='heart' on=on off=off %}
-            {% endif %}
         </div>
     </div>
 </section>

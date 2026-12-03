@@ -5,13 +5,8 @@ from .models import Movie
 
 
 def popularity_counts():
-    from favorites.models import ViewHistory, FavoriteMovie
     from reviews.models import MovieReview
-    counts = {}
-    for model in (ViewHistory, FavoriteMovie, MovieReview):
-        for row in model.objects.values('movie').annotate(n=Count('id')):
-            counts[row['movie']] = counts.get(row['movie'], 0) + row['n']
-    return counts
+    return {row['movie']: row['n'] for row in MovieReview.objects.values('movie').annotate(n=Count('id'))}
 
 
 def popular_movies(queryset=None, counts=None):

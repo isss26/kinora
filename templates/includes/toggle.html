@@ -1,9 +1,0 @@
-{% load i18n %}
-
-<form class="toggle-form" method="post" action="{{ url }}" data-toggle>
-    {% csrf_token %}
-    <input type="hidden" name="next" value="{{ request.get_full_path }}">
-    <button class="button button--ghost toggle{% if active %} is-active{% endif %}" type="submit" aria-pressed="{% if active %}true{% else %}false{% endif %}" data-on="{{ on }}" data-off="{{ off }}">
-        {% include 'includes/icon.html' with name=icon %}<span data-toggle-label>{% if active %}{{ on }}{% else %}{{ off }}{% endif %}</span>
-    </button>
-</form>

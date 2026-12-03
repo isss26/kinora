@@ -3,7 +3,6 @@ from django.db.models import Avg, Count, Q
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import ListView, DetailView
-from favorites.models import FavoriteMovie, Watchlist, ViewHistory, TrailerView
 from showtimes.services import upcoming, filter_showtimes, filter_options, group_by, FILTER_KEYS
 from .models import Movie, Genre
 from .services import similar_movies, youtube_embed
@@ -80,12 +79,9 @@ class MovieDetailView(LoginRequiredMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         movie, user = self.object, self.request.user
-        ViewHistory.objects.update_or_create(user=user, movie=movie)
         context['rating'] = movie.reviews.aggregate(avg=Avg('rating'), count=Count('id'))
         context['reviews'] = movie.reviews.select_related('author', 'author__profile')
         context['my_review'] = movie.reviews.filter(author=user).first()
-        context['is_favorite'] = FavoriteMovie.objects.filter(user=user, movie=movie).exists()
-        context['in_watchlist'] = Watchlist.objects.filter(user=user, movie=movie).exists()
         context['similar'] = similar_movies(movie)
         all_showtimes = upcoming(movie.showtimes.select_related('cinema', 'hall'))
         showtimes = filter_showtimes(all_showtimes, self.request.GET)
@@ -103,7 +99,5 @@ class MovieTrailerView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        TrailerView.objects.filter(user=self.request.user, movie=self.object).delete()
-        TrailerView.objects.create(user=self.request.user, movie=self.object)
         context['embed_url'] = youtube_embed(self.object.trailer_url)
         return context

@@ -40,9 +40,6 @@ INSTALLED_APPS = [
     'showtimes',
     'virtual_tours',
     'reviews',
-    'favorites',
-    'recommendations',
-    'notifications',
     'integrations',
 ]
 

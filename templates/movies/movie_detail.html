@@ -30,10 +30,6 @@
                 {% if movie.trailer_url %}
                     <a class="button button--ghost button--lg" href="{% url 'movies:trailer' movie.slug %}" data-trailer="{{ movie.trailer_url }}" data-title="{{ movie.title }}" aria-controls="trailer-modal">{% include 'includes/icon.html' with name='play' %}{% trans "Смотреть трейлер" %}</a>
                 {% endif %}
-                {% url 'favorites:toggle_movie' movie.id as fav_url %}{% trans "В избранном" as on %}{% trans "В избранное" as off %}
-                {% include 'includes/toggle.html' with url=fav_url active=is_favorite icon='heart' on=on off=off %}
-                {% url 'favorites:toggle_watchlist' movie.id as wl_url %}{% trans "Хочу посмотреть ✓" as on2 %}{% trans "Хочу посмотреть" as off2 %}
-                {% include 'includes/toggle.html' with url=wl_url active=in_watchlist icon='bookmark' on=on2 off=off2 %}
             </div>
         </div>
     </div>

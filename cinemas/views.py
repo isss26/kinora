@@ -2,7 +2,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg, Count, Q
 from django.utils import timezone
 from django.views.generic import ListView, DetailView
-from favorites.models import FavoriteCinema
 from showtimes.services import upcoming, group_by
 from virtual_tours.services import AVAILABILITY_NOTE
 from .models import Cinema, CinemaHall
@@ -47,12 +46,10 @@ class CinemaDetailView(DetailView):
         context['tour'] = getattr(cinema, 'tour', None)
         context['is_short'] = not user.is_authenticated
         context['showtimes_by_movie'] = []
-        context['is_favorite'] = False
         context['my_review'] = None
         if user.is_authenticated:
             showtimes = upcoming(cinema.showtimes.select_related('movie', 'hall')).filter(movie__is_deleted=False)[:300]
             context['showtimes_by_movie'] = group_by(showtimes, 'movie')
-            context['is_favorite'] = FavoriteCinema.objects.filter(user=user, cinema=cinema).exists()
             context['my_review'] = cinema.reviews.filter(author=user).first()
         return context
 

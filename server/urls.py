@@ -15,7 +15,4 @@ urlpatterns = [
     path('showtimes/', include('showtimes.urls')),
     path('tours/', include('virtual_tours.urls', namespace='tours')),
     path('reviews/', include('reviews.urls')),
-    path('favorites/', include('favorites.urls')),
-    path('recommendations/', include('recommendations.urls')),
-    path('notifications/', include('notifications.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
