@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:05+0500\n"
+"POT-Creation-Date: 2026-12-02 19:57+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,7 +39,8 @@ msgstr "A user with this email already exists"
 msgid "Пароли не совпадают"
 msgstr "Passwords do not match"
 
-#: accounts/forms.py:43
+#: accounts/forms.py:43 templates/accounts/password_code.html:3
+#: templates/accounts/password_code.html:8
 msgid "Код из письма"
 msgstr "Code from the email"
 
@@ -99,7 +100,7 @@ msgstr "favourite genres"
 msgid "Профиль"
 msgstr "Profile"
 
-#: accounts/services.py:12
+#: accounts/services.py:16
 #, python-format
 msgid ""
 "Ваш код подтверждения: %(code)s\n"
@@ -108,65 +109,69 @@ msgstr ""
 "Your confirmation code: %(code)s\n"
 "The code is valid for %(minutes)s minutes."
 
-#: accounts/services.py:13
+#: accounts/services.py:18
 msgid "Код подтверждения KINORA"
 msgstr "KINORA confirmation code"
 
-#: accounts/views.py:32
+#: accounts/views.py:37
 msgid ""
 "Не удалось отправить письмо с кодом. Проверьте email и попробуйте ещё раз."
 msgstr "Could not send the code email. Check the email address and try again."
 
-#: accounts/views.py:45
+#: accounts/views.py:50 accounts/views.py:230
 #, python-format
 msgid "Мы отправили 6-значный код на %(email)s"
 msgstr "We sent a 6-digit code to %(email)s"
 
-#: accounts/views.py:70
+#: accounts/views.py:57
 msgid "Код истёк. Отправьте новый код."
 msgstr "The code has expired. Request a new one."
 
-#: accounts/views.py:73
+#: accounts/views.py:59
 msgid "Слишком много неверных попыток. Отправьте новый код."
 msgstr "Too many wrong attempts. Request a new code."
 
-#: accounts/views.py:78
+#: accounts/views.py:63 accounts/views.py:338
 msgid "Неверный код"
 msgstr "Wrong code"
 
-#: accounts/views.py:87
+#: accounts/views.py:97
 msgid "Email подтверждён. Добро пожаловать в KINORA!"
 msgstr "Email confirmed. Welcome to KINORA!"
 
-#: accounts/views.py:96
-msgid "Новый код можно запросить через минуту."
-msgstr "You can request a new code in a minute."
+#: accounts/views.py:106 accounts/views.py:258 accounts/views.py:352
+msgid "Новый код можно запросить через 30 секунд."
+msgstr "You can request a new code in 30 seconds."
 
-#: accounts/views.py:101
+#: accounts/views.py:112 accounts/views.py:228 accounts/views.py:264
+#: accounts/views.py:309 accounts/views.py:358
 msgid "Не удалось отправить письмо. Попробуйте позже."
 msgstr "Could not send the email. Try again later."
 
-#: accounts/views.py:103
+#: accounts/views.py:114 accounts/views.py:266 accounts/views.py:360
 #, python-format
 msgid "Новый код отправлен на %(email)s"
 msgstr "A new code was sent to %(email)s"
 
-#: accounts/views.py:125
+#: accounts/views.py:137
 msgid "Не удалось отправить письмо с кодом. Попробуйте позже."
 msgstr "Could not send the code email. Try again later."
 
-#: accounts/views.py:129
+#: accounts/views.py:141
 msgid "Неверный email или пароль"
 msgstr "Incorrect email or password"
 
-#: accounts/views.py:186
+#: accounts/views.py:198
 msgid "Профиль обновлён"
 msgstr "Profile updated"
 
-#: accounts/views.py:205 templates/accounts/password_reset_complete.html:3
-#: templates/accounts/password_reset_complete.html:9
+#: accounts/views.py:217 accounts/views.py:293 accounts/views.py:388
 msgid "Пароль изменён"
 msgstr "Password changed"
+
+#: accounts/views.py:313
+msgid "Если такой email зарегистрирован, мы отправили на него 6-значный код"
+msgstr "If this email is registered, we have sent a 6-digit code to it"
 
 #: cinemas/admin.py:45
 msgid "Пересоздать кресла по схеме"
@@ -674,16 +679,22 @@ msgid "Кабинет"
 msgstr "My account"
 
 #: templates/accounts/change_password.html:15
-#: templates/accounts/password_reset_confirm.html:14
+#: templates/accounts/password_new.html:13
 msgid "Сохранить пароль"
 msgstr "Save password"
 
 #: templates/accounts/change_password.html:16
+#: templates/accounts/password_code.html:19
+#: templates/accounts/password_new.html:15
 #: templates/accounts/profile_edit.html:26
 #: templates/reviews/review_confirm_delete.html:17
 #: templates/reviews/review_form.html:20
 msgid "Отмена"
 msgstr "Cancel"
+
+#: templates/accounts/change_password.html:21 templates/accounts/login.html:24
+msgid "Забыли пароль?"
+msgstr "Forgot password?"
 
 #: templates/accounts/login.html:3 templates/virtual_tours/tour.html:125
 #: templates/virtual_tours/tour.html:139 virtual_tours/models.py:20
@@ -703,14 +714,9 @@ msgstr ""
 msgid "Запомнить меня"
 msgstr "Remember me"
 
-#: templates/accounts/login.html:24
-msgid "Забыли пароль?"
-msgstr "Forgot password?"
-
-#: templates/accounts/login.html:26
-#: templates/accounts/password_reset_complete.html:11
-#: templates/accounts/register.html:16 templates/cinemas/cinema_detail.html:62
-#: templates/includes/navbar.html:77 templates/includes/navbar.html:98
+#: templates/accounts/login.html:26 templates/accounts/register.html:16
+#: templates/cinemas/cinema_detail.html:62 templates/includes/navbar.html:77
+#: templates/includes/navbar.html:98
 msgid "Войти"
 msgstr "Sign in"
 
@@ -722,68 +728,39 @@ msgstr "No account?"
 msgid "Зарегистрироваться"
 msgstr "Sign up"
 
-#: templates/accounts/password_reset_complete.html:10
-msgid "Теперь войдите с новым паролем."
-msgstr "Now sign in with your new password."
+#: templates/accounts/password_code.html:9
+#: templates/accounts/verify_email.html:9
+#, python-format
+msgid ""
+"Введите 6-значный код, который мы отправили на %(email)s. Код действует 10 "
+"минут."
+msgstr ""
+"Enter the 6-digit code we sent to %(email)s. The code is valid for 10 "
+"minutes."
 
-#: templates/accounts/password_reset_confirm.html:3
-#: templates/accounts/password_reset_confirm.html:9
+#: templates/accounts/password_code.html:13
+#: templates/accounts/verify_email.html:13
+msgid "Подтвердить"
+msgstr "Confirm"
+
+#: templates/accounts/password_code.html:17
+#: templates/accounts/verify_email.html:17
+msgid "Не пришёл код?"
+msgstr "Didn't get the code?"
+
+#: templates/accounts/password_code.html:17
+#: templates/accounts/verify_email.html:17
+msgid "Отправить ещё раз"
+msgstr "Send again"
+
+#: templates/accounts/password_new.html:3
+#: templates/accounts/password_new.html:8
 msgid "Новый пароль"
 msgstr "New password"
 
-#: templates/accounts/password_reset_confirm.html:10
-msgid "Придумайте пароль не короче 8 символов."
-msgstr "Choose a password of at least 8 characters."
-
-#: templates/accounts/password_reset_confirm.html:17
-msgid "Ссылка устарела"
-msgstr "Link expired"
-
-#: templates/accounts/password_reset_confirm.html:18
-msgid ""
-"Ссылка для смены пароля недействительна или уже использована. Запросите "
-"новую."
-msgstr ""
-"The password reset link is invalid or has already been used. Request a new "
-"one."
-
-#: templates/accounts/password_reset_confirm.html:19
-msgid "Запросить новую ссылку"
-msgstr "Request a new link"
-
-#: templates/accounts/password_reset_done.html:3
-#: templates/accounts/password_reset_done.html:9
-msgid "Проверьте почту"
-msgstr "Check your email"
-
-#: templates/accounts/password_reset_done.html:10
-msgid ""
-"Если такой email зарегистрирован, мы отправили на него ссылку для смены "
-"пароля. Письмо может попасть в спам."
-msgstr ""
-"If this email is registered, we've sent a password reset link to it. The "
-"message may end up in spam."
-
-#: templates/accounts/password_reset_done.html:11
-#: templates/accounts/password_reset_form.html:15
-msgid "Вернуться ко входу"
-msgstr "Back to sign in"
-
-#: templates/accounts/password_reset_email.txt:1
-msgid "Здравствуйте!"
-msgstr "Hello!"
-
-#: templates/accounts/password_reset_email.txt:3
-msgid ""
-"Вы запросили смену пароля на KINORA. Перейдите по ссылке, чтобы задать новый"
-" пароль:"
-msgstr ""
-"You requested a password reset on KINORA. Follow the link to set a new "
-"password:"
-
-#: templates/accounts/password_reset_email.txt:7
-msgid "Если вы не запрашивали смену пароля, просто проигнорируйте это письмо."
-msgstr "If you didn't request a password reset, just ignore this email."
+#: templates/accounts/password_new.html:9
+msgid "Придумайте новый пароль и введите его дважды."
+msgstr "Choose a new password and enter it twice."
 
 #: templates/accounts/password_reset_form.html:3
 #: templates/accounts/password_reset_form.html:8
@@ -791,16 +768,17 @@ msgid "Восстановление пароля"
 msgstr "Reset password"
 
 #: templates/accounts/password_reset_form.html:9
-msgid "Укажите email — отправим ссылку для смены пароля."
-msgstr "Enter your email and we'll send a password reset link."
+msgid "Укажите email — отправим 6-значный код для смены пароля."
+msgstr ""
+"Enter your email and we will send a 6-digit code to change your password."
 
 #: templates/accounts/password_reset_form.html:13
-msgid "Отправить ссылку"
-msgstr "Send link"
+msgid "Отправить код"
+msgstr "Send code"
 
-#: templates/accounts/password_reset_subject.txt:1
-msgid "KINORA: смена пароля"
-msgstr "KINORA: password reset"
+#: templates/accounts/password_reset_form.html:15
+msgid "Вернуться ко входу"
+msgstr "Back to sign in"
 
 #: templates/accounts/profile.html:16
 #, python-format
@@ -1026,27 +1004,6 @@ msgstr "Already have an account?"
 #: templates/accounts/verify_email.html:8
 msgid "Подтверждение email"
 msgstr "Email confirmation"
-
-#: templates/accounts/verify_email.html:9
-#, python-format
-msgid ""
-"Введите 6-значный код, который мы отправили на %(email)s. Код действует 10 "
-"минут."
-msgstr ""
-"Enter the 6-digit code we sent to %(email)s. The code is valid for 10 "
-"minutes."
-
-#: templates/accounts/verify_email.html:13
-msgid "Подтвердить"
-msgstr "Confirm"
-
-#: templates/accounts/verify_email.html:17
-msgid "Не пришёл код?"
-msgstr "Didn't get the code?"
-
-#: templates/accounts/verify_email.html:17
-msgid "Отправить ещё раз"
-msgstr "Send again"
 
 #: templates/accounts/verify_email.html:19
 msgid "Изменить email"

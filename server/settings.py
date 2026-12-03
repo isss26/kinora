@@ -109,10 +109,7 @@ CACHES = {
 
 
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', 'OPTIONS': {'min_length': 6}},
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
@@ -123,7 +120,7 @@ LOGOUT_REDIRECT_URL = 'home'
 
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 
-LOGIN_RATE_LIMIT = 5
+LOGIN_RATE_LIMIT = 10
 LOGIN_RATE_WINDOW = 60 * 5
 
 
@@ -195,5 +192,6 @@ LOGGING = {
     'disable_existing_loggers': False,
     'formatters': {'simple': {'format': '[{asctime}] {levelname} {name}: {message}', 'style': '{'}},
     'handlers': {'console': {'class': 'logging.StreamHandler', 'formatter': 'simple'}},
-    'loggers': {'integrations': {'handlers': ['console'], 'level': 'INFO', 'propagate': False}},
+    'loggers': {'integrations': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+                'accounts': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False}},
 }

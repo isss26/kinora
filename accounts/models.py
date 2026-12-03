@@ -30,8 +30,8 @@ class UserProfile(models.Model):
 
 class EmailCode(models.Model):
     LIFETIME_MINUTES = 10
-    MAX_ATTEMPTS = 5
-    RESEND_SECONDS = 60
+    MAX_ATTEMPTS = 10
+    RESEND_SECONDS = 30
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='email_code')
     code_hash = models.CharField(max_length=128)
     created_at = models.DateTimeField()
